@@ -521,3 +521,125 @@ mod tests {
         );
     }
 }
+
+#[cfg(all(test, windows))]
+mod offline_compatibility {
+    use super::*;
+    use crate::{Target, capture::Raster};
+
+    #[test]
+    #[ignore = "One-off Windows runner check. Requires a clean runner, no user credentials and a pinned CLI."]
+    fn official_client_queue_offline() {
+        assert_eq!(std::env::var("GITHUB_ACTIONS").unwrap(), "true");
+        let root =
+            std::env::temp_dir().join(format!("Codex Shot Offline {}", uuid::Uuid::new_v4()));
+        fs::create_dir(&root).unwrap();
+        let home = root.join(".codex");
+        let docs = root.join("Documents");
+        let demo = root.join("Sample Workspace");
+        for f in [&home, &docs, &demo] {
+            fs::create_dir(f).unwrap();
+        }
+        fs::write(
+            home.join("config.toml"),
+            r#"
+model_provider = "fixture"
+check_for_update_on_startup = false
+[analytics]
+enabled = false
+[model_providers.fixture]
+name = "Offline fixture"
+base_url = "http://127.0.0.1:1/v1"
+wire_api = "responses"
+stream_max_retries = 0
+request_max_retries = 0
+"#,
+        )
+        .unwrap();
+        let exe = PathBuf::from(std::env::var_os("SHOT_FIXTURE_CLI").unwrap());
+        let client = Client::new(exe, home, docs);
+        assert_eq!(client.projects().unwrap(), [Project::general()]);
+        let mut setup = client.connect().unwrap();
+        setup.call("project/create",json!({"name":"Offline 设计","roots":[{"path":demo}],"idempotencyKey":uuid::Uuid::new_v4().to_string()})).unwrap();
+        drop(setup);
+        let all = client.projects().unwrap();
+        assert_eq!(all.len(), 2);
+        let mut image = Raster::new(96, 65).unwrap();
+        image.bytes.fill(237);
+        image.bytes[4..7].copy_from_slice(&[222, 34, 43]);
+        for project in &all {
+            let name = if project.is_general() {
+                "General"
+            } else {
+                "Workspace"
+            };
+            let mut job = Submission {
+                target: Target::new(Tool::Codex),
+                prompt: "离线示例 · Offline image test\nSource app: Design (Design.exe)".to_owned(),
+                png: image.png().unwrap(),
+            };
+            job.target.change_project(project.clone());
+            let id = client.enqueue(&job, "2026-12-23").unwrap();
+            println!("{name} new chat, PNG + text acknowledgement OK");
+            let mut receiver = client.connect().unwrap();
+            let read_queue = |rpc: &mut Rpc, job: &Submission| {
+                let batch = rpc
+                    .call("thread/queue/list", json!({"threadId":id}))
+                    .unwrap();
+                let data = batch["data"].as_array().unwrap();
+                assert_eq!(data.len(), 1);
+                assert_eq!(data[0]["input"][0]["text"], job.prompt);
+                assert!(matches_png(
+                    str_field(&data[0]["input"][1], "url"),
+                    &job.png
+                ));
+            };
+            read_queue(&mut receiver, &job);
+            // Local queue consumer only. No authentication, no desktop wake,
+            // and the only provider points to a closed local port.
+            receiver
+                .call("thread/resume", json!({"threadId":id,"excludeTurns":true}))
+                .unwrap();
+            let end = Instant::now() + Duration::from_secs(14);
+            loop {
+                let r = receiver
+                    .call("thread/queue/list", json!({"threadId":id}))
+                    .unwrap();
+                if r["data"].as_array().unwrap().is_empty() {
+                    break;
+                }
+                assert!(Instant::now() < end);
+                thread::sleep(Duration::from_millis(150));
+            }
+            receiver
+                .call("thread/unsubscribe", json!({"threadId":id}))
+                .unwrap();
+            drop(receiver);
+            let mut selected = None;
+            for _ in 0..8 {
+                selected = client
+                    .chats(project)
+                    .unwrap()
+                    .into_iter()
+                    .find(|c| c.id == id);
+                if selected.is_some() {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(350));
+            }
+            let selected = selected.expect("consumed thread should be present");
+            for other in all.iter().filter(|p| p.id != project.id) {
+                assert!(!client.chats(other).unwrap().iter().any(|c| c.id == id));
+            }
+            job.target.chat = Some(selected);
+            job.prompt = "续聊 · Existing chat".into();
+            image.bytes.fill(77);
+            job.png = image.png().unwrap();
+            let again = client.enqueue(&job, "2026-12-23").unwrap();
+            assert_eq!(id, again);
+            read_queue(&mut client.connect().unwrap(), &job);
+            println!("{name} same chat, PNG + text read-back OK");
+        }
+        println!("Verified both destinations, 4 isolated offline submissions. No live service.");
+    }
+}

@@ -18,6 +18,27 @@ $targetDir = if ($EnvTarget) { [IO.Path]::GetFullPath($EnvTarget) } else { Join-
 Push-Location -LiteralPath $Root
 try {
     $env:CARGO_TARGET_DIR = $targetDir
+    if ($env:GITHUB_ACTIONS -eq "true" -and $env:GITHUB_REF_NAME -eq "codex/windows-cli-check") {
+        $testDir = New-Item -Type Directory -Path (Join-Path $env:RUNNER_TEMP "cli-fixture")
+        $download = Join-Path $testDir "cli.tgz"
+        $ProgressPreference = "SilentlyContinue"
+        Invoke-WebRequest -Uri "https://registry.npmjs.org/@openai/codex/-/codex-0.180.0-win32-x64.tgz" -OutFile $download
+        if ((Get-FileHash $download -Algorithm SHA256).Hash -ne "a268036769577a16341c3adfa83671ad659d18e955f8293ef803ef8ada7774ed") {
+            throw "Unexpected npm package."
+        }
+        tar -xzf $download -C $testDir
+        if ($LASTEXITCODE -ne 0) { throw "Extraction failed" }
+        $env:SHOT_FIXTURE_CLI = Join-Path $testDir "package/vendor/x86_64-pc-windows-msvc/bin/codex.exe"
+        & $env:SHOT_FIXTURE_CLI --version
+        if ($LASTEXITCODE -ne 0) { throw "Version check failed" }
+        $env:HTTP_PROXY = "http://127.0.0.1:1"
+        $env:HTTPS_PROXY = $env:HTTP_PROXY
+        $env:ALL_PROXY = $env:HTTP_PROXY
+        cargo test --offline --locked --manifest-path $Manifest --lib official_client_queue_offline -- --ignored --test-threads=1 --nocapture
+        if ($LASTEXITCODE -ne 0) { throw "Offline transport test failed." }
+        Write-Output "Only the QA branch, skip packaging."
+        return
+    }
     if ($CargoTarget -eq "x86_64-pc-windows-msvc") {
         $env:RUSTFLAGS = ("$PreviousFlags -Dwarnings -C target-feature=+crt-static").Trim()
     }
