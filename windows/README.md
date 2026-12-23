@@ -25,10 +25,10 @@
 
 ## 发送到 AI
 
-- **目标和来源**　检测到两款可用工具时可临时切换。选「无项目」直接提问，或搜索项目并新建或接续会话。每款工具分别记住上一次成功发送的项目，默认新建会话。切换项目会清除当前的会话选择。来源按选区内可见窗口估算，可改选、隐藏，或在设置中关闭。附带内容是应用名和进程文件名，例如 `Design (Design.exe)`。应用不会从截图来源读取窗口标题、聊天记录或文件。
+- **目标和来源**　检测到两款可用工具时可临时切换。选「无项目」直接提问，或搜索项目并新建或接续会话。每款工具分别记住上一次成功发送的项目，默认新建会话。切换项目会清除当前的会话选择。未检测到兼容客户端时，截图默认折叠输入框，点工具栏右侧的「＋」可展开。来源按选区内可见窗口估算，可改选、隐藏，或在设置中关闭。附带内容是应用名和进程文件名，例如 `Design (Design.exe)`。应用不会从截图来源读取窗口标题、聊天记录或文件。
 - **Codex**　需要已登录的 [Codex Windows 桌面端](https://learn.chatgpt.com/docs/windows/windows-app) 和兼容的本机 CLI。先启动桌面端，再点「重新检测」。若只找到桌面端，可用「选择 CLI」指定可信的 `codex.exe` 命令行程序，请勿选择桌面启动程序。通过本机 [App Server](https://learn.chatgpt.com/docs/app-server) 的标准输入输出传递图片和文字，复核桌面队列回执后唤起会话。客户端必须支持项目列表、桌面队列及 `codex://`，这些能力可能因版本而变。无项目新会话会在 Codex 配置的无项目目录或文档下的 `Codex` 子目录创建独立工作目录。
 - **Antigravity**　需要已登录的桌面端。请只保留一个可见主窗口，使用英文界面，处理完已有草稿或进行中的任务。续聊时让目标会话在侧栏可访问。本版通过 Windows UI Automation 核对界面并临时使用剪贴板，随后尝试还原。期间请勿切换焦点。遇到无法备份的剪贴板格式、项目重名、目标无法核对或界面变化，会停止自动发送。桌面会话与 [CLI 会话](https://antigravity.google/docs/ide/extensions/acp/) 分开处理。
-- **确认结果**　目标收到的内容是标注后的 PNG（最大 20 MiB）、需求和可选的来源。若提示已排队，请打开 Codex 查看。若提示草稿已填入或发送结果不明确，请先核实目标会话，以免重复提交。预览版的自动化测试使用合成图和模拟客户端，Windows 上真实账号的投递及模型回复仍需实机验证。
+- **确认结果**　目标收到的内容是标注后的 PNG（最大 20 MiB）、需求和可选的来源。若提示已排队，请打开 Codex 查看。若提示草稿已填入或发送结果不明确，请先核实目标会话，以免重复提交。已用合成图、模拟客户端和官方 Windows Codex CLI 0.180.0 的隔离本地队列测试。后者覆盖有项目及无项目的新建和续聊，并逐条核对图文。尚未用真实账号验证 Windows 桌面客户端的端到端投递及模型回复。
 
 ## 数据和代理
 
@@ -55,7 +55,7 @@ cargo test --locked --manifest-path windows/Cargo.toml --package codex-shot-wind
 
 Extract the unsigned x64 preview, verify the ZIP against `SHA256SUMS` and run `Codex Shot.exe`. Press **Ctrl + Alt + 1** to select a region or click a window. Annotate it, type a request and choose a destination, an optional project and a new or existing chat. **Enter** sends, **Shift + Enter** adds a line, and **Esc** goes back. The tray menu provides settings, capture and quit. Press the capture shortcut again to stop a scrolling capture or silent GIF.
 
-Local capture, PNG export, pins, system OCR and QR decoding work independently of AI accounts. Delivery requires a compatible signed-in desktop client. Codex uses a local CLI and desktop queue. Antigravity uses Windows UI Automation and a temporary clipboard transfer. Keep one visible Antigravity window with an empty composer and the English interface. Verify the destination before retrying an uncertain send. Windows tests use synthetic data and mock receivers. Live account delivery still needs validation.
+Local capture, PNG export, pins, system OCR and QR decoding work independently of AI accounts. Delivery requires a compatible signed-in desktop client. Codex uses a local CLI and desktop queue. Antigravity uses Windows UI Automation and a temporary clipboard transfer. Keep one visible Antigravity window with an empty composer and the English interface. Verify the destination before retrying an uncertain send. Tests use synthetic data and mock receivers. An isolated queue test with the official Windows Codex CLI 0.180.0 covered new and existing threads, with and without a project. Live desktop delivery with signed-in accounts still needs validation.
 
 The app sends the annotated selection, your text and, if enabled, the source app and process name. Check private content before sending. Local copies are off by default. Settings and optional captures are in `%LOCALAPPDATA%\Codex Shot`. The Windows preview targets Windows 10 22H2 and Windows 11 x64. It does not include audio or video recording beyond GIF, online translation or the macOS history manager. For a source build, use PowerShell 7, Visual Studio C++ tools, Windows SDK and the Rust MSVC toolchain shown above.
 

@@ -1,4 +1,6 @@
-# Codex Shot 2.0.3 使用与构建指南
+# Codex Shot 2.0.3 使用与构建指南（macOS）
+
+Windows x64 用户请看 [Windows 预览版使用与构建指南](windows/README.md)。
 
 Codex Shot 基于 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 二次开发，由本项目独立维护。[中文首页](README.md) · [English](README.en.md) · [修改声明](NOTICE.md)
 

@@ -2,24 +2,24 @@
   <img src="docs/codex-shot/app-icon.png" alt="Codex Shot 图标" width="80" height="80">
   <h1>Codex Shot</h1>
   <p><strong>框选、标注、写下需求，按回车把截图和文字一起发给 Codex 或 Antigravity。</strong><br>
-  基于 <a href="https://github.com/mg-chao/snow-shot">Snow Shot</a> 二次开发 · macOS 15+ · Apple 芯片 · <a href="LICENSE">GPL-3.0-or-later</a> · <a href="README.en.md">English</a></p>
+  基于 <a href="https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot">Snow Shot</a> 二次开发 · macOS 15+（Apple 芯片） · <a href="windows/README.md">Windows x64 预览版</a> · <a href="LICENSE">GPL-3.0-or-later</a> · <a href="README.en.md">English</a></p>
 </div>
 
 ![在标注工具栏下写下「帮我看看标注的地方，怎么改更清楚？」，选择 Codex、无项目和新建会话](docs/codex-shot/capture-general.png)
 
 <div align="center">
-  <p><a href="CODEX-SHOT.md">使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">下载源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
+  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1"><strong>Windows x64 便携版下载</strong></a> · <a href="CODEX-SHOT.md">macOS 使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">macOS 源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
 </div>
 
 **Codex Shot 基于 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 二次开发。** 感谢原作者 [mg-chao](https://github.com/mg-chao) 和所有上游贡献者。此项目独立维护，与 Snow Shot、OpenAI 和 Google 均无官方隶属关系。
 
 ## 从一张截图开始
 
-按 **⌥⌘1** 框选屏幕，标出想问的地方，在选区下方输入「帮我看看标注的地方，怎么改更清楚？」。像上图一样选择「无项目」和「新建会话」，按 **回车** 即可发送。后续进度和授权请求在目标工具里查看。
+Mac 按 **⌥⌘1**，Windows 按 **Ctrl + Alt + 1**。框选屏幕，标出想问的地方，在选区下方输入「帮我看看标注的地方，怎么改更清楚？」。像上图一样选择「无项目」和「新建会话」，按 **回车** 即可发送。后续进度和授权请求在目标工具里查看。
 
 - **想让 AI 修改代码**　选择对应项目，再说明要改动的地方。
 - **想接着上次的任务**　搜索项目或目录，在会话列表选择已有对话。切换项目会清除旧会话选择，保留当前截图和文字。
-- **想让 AI 知道截图来自哪里**　检查「来自」一栏。默认附带应用名称和标识符，可以改选、单次隐藏，也可以在设置中关闭。
+- **想让 AI 知道截图来自哪里**　检查「来自」一栏。默认附带应用名称和标识符（Windows 为进程名），可以改选、单次隐藏，也可以在设置中关闭。
 - **只想截图**　直接复制、保存或贴图。无需登录 Codex Shot，也无需安装任何 AI 客户端。
 
 <details>
@@ -37,7 +37,28 @@
 
 </details>
 
-## 功能一览
+## Windows x64 预览版
+
+[下载 2.1.0-beta.1](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1) · [使用、构建与限制](windows/README.md) · [Rust 源码](windows/src/)
+
+面向 Windows 10 22H2 和 Windows 11 x64。下载文件名以 **windows-x64.zip** 结尾的便携包，核对同页 SHA256SUMS 后解压，打开 **Codex Shot.exe**。本版尚未签名。
+
+- **截图**　Rust 原生界面，支持区域、窗口、多屏、延时、标注、贴图、滚动长截图、本机 OCR、二维码和无声 GIF。长截图复用 Snow Shot 的拼接库。
+- **发送**　支持设置默认 AI、切换来源、选择项目或无项目、新建和接续会话。Codex 需要兼容的桌面端与 CLI。Antigravity 使用 Windows UI 自动化和剪贴板，建议只开一个英文主窗口。已用官方 Windows Codex CLI 验证本机入队，真实账号投递仍待实机验证。
+- **版本差异**　Windows 暂未包含下方 macOS 版的视频与音频录制、在线翻译及历史管理界面。
+
+![Windows 版选区与箭头标注，下方可选择来源、AI、项目与会话](docs/codex-shot/windows-capture.png)
+
+<details>
+<summary>查看 Windows 版的默认工具、快捷键和语言设置</summary>
+
+![Windows 端的 Codex 和 Antigravity 检测、快捷键、来源及本地存储设置](docs/codex-shot/windows-settings.png)
+
+</details>
+
+以上两图由 Windows 版的实际绘制代码生成，使用合成画面和示例应用。
+
+## macOS 功能一览
 
 | 功能 | 可以做什么 |
 | --- | --- |
@@ -52,7 +73,7 @@
 
 截图、标注、录屏等能力继承自 Snow Shot。选区下的 AI 输入框、会话选择、截图来源和独立的 macOS 应用体验由本分支加入。[查看改动和许可范围](NOTICE.md)
 
-## 安装与第一次使用
+## macOS 安装与第一次使用
 
 当前 **2.0.3 发布源码**，面向 **Apple 芯片 Mac，macOS 15 及以上**。请使用下方命令构建，或下载 [包含所需子模块的源码包](https://github.com/kiiiiiritoooo/codex-shot/releases/download/v2.0.3/Codex-Shot-2.0.3-source.zip)。GitHub 自动生成的 Source code 压缩包不包含子模块内容。上游 Snow Shot 的安装包、Homebrew 和 Windows 下载渠道不包含本分支的 AI 功能。
 
@@ -80,7 +101,7 @@
 
 两条路径都无需在 Codex Shot 中填写 API 密钥或启用 MCP。目标工具可能把内容发送到其在线服务并使用你的额度。若发送状态不明，请先检查目标会话，避免重复提交。[详细数据流、代理与故障处理](CODEX-SHOT.md)
 
-## 从源码构建
+## 在 macOS 上从源码构建
 
 先准备 macOS 15+ SDK、Xcode 和 Metal 工具、Rust 1.97.1、Python 3.12、CMake 4.2+、Ninja、pkg-config 和 Git。首次构建会下载依赖并构建静态 Qt 6.12.0。仅有 Command Line Tools 时请先看[构建指南](CODEX-SHOT.md#构建应用)。
 

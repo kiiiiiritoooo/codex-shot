@@ -12,7 +12,7 @@ assignees: ""
 ### 环境 / Environment
 
 - Codex Shot 版本或提交 / Version or commit
-- macOS、芯片、界面语言 / macOS, chip, language
+- 操作系统和版本、处理器架构、界面语言 / OS version, CPU architecture, language
 - 涉及 AI 时的目标及版本 / AI client and version, if relevant
 - 模式 / Mode (local, new or existing conversation, with or without a project)
 

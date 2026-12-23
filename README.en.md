@@ -2,20 +2,20 @@
   <img src="docs/codex-shot/app-icon.png" alt="Codex Shot icon" width="80" height="80">
   <h1>Codex Shot</h1>
   <p><strong>Mark up a screenshot, type a question and press Return to send both to Codex or Antigravity.</strong><br>
-  Based on <a href="https://github.com/mg-chao/snow-shot">Snow Shot</a> · macOS 15+ · Apple silicon · <a href="LICENSE">GPL-3.0-or-later</a> · <a href="README.md">简体中文</a></p>
+  Based on <a href="https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot">Snow Shot</a> · macOS 15+ (Apple silicon) · <a href="windows/README.md#english">Windows x64 preview</a> · <a href="LICENSE">GPL-3.0-or-later</a> · <a href="README.md">简体中文</a></p>
 </div>
 
 ![The Codex Shot input bar under the selection sends a marked-up screenshot and a question to a new Codex chat with no project selected](docs/codex-shot/capture-general.png)
 
 <div align="center">
-  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">Source release</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1"><strong>Windows x64 download</strong></a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">macOS source</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
 </div>
 
 **Codex Shot is an independent fork of [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot).** Thank you to [mg-chao](https://github.com/mg-chao) and the Snow Shot contributors. This project is unaffiliated with the Snow Shot team, OpenAI and Google.
 
 ## Try a capture
 
-Press **⌥⌘1** and drag to select a region. Mark the area you want to ask about, then type “How could I make the highlighted area clearer?” below the selection. Choose **No project** and **New chat**, then press **Return**. Open the destination app to follow the conversation and review permission requests.
+Press **⌥⌘1** on Mac or **Ctrl + Alt + 1** on Windows and drag to select a region. Mark the area you want to ask about, then type “How could I make the highlighted area clearer?” below the selection. Choose **No project** and **New chat**, then press **Return**. Open the destination app to follow the conversation and review permission requests.
 
 - Choose a project if you want the AI to work in a specific folder.
 - Start a new conversation or search available conversations for the selected project. Switching projects clears the previous conversation and preserves the image and draft.
@@ -37,7 +37,28 @@ The screenshots show the native app in Simplified Chinese. Offscreen tests use g
 
 </details>
 
-## What the app does
+## Windows x64 preview
+
+[Download 2.1.0-beta.1](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1) · [Usage and limitations](windows/README.md#english) · [Rust sources](windows/src/)
+
+The unsigned portable ZIP targets Windows 10 22H2 and Windows 11 x64. Verify the file ending in **windows-x64.zip** against SHA256SUMS, extract it and run **Codex Shot.exe**.
+
+- **Capture** regions, windows or displays. Annotate, pin, save PNGs, stitch scrolling areas, recognize text and QR codes or record silent GIFs. This native Rust app reuses Snow Shot’s stitching library.
+- **Route** each capture to a new or existing chat, with or without a project. Codex requires a compatible desktop app and CLI. Antigravity uses Windows UI Automation and the clipboard. Use one visible English-language window. Local queues were tested with the official Windows Codex CLI. Live account delivery still needs verification.
+- **Platform differences** include the macOS video and audio recorder, online translation and history manager, which are outside this Windows preview.
+
+![Windows selection with an arrow, source, destination, project and conversation controls](docs/codex-shot/windows-capture.png)
+
+<details>
+<summary>Windows settings and app detection</summary>
+
+![Default client, hotkey, language, source and local copy settings](docs/codex-shot/windows-settings.png)
+
+</details>
+
+The Windows renderer produced these two previews with synthetic content and sample applications.
+
+## macOS features
 
 | Area | Capabilities |
 | --- | --- |
@@ -54,7 +75,7 @@ Snow Shot provides the capture, annotation, pinning, recognition and recording f
 
 ## Build on macOS
 
-Version 2.0.3 is a **source release** for Apple silicon Macs running macOS 15 or later. The main app is written in C++ and Qt, with Rust components and Objective-C++ for macOS integration. The Windows and Intel files inherited from upstream do not indicate support for the Codex Shot integrations on those platforms.
+Version 2.0.3 is a **source release** for Apple silicon Macs running macOS 15 or later. The main app is written in C++ and Qt, with Rust components and Objective-C++ for macOS integration. The Windows preview has a separate Rust build.
 
 Prepare a macOS 15+ SDK, Xcode with the Metal tools, Rust 1.97.1 via rustup, Python 3.12, CMake 4.2+, Ninja, pkg-config and Git. The first build downloads dependencies and builds static Qt 6.12.0. The [upstream toolchain guide](docs-macos-build.md#prerequisites) covers the platform prerequisites.
 
@@ -78,7 +99,7 @@ The initializer creates a local signing identity in your login keychain and pins
 
 If you have only Command Line Tools, set `CODEX_SHOT_OCR_BINARY` to the signed arm64 OCR worker from the upstream 1.9.3 build. The build checks its signature and pinned digest. Use a full Xcode and Metal toolchain to build the worker from source. For packaging details, see the [Chinese build guide](CODEX-SHOT.md#构建应用).
 
-## Set up delivery
+## Set up delivery on macOS
 
 <img src="docs/codex-shot/settings.png" alt="Default AI client, app detection and source attribution preferences" width="740">
 
