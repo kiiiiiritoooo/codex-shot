@@ -26,11 +26,14 @@ impl Drop for Open {
 struct Format(u32, HGLOBAL);
 impl Format {
     fn new(id: u32, data: &[u8]) -> Result<Self> {
-        if id == 0 || data.is_empty() {
+        Self::filled(id, data.len(), |out| out.copy_from_slice(data))
+    }
+    fn filled(id: u32, len: usize, fill: impl FnOnce(&mut [u8])) -> Result<Self> {
+        if id == 0 || len == 0 {
             return Err(Problem::Clipboard);
         }
         unsafe {
-            let global = GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, data.len());
+            let global = GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT, len);
             if global.is_null() {
                 return Err(Problem::Clipboard);
             }
@@ -39,7 +42,9 @@ impl Format {
             if dst.is_null() {
                 return Err(Problem::Clipboard);
             }
-            std::ptr::copy_nonoverlapping(data.as_ptr(), dst.cast(), data.len());
+            // SAFETY: the new, zero-initialized block is locked exclusively for
+            // the duration of this call. No reference escapes to the clipboard.
+            fill(std::slice::from_raw_parts_mut(dst.cast(), len));
             GlobalUnlock(global);
             Ok(mem)
         }
@@ -75,30 +80,39 @@ fn text_data(s: &str) -> Result<Format> {
         .collect();
     Format::new(CF_UNICODETEXT as u32, &data)
 }
-fn image_data(png: &[u8]) -> Result<Vec<Format>> {
-    let image = Raster::decode(png)?;
-    let mut dib = Vec::with_capacity(40 + image.bytes.len());
-    for field in [
-        size_of::<BITMAPINFOHEADER>() as i32,
-        image.w,
-        image.h,
-        0x00200001,
-        0,
-        image.bytes.len() as i32,
-        0,
-        0,
-        0,
-        0,
-    ] {
-        dib.extend(field.to_le_bytes());
-    }
-    for row in image.bytes.chunks_exact(image.w as usize * 4).rev() {
-        dib.extend_from_slice(row)
-    }
-    Ok(vec![
-        Format::new(registered("PNG"), png)?,
-        Format::new(CF_DIB as u32, &dib)?,
-    ])
+fn image_data(image: &Raster, area: Rect, png: &[u8]) -> Result<Vec<Format>> {
+    let rows = image.rows(area)?;
+    let header = size_of::<BITMAPINFOHEADER>();
+    let bytes = 4 * area.area() as usize;
+    let dib = Format::filled(CF_DIB as u32, header + bytes, |buf| {
+        let fields = [
+            header as i32,
+            area.w,
+            area.h,
+            0x00200001,
+            0,
+            bytes as i32,
+            0,
+            0,
+            0,
+            0,
+        ];
+        for (dst, field) in buf[..header].chunks_exact_mut(4).zip(fields) {
+            dst.copy_from_slice(&field.to_le_bytes());
+        }
+        // DIB rows are bottom-up. The alpha byte of a captured BGRA surface
+        // might be zero, so make the exported pixels explicitly opaque.
+        for (dst, src) in buf[header..]
+            .chunks_exact_mut(area.w as usize * 4)
+            .zip(rows.rev())
+        {
+            dst.copy_from_slice(src);
+            for alpha in dst[3..].iter_mut().step_by(4) {
+                *alpha = 255;
+            }
+        }
+    })?;
+    Ok(vec![Format::new(registered("PNG"), png)?, dib])
 }
 
 fn replace(data: Vec<Format>) -> Result<()> {
@@ -114,8 +128,8 @@ fn replace(data: Vec<Format>) -> Result<()> {
     ret
 }
 
-pub fn copy_png(owner: HWND, png: &[u8]) -> Result<()> {
-    let data = image_data(png)?;
+pub fn copy_image(owner: HWND, image: &Raster, area: Rect, png: &[u8]) -> Result<()> {
+    let data = image_data(image, area, png)?;
     let _guard = Open::lock(owner)?;
     replace(data)
 }
@@ -233,7 +247,8 @@ impl Backup {
         self.stage(vec![text_data(text)?])
     }
     pub fn png(&mut self, png: &[u8]) -> Result<()> {
-        self.stage(image_data(png)?)
+        let image = Raster::decode(png)?;
+        self.stage(image_data(&image, image.bounds(), png)?)
     }
     pub fn restore(&mut self) -> Result<()> {
         if !self.changed {
@@ -258,10 +273,11 @@ mod tests {
     use super::*;
     #[test]
     fn png_and_dib_serialize_top_and_bottom_rows_correctly() {
-        let mut img = Raster::new(1, 2).unwrap();
-        img.bytes
-            .copy_from_slice(&[20, 40, 90, 255, 100, 120, 200, 255]);
-        let formats = image_data(&img.png().unwrap()).unwrap();
+        let mut img = Raster::new(3, 2).unwrap();
+        img.bytes[4..8].copy_from_slice(&[20, 40, 90, 0]);
+        img.bytes[16..20].copy_from_slice(&[100, 120, 200, 255]);
+        let area = rect(1, 0, 1, 2);
+        let formats = image_data(&img, area, &img.png_region(area).unwrap()).unwrap();
         let handle = formats[1].1;
         unsafe {
             let p = GlobalLock(handle);

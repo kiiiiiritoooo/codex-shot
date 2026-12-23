@@ -264,7 +264,7 @@ pub fn home(
     s.text(r(28, 491, 647, 25), info, d(13), 500, 0x9c4428, DT_LEFT);
     s.text(
         r(28, 522, 355, 32),
-        &format!("{}   ·   GPL-3.0+", t("Based on Snow Shot")),
+        "Codex Shot   ·   GPL-3.0+",
         d(13),
         400,
         MUTED,
@@ -553,7 +553,11 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
         ui.choice(
             row(15, 145, 146, 34),
             A::Menu(Menu::Tool),
-            e.target.tool.name(),
+            if e.can_use(e.target.tool) {
+                e.target.tool.name()
+            } else {
+                t("Not detected")
+            },
             true,
         );
         ui.choice(row(169, 145, 212, 34), A::Menu(Menu::Project), label, false);
@@ -874,9 +878,34 @@ mod tests {
         }
     }
     #[test]
+    fn local_only_capture_starts_compact_and_missing_handlers_do_not_win() {
+        let mut clients = fake();
+        let settings = Settings::default();
+        assert_eq!(clients.preferred(Tool::Codex), Tool::Codex);
+        assert_eq!(clients.preferred(Tool::Antigravity), Tool::Antigravity);
+        clients.registered = false;
+        assert_eq!(clients.preferred(Tool::Codex), Tool::Antigravity);
+        clients.gravity = None;
+        let mut e = Editor::new(
+            rect(0, 0, 960, 640),
+            Raster::new(960, 640).unwrap(),
+            vec![],
+            &settings,
+            &clients,
+        );
+        e.select(rect(15, 15, 340, 180)).unwrap();
+        assert!(e.collapsed);
+        assert_eq!(e.card().h, 54);
+        e.choose(A::Collapse).unwrap();
+        e.has_text = true;
+        assert!(!e.can_send());
+        assert!(e.png().is_ok());
+    }
+    #[test]
     fn drawing_undo_and_redo_use_the_same_pixels_as_send() {
         let mut e = example(1100, 740);
         let first = e.exported().unwrap();
+        assert_eq!(e.png().unwrap(), first.png().unwrap());
         e.choose(A::Undo).unwrap();
         assert_ne!(first.rgb(), e.exported().unwrap().rgb());
         e.choose(A::Redo).unwrap();

@@ -60,15 +60,50 @@ fn value(e: &Element) -> Option<String> {
 fn normalized(v: &str) -> String {
     v.replace("\r\n", "\n").trim().to_owned()
 }
-fn route(url: &str) -> Option<&str> {
-    let path = url.split(['?', '#']).next()?;
-    let path = if path.starts_with('/') {
-        path
-    } else {
-        let (_, host) = path.split_once("://")?;
-        &host[host.find('/')?..]
-    };
-    (path == "/" || path.strip_prefix("/c/").is_some_and(core_app::valid_id)).then_some(path)
+fn route(url: &str) -> Option<(&str, &str)> {
+    let url = url.split(['?', '#']).next()?;
+    let (scheme, rest) = url.split_once("://")?;
+    if !matches!(scheme, "http" | "https") {
+        return None;
+    }
+    let (host, path) = rest.split_at(rest.find('/')?);
+    let suffix = ["localhost", "127.0.0.1", "[::1]"]
+        .into_iter()
+        .find_map(|local| host.strip_prefix(local))?;
+    if !suffix.is_empty() {
+        let port = suffix.strip_prefix(':')?;
+        if !port.bytes().all(|b| b.is_ascii_digit()) || port.parse::<u16>().ok()? == 0 {
+            return None;
+        }
+    }
+    (path == "/" || path.strip_prefix("/c/").is_some_and(core_app::valid_id))
+        .then_some((&url[..url.len() - path.len()], path))
+}
+
+// Chromium may expose the URL as the legacy accessible value. Never fall
+// back to document text or a link's visible title to identify a conversation.
+fn address(element: &Element) -> Option<(String, String)> {
+    let raw = unsafe {
+        element
+            .GetCurrentPatternAs::<IUIAutomationLegacyIAccessiblePattern>(
+                UIA_LegacyIAccessiblePatternId,
+            )
+            .and_then(|p| p.CurrentValue())
+            .ok()
+            .filter(|v| !v.is_empty())
+            .or_else(|| {
+                element
+                    .GetCurrentPatternAs::<IUIAutomationValuePattern>(UIA_ValuePatternId)
+                    .and_then(|p| p.CurrentValue())
+                    .ok()
+            })?
+    }
+    .to_string();
+    let (origin, path) = route(&raw)?;
+    Some((origin.into(), path.into()))
+}
+fn matches_route(element: &Element, origin: &str, path: &str) -> bool {
+    address(element).is_some_and(|(o, p)| o == origin && p == path)
 }
 
 fn invoke(e: &Element) -> bool {
@@ -171,7 +206,7 @@ impl Ui {
     }
     fn document(&self) -> Option<Element> {
         self.one(&self.root, UIA_DocumentControlTypeId, |d| {
-            value(d).as_deref().and_then(route).is_some()
+            address(d).is_some()
         })
     }
     fn input(&self, doc: &Element) -> Option<Element> {
@@ -255,7 +290,7 @@ impl Ui {
         option.is_some_and(|e| invoke(&e))
             && wait(1800, || self.project_selected(doc, p).then_some(())).is_some()
     }
-    fn at(&self, edit: &Element, expected: &str, p: &Project) -> bool {
+    fn at(&self, edit: &Element, origin: &str, expected: &str, p: &Project) -> bool {
         if unsafe { GetForegroundWindow() } != self.window
             || !unsafe { edit.CurrentHasKeyboardFocus() }.is_ok_and(|v| v.as_bool())
         {
@@ -264,7 +299,7 @@ impl Ui {
         let Some(doc) = self.document() else {
             return false;
         };
-        value(&doc).as_deref().and_then(route) == Some(expected)
+        matches_route(&doc, origin, expected)
             && (expected != "/" || self.project_selected(&doc, p))
             && self.input(&doc).is_some_and(|e| {
                 unsafe { self.api.CompareElements(&e, edit) }.is_ok_and(|v| v.as_bool())
@@ -336,10 +371,11 @@ pub fn send(owner: HWND, path: &Path, home: &Path, job: &Submission) -> Result<(
     if !ui.ready(&input) {
         return Err(Problem::Busy);
     }
-    if value(&doc).as_deref().and_then(route) != Some(&expected) {
+    let (origin, current) = address(&doc).ok_or(Problem::ChatChanged)?;
+    if current != expected {
         let link = ui
             .one(&doc, UIA_HyperlinkControlTypeId, |e| {
-                value(e).as_deref().and_then(route) == Some(&expected)
+                matches_route(e, &origin, &expected)
             })
             .ok_or(Problem::ChatChanged)?;
         if !invoke(&link) {
@@ -348,7 +384,7 @@ pub fn send(owner: HWND, path: &Path, home: &Path, job: &Submission) -> Result<(
     }
     let doc = wait(4500, || {
         ui.document()
-            .filter(|e| value(e).as_deref().and_then(route) == Some(&expected))
+            .filter(|e| matches_route(e, &origin, &expected))
     })
     .ok_or(Problem::ChatChanged)?;
     if expected == "/" && !ui.select(&doc, p) {
@@ -359,7 +395,7 @@ pub fn send(owner: HWND, path: &Path, home: &Path, job: &Submission) -> Result<(
         return Err(Problem::Busy);
     }
     unsafe { edit.SetFocus() }.map_err(|_| Problem::Unavailable)?;
-    let at = || ui.at(&edit, &expected, p);
+    let at = || ui.at(&edit, &origin, &expected, p);
     wait(1500, || at().then_some(())).ok_or(Problem::Unavailable)?;
     let scope = ui.composer(&edit).ok_or(Problem::Unavailable)?;
     validate(home, job)?;
@@ -398,9 +434,8 @@ pub fn send(owner: HWND, path: &Path, home: &Path, job: &Submission) -> Result<(
     }
     wait(5000, || {
         let doc = ui.document()?;
-        let path = value(&doc)?;
-        let after = route(&path)?;
-        if after == "/" || (expected != "/" && after != expected) {
+        let (host, after) = address(&doc)?;
+        if host != origin || after == "/" || (expected != "/" && after != expected) {
             return None;
         }
         let input = ui.input(&doc)?;
@@ -415,16 +450,29 @@ mod tests {
     use super::*;
     #[test]
     fn routes_are_exact_and_never_derived_from_visible_chat_titles() {
-        assert_eq!(route("app://antigravity/"), Some("/"));
         assert_eq!(
-            route("app://antigravity/c/12345678-1111-4222-8222-000000000010?x=1"),
-            Some("/c/12345678-1111-4222-8222-000000000010")
+            route("http://localhost:8151/"),
+            Some(("http://localhost:8151", "/"))
+        );
+        assert_eq!(route("https://[::1]/"), Some(("https://[::1]", "/")));
+        assert_eq!(
+            route("http://127.0.0.1:3000/c/12345678-1111-4222-8222-000000000010?x=1"),
+            Some((
+                "http://127.0.0.1:3000",
+                "/c/12345678-1111-4222-8222-000000000010"
+            ))
         );
         for path in [
-            "/c/foo",
-            "/chat",
-            "/c/../../",
-            "/c/12345678-1111-4222-8222-000000000010/echo",
+            "http://localhost/c/foo",
+            "http://localhost/chat",
+            "http://localhost/c/../../",
+            "http://localhost/c/12345678-1111-4222-8222-000000000010/echo",
+            "https://example.org/",
+            "https://localhost@other.example/",
+            "https://localhost:70000/",
+            "https://localhost.example/",
+            "file://localhost/",
+            "/",
             "",
         ] {
             assert_eq!(route(path), None)

@@ -206,7 +206,7 @@ impl Editor {
             color: 0,
             width: 3,
             info: String::new(),
-            collapsed: false,
+            collapsed: !clients.usable(tool),
             label_at: None,
             busy: false,
             has_text: false,
@@ -310,14 +310,22 @@ impl Editor {
         }
         Ok(())
     }
-    pub fn exported(&self) -> Result<Raster> {
+    pub fn pixels(&self) -> Result<(&Raster, Rect)> {
         if let Some(p) = &self.preview {
-            return Ok(p.clone());
+            return Ok((p, p.bounds()));
         }
         if !self.marks.is_empty() {
             return Err(Problem::Capture);
         }
-        self.original.crop(self.selection)
+        Ok((&self.original, self.selection))
+    }
+    pub fn png(&self) -> Result<Vec<u8>> {
+        let (image, area) = self.pixels()?;
+        image.png_region(area)
+    }
+    pub fn exported(&self) -> Result<Raster> {
+        let (image, area) = self.pixels()?;
+        image.crop(area)
     }
     pub fn select(&mut self, r: Rect) -> Result<()> {
         self.selection = r.clip(self.original.bounds());

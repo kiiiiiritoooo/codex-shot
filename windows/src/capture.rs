@@ -145,14 +145,23 @@ impl Raster {
     pub fn bounds(&self) -> Rect {
         rect(0, 0, self.w, self.h)
     }
-    pub fn crop(&self, r: Rect) -> Result<Self> {
-        if r != r.clip(self.bounds()) || r.area() == 0 {
+    /// Iterate an in-bounds selection without allocating a second pixel buffer.
+    pub fn rows(&self, r: Rect) -> Result<impl DoubleEndedIterator<Item = &[u8]>> {
+        if r.area() == 0 || r.x < 0 || r.y < 0 || r.x > self.w - r.w || r.y > self.h - r.h {
             return Err(Problem::Invalid);
         }
+        let offset = (r.y * self.w + r.x) as usize * 4;
+        let stride = self.w as usize * 4;
+        Ok((0..r.h as usize).map(move |y| {
+            let start = offset + y * stride;
+            &self.bytes[start..start + r.w as usize * 4]
+        }))
+    }
+    pub fn crop(&self, r: Rect) -> Result<Self> {
+        let rows = self.rows(r)?;
         let mut out = Self::new(r.w, r.h)?;
-        for (y, row) in out.bytes.chunks_exact_mut(r.w as usize * 4).enumerate() {
-            let i = ((r.y as usize + y) * self.w as usize + r.x as usize) * 4;
-            row.copy_from_slice(&self.bytes[i..i + row.len()]);
+        for (dst, row) in out.bytes.chunks_exact_mut(r.w as usize * 4).zip(rows) {
+            dst.copy_from_slice(row);
         }
         Ok(out)
     }
@@ -170,17 +179,21 @@ impl Raster {
             .collect()
     }
     pub fn png(&self) -> Result<Vec<u8>> {
+        self.png_region(self.bounds())
+    }
+    pub fn png_region(&self, area: Rect) -> Result<Vec<u8>> {
         use std::io::Write;
+        let rows = self.rows(area)?;
         let mut out = Vec::new();
         {
-            let mut enc = png::Encoder::new(&mut out, self.w as u32, self.h as u32);
+            let mut enc = png::Encoder::new(&mut out, area.w as u32, area.h as u32);
             enc.set_color(png::ColorType::Rgb);
             enc.set_depth(png::BitDepth::Eight);
             enc.set_compression(png::Compression::Fast);
             let mut writer = enc.write_header().map_err(|_| Problem::Io)?;
             let mut stream = writer.stream_writer().map_err(|_| Problem::Io)?;
-            let mut rgb = vec![0; self.w as usize * 3];
-            for row in self.bytes.chunks_exact(self.w as usize * 4) {
+            let mut rgb = vec![0; area.w as usize * 3];
+            for row in rows {
                 for (dest, p) in rgb.chunks_exact_mut(3).zip(row.chunks_exact(4)) {
                     dest.copy_from_slice(&[p[2], p[1], p[0]]);
                 }
@@ -322,6 +335,26 @@ mod tests {
         assert!(r.crop(rect(-1, 0, 5, 5)).is_err());
         assert!(Raster::new(60000, 60000).is_err());
         assert!(r.qr().is_err());
+    }
+    #[test]
+    fn streaming_subregion_matches_a_separate_crop_in_both_row_orders() {
+        let mut img = Raster::new(37, 17).unwrap();
+        for (i, b) in img.bytes.iter_mut().enumerate() {
+            *b = i as u8;
+        }
+        for r in [img.bounds(), rect(3, 1, 11, 8), rect(36, 16, 1, 1)] {
+            let crop = img.crop(r).unwrap();
+            assert_eq!(img.png_region(r).unwrap(), crop.png().unwrap());
+            assert!(
+                img.rows(r)
+                    .unwrap()
+                    .rev()
+                    .eq(crop.bytes.chunks_exact(r.w as usize * 4).rev())
+            );
+        }
+        for invalid in [rect(0, 0, 0, 4), rect(37, 0, 1, 1), rect(i32::MAX, 1, 3, 1)] {
+            assert!(img.png_region(invalid).is_err());
+        }
     }
     #[test]
     fn dock_clamps_to_secondary_monitor_and_avoids_the_selection() {

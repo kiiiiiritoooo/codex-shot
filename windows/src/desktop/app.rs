@@ -124,7 +124,8 @@ impl App {
     pub fn error(&mut self, e: Problem) {
         let s = text::message(self.lang(), e);
         if let Some(ed) = &mut self.ed {
-            ed.busy = false;
+            // Only the worker that set busy may clear it. A project lookup
+            // can fail independently while OCR is still running.
             ed.info = s.into();
             self.arrange(false);
         } else {
@@ -432,16 +433,16 @@ impl App {
                 Media::Long(r) => {
                     let png = r.png()?;
                     self.archive(&png)?;
-                    clipboard::copy_png(self.main, &png)?;
+                    clipboard::copy_image(self.main, &r, r.bounds(), &png)?;
                     self.notify(self.t("Copied"));
                 }
             }
             return Ok(());
         }
         let Some(e) = &mut self.ed else { return Ok(()) };
-        e.loading = None;
         match out {
             Output::Projects(all) => {
+                e.loading = None;
                 e.projects = all?;
                 let last = self.settings.last_project(e.target.tool);
                 if let Some(p) = e.projects.iter().find(|p| p.id == last) {
@@ -453,11 +454,14 @@ impl App {
                 self.arrange(false)
             }
             Output::Chats(all) => {
+                e.loading = None;
                 e.chats = all?;
-                if e.picker.is_none() {
+                if !e.busy && e.picker.is_none() {
                     e.menu(Menu::Chat);
                     clear(self.controls.search);
                     self.arrange(true)
+                } else {
+                    refresh(self.overlay);
                 }
             }
             Output::Text(text) => {
@@ -526,7 +530,7 @@ impl App {
         if text.trim().is_empty() || !e.active() {
             return Err(Problem::Invalid);
         }
-        let png = e.exported()?.png()?;
+        let png = e.png()?;
         let job = Submission {
             target: e.target.clone(),
             prompt: core_app::with_source(&text, e.chosen(), self.t("Source app")),
@@ -720,9 +724,10 @@ impl App {
                 return Ok(());
             }
             A::Copy => {
-                let png = e.exported()?.png()?;
+                let (src, area) = self.ed.as_ref().ok_or(Problem::Empty)?.pixels()?;
+                let png = src.png_region(area)?;
                 self.archive(&png)?;
-                clipboard::copy_png(self.overlay, &png)?;
+                clipboard::copy_image(self.overlay, src, area, &png)?;
                 self.dismiss();
                 self.notify(self.t("Copied"));
                 return Ok(());
@@ -743,7 +748,7 @@ impl App {
                 if let Some(path) =
                     platform::file_dialog(self.overlay, "png", &format!("{}.png", stamp()), true)
                 {
-                    let bytes = e.exported()?.png()?;
+                    let bytes = e.png()?;
                     media::save_png(&path, &bytes)?;
                     self.dismiss();
                     self.notify(self.t("Saved"));

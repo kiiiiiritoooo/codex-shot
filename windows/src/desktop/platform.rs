@@ -250,6 +250,19 @@ pub struct Clients {
     pub gravity_home: PathBuf,
     pub registered: bool,
 }
+// npm installs the native payload as a platform-specific optional dependency.
+// It may be hoisted beside @openai/codex or nested under it. Never invoke a
+// .cmd or .ps1 shim using a shell.
+fn npm_executables(prefix: &Path) -> [PathBuf; 3] {
+    let openai = prefix.join("node_modules/@openai");
+    let package = openai.join("codex");
+    [
+        package.join("node_modules/@openai/codex-win32-x64"),
+        openai.join("codex-win32-x64"),
+        package,
+    ]
+    .map(|base| base.join("vendor/x86_64-pc-windows-msvc/bin/codex.exe"))
+}
 impl Clients {
     pub fn discover(settings: &Settings, list: &[Window]) -> Self {
         let profile = directory("USERPROFILE")
@@ -301,16 +314,21 @@ impl Clients {
             }
         }
         cli.push(profile.join(".local/bin/codex.exe"));
-        cli.push(appdata.join("Microsoft/WindowsApps/codex.exe"));
         if let Some(data) = directory("APPDATA") {
-            let npm = data.join("npm/node_modules/@openai/codex");
-            for p in [&npm, &npm.join("node_modules/@openai/codex-win32-x64")] {
-                cli.push(p.join("vendor/x86_64-pc-windows-msvc/codex/codex.exe"));
-            }
+            cli.extend(npm_executables(&data.join("npm")));
         }
+        if let Some(prefix) = directory("NPM_CONFIG_PREFIX") {
+            cli.extend(npm_executables(&prefix));
+        }
+        cli.push(appdata.join("Microsoft/WindowsApps/codex.exe"));
         // Do not probe the working directory or spawn a .cmd / shell shim.
         if let Some(path) = env::var_os("PATH") {
-            for dir in env::split_paths(&path).filter(|p| p.is_absolute()) {
+            for dir in env::split_paths(&path)
+                .filter(|p| p.is_absolute() && !p.to_string_lossy().starts_with(r"\\"))
+            {
+                if dir.join("codex.cmd").is_file() {
+                    cli.extend(npm_executables(&dir));
+                }
                 let exe = dir.join("codex.exe");
                 if protocol.as_deref() != Some(&exe) && !dir.join("resources/app.asar").exists() {
                     cli.push(exe);
@@ -367,5 +385,31 @@ impl Clients {
             Tool::Codex => self.codex.as_ref().ok_or(Problem::NoClient)?.chats(p),
             Tool::Antigravity => route::gravity_chats(&self.gravity_home, p),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn official_npm_cli_is_discoverable_without_executing_a_shell() {
+        let prefix = Path::new(r"C:\Example User\npm");
+        let paths = npm_executables(prefix);
+        for package in [
+            "codex/node_modules/@openai/codex-win32-x64",
+            "codex-win32-x64",
+            "codex",
+        ] {
+            let file = prefix
+                .join("node_modules/@openai")
+                .join(package)
+                .join("vendor/x86_64-pc-windows-msvc/bin/codex.exe");
+            assert!(paths.contains(&file));
+        }
+        assert!(
+            paths
+                .iter()
+                .all(|p| p.is_absolute() && p.ends_with("bin/codex.exe"))
+        );
     }
 }
