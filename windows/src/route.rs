@@ -31,6 +31,55 @@ fn norm(raw: &str) -> String {
     s.strip_prefix("//?/").unwrap_or(&s).to_lowercase()
 }
 
+// A Windows client can expand an 8.3 path or return a verbatim directory.
+// Resolve aliases only for local drives. Never probe network shares here.
+pub fn same_directory(a: &str, b: &str) -> bool {
+    if !absolute(a) || !absolute(b) {
+        return false;
+    }
+    let (left, right) = (norm(a), norm(b));
+    if left == right {
+        return true;
+    }
+    #[cfg(windows)]
+    if left.as_bytes().get(1) == Some(&b':') && right.as_bytes().get(1) == Some(&b':') {
+        use std::os::windows::fs::OpenOptionsExt;
+        use std::os::windows::io::AsRawHandle;
+        use windows_sys::Win32::Storage::FileSystem::{
+            BY_HANDLE_FILE_INFORMATION, FILE_ATTRIBUTE_DIRECTORY, FILE_FLAG_BACKUP_SEMANTICS,
+            GetFileInformationByHandle,
+        };
+        // String canonicalization can preserve the short alias. Compare the
+        // directory identities while both handles are open instead.
+        let identify = |path: &str| {
+            let file = fs::OpenOptions::new()
+                .access_mode(0)
+                .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
+                .open(path)
+                .ok()?;
+            let mut info = BY_HANDLE_FILE_INFORMATION::default();
+            if unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut info) } == 0
+                || info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY == 0
+                || (info.nFileIndexLow == 0 && info.nFileIndexHigh == 0)
+            {
+                return None;
+            }
+            Some((
+                file,
+                (
+                    info.dwVolumeSerialNumber,
+                    info.nFileIndexHigh,
+                    info.nFileIndexLow,
+                ),
+            ))
+        };
+        if let (Some((_a, first)), Some((_b, second))) = (identify(a), identify(b)) {
+            return first == second;
+        }
+    }
+    false
+}
+
 pub fn absolute(s: &str) -> bool {
     let b = s.as_bytes();
     !s.contains('\0')
@@ -232,7 +281,7 @@ pub fn check_created(row: &Value, id: &str, project: &Project, cwd: &str) -> Res
     if !correct
         || !valid_id(id)
         || row["id"] != id
-        || norm(str_field(row, "cwd")) != norm(cwd)
+        || !same_directory(str_field(row, "cwd"), cwd)
         || flag(row, "archived")
         || flag(row, "ephemeral")
         || row["canAcceptDirectInput"] == false
@@ -366,6 +415,38 @@ mod tests {
             &json!({"id":"other","name":"Two","roots":[{"path":"D:\\Two"}]}),
         );
         all
+    }
+    #[test]
+    fn directory_matching_keeps_folders_distinct() {
+        assert!(same_directory(r"C:\Demo\Work\", r"\\?\C:\Demo\Work"));
+        assert!(same_directory(r"D:\Users\Demo", "d:/users/demo"));
+        assert!(!same_directory("work", "work"));
+        assert!(!same_directory(r"C:\Test\..\Demo", r"C:\Demo"));
+        assert!(!same_directory(r"C:\Demo\One", r"C:\Demo\Two"));
+    }
+    #[cfg(windows)]
+    #[test]
+    fn native_short_and_canonical_names_match_only_the_same_folder() {
+        use std::os::windows::ffi::OsStrExt;
+        use windows_sys::Win32::Storage::FileSystem::GetShortPathNameW;
+        let dir = temp();
+        let long = dir.join("Sample Workspace with spaces");
+        let other = dir.join("Sample Workspace with spaces 2");
+        fs::create_dir(&long).unwrap();
+        fs::create_dir(&other).unwrap();
+        let source: Vec<_> = long.as_os_str().encode_wide().chain([0]).collect();
+        let mut buf = vec![0; 32768];
+        let n = unsafe { GetShortPathNameW(source.as_ptr(), buf.as_mut_ptr(), buf.len() as u32) };
+        assert!(n > 0 && (n as usize) < buf.len());
+        let short = String::from_utf16(&buf[..n as usize]).unwrap();
+        let actual = fs::canonicalize(&long).unwrap();
+        assert!(same_directory(&short, actual.to_str().unwrap()));
+        assert!(same_directory(
+            long.join(".").to_str().unwrap(),
+            actual.to_str().unwrap()
+        ));
+        assert!(!same_directory(&short, other.to_str().unwrap()));
+        fs::remove_dir_all(dir).unwrap();
     }
     #[test]
     fn never_confuse_general_with_project_or_children() {
