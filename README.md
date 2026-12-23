@@ -1,32 +1,35 @@
 <div align="center">
-  <img src="snow_shot/resources/app-icon.svg" alt="Codex Shot 图标" width="88" height="88">
+  <img src="docs/codex-shot/app-icon.png" alt="Codex Shot 图标" width="80" height="80">
   <h1>Codex Shot</h1>
-  <p><strong>框选屏幕，写下需求，把带标注的截图直接发到 Codex 或 Antigravity。</strong></p>
-  <p>macOS 15+ · Apple 芯片 · <a href="LICENSE">GPL-3.0-or-later</a></p>
-  <p>简体中文 · <a href="README.en.md">English</a> · <a href="CODEX-SHOT.md">使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">下载源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
+  <p><strong>框选、标注、写下需求，按回车把截图和文字一起发给 Codex 或 Antigravity。</strong><br>
+  基于 <a href="https://github.com/mg-chao/snow-shot">Snow Shot</a> 二次开发 · macOS 15+ · Apple 芯片 · <a href="LICENSE">GPL-3.0-or-later</a> · <a href="README.en.md">English</a></p>
 </div>
 
-**Codex Shot 基于 [Snow Shot](https://github.com/mg-chao/snow-shot) 二次开发**，从 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 分支而来。感谢原作者 [mg-chao](https://github.com/mg-chao) 和所有上游贡献者。此项目独立维护，与 Snow Shot、OpenAI 和 Google 均无官方隶属关系。
+![在标注工具栏下写下「帮我看看标注的地方，怎么改更清楚？」，选择 Codex、无项目和新建会话](docs/codex-shot/capture-general.png)
 
-![框选并标注图片后，直接在工具栏下输入需求，选择来源、工具、项目和会话](docs/codex-shot/capture.png)
+<div align="center">
+  <p><a href="CODEX-SHOT.md">使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">下载源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
+</div>
+
+**Codex Shot 基于 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 二次开发。** 感谢原作者 [mg-chao](https://github.com/mg-chao) 和所有上游贡献者。此项目独立维护，与 Snow Shot、OpenAI 和 Google 均无官方隶属关系。
 
 ## 从一张截图开始
 
-假设你在检查界面，发现两个按钮挤在一起。按 **⌥⌘1** 框出问题，画个箭头，在选区下方输入「调整这两个按钮的间距，窄屏下也别换行」。选择对应项目，按 **回车**。图片和文字会一起进入目标会话，后续进度和授权请求在目标工具里查看。
+按 **⌥⌘1** 框选屏幕，标出想问的地方，在选区下方输入「帮我看看标注的地方，怎么改更清楚？」。像上图一样选择「无项目」和「新建会话」，按 **回车** 即可发送。后续进度和授权请求在目标工具里查看。
 
-- **想随手问一句**　选择「无项目」和「新建会话」。不需要先创建目录或把截图存成文件。
+- **想让 AI 修改代码**　选择对应项目，再说明要改动的地方。
 - **想接着上次的任务**　搜索项目或目录，在会话列表选择已有对话。切换项目会清除旧会话选择，保留当前截图和文字。
 - **想让 AI 知道截图来自哪里**　检查「来自」一栏。默认附带应用名称和标识符，可以改选、单次隐藏，也可以在设置中关闭。
 - **只想截图**　直接复制、保存或贴图。无需登录 Codex Shot，也无需安装任何 AI 客户端。
 
 <details>
-<summary><strong>查看截图操作示例</strong>　切换 AI、选择来源、无项目对话与续聊</summary>
+<summary><strong>查看截图操作示例</strong>　切换 AI、选择来源、项目内新建与续聊</summary>
 
 | 本次改用另一款 AI | 确认或隐藏来源 |
 | --- | --- |
 | ![在 Codex 和 Antigravity 之间切换](docs/codex-shot/capture-tools.png) | ![来源菜单](docs/codex-shot/capture-sources.png) |
-| **无项目新建** | **搜索并选择已有会话** |
-| ![无项目对话](docs/codex-shot/capture-general.png) | ![会话选择器](docs/codex-shot/capture-chats.png) |
+| **在项目内新建会话** | **搜索并选择已有会话** |
+| ![选择项目后新建 Codex 会话](docs/codex-shot/capture.png) | ![会话选择器](docs/codex-shot/capture-chats.png) |
 
 [已选会话](docs/codex-shot/capture-existing.png) · [实际导出的标注选区](docs/codex-shot/selection.png)
 

@@ -1,20 +1,23 @@
 <div align="center">
-  <img src="snow_shot/resources/app-icon.svg" alt="Codex Shot icon" width="88" height="88">
+  <img src="docs/codex-shot/app-icon.png" alt="Codex Shot icon" width="80" height="80">
   <h1>Codex Shot</h1>
-  <p><strong>Capture a region, mark it up and send it to a Codex or Antigravity conversation.</strong></p>
-  <p>macOS 15+ · Apple silicon · <a href="LICENSE">GPL-3.0-or-later</a></p>
-  <p><a href="README.md">简体中文</a> · English · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">Source release</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+  <p><strong>Mark up a screenshot, type a question and press Return to send both to Codex or Antigravity.</strong><br>
+  Based on <a href="https://github.com/mg-chao/snow-shot">Snow Shot</a> · macOS 15+ · Apple silicon · <a href="LICENSE">GPL-3.0-or-later</a> · <a href="README.md">简体中文</a></p>
 </div>
 
-**Codex Shot is an independently maintained fork of [Snow Shot](https://github.com/mg-chao/snow-shot), based on [version 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot).** Thank you to [mg-chao](https://github.com/mg-chao) and the Snow Shot contributors. This project is unaffiliated with the Snow Shot team, OpenAI and Google.
+![The Codex Shot input bar under the selection sends a marked-up screenshot and a question to a new Codex chat with no project selected](docs/codex-shot/capture-general.png)
 
-![A native screenshot selection, two rows of annotation tools and the AI composer beneath them](docs/codex-shot/capture.png)
+<div align="center">
+  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">Source release</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+</div>
+
+**Codex Shot is an independent fork of [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot).** Thank you to [mg-chao](https://github.com/mg-chao) and the Snow Shot contributors. This project is unaffiliated with the Snow Shot team, OpenAI and Google.
 
 ## Try a capture
 
-Press **⌥⌘1**, drag around a UI problem and draw an arrow to it. Type “Check the spacing between these buttons at narrow widths.” Pick the project and press **Return**. The selected image and your prompt arrive in the same conversation. Review the work and respond to permission requests in the destination app.
+Press **⌥⌘1** and drag to select a region. Mark the area you want to ask about, then type “How could I make the highlighted area clearer?” below the selection. Choose **No project** and **New chat**, then press **Return**. Open the destination app to follow the conversation and review permission requests.
 
-- Choose **No project** to start a general conversation. No need to create a project first.
+- Choose a project if you want the AI to work in a specific folder.
 - Start a new conversation or search available conversations for the selected project. Switching projects clears the previous conversation and preserves the image and draft.
 - Check the source app above the prompt. Change it, hide it for this capture, or turn off automatic attribution in settings.
 - For a local capture, copy, save or pin the image directly. There is no Codex Shot account. You can use the local tools without either AI client.
@@ -25,8 +28,8 @@ Press **⌥⌘1**, drag around a UI problem and draw an arrow to it. Type “Che
 | Change the destination | Check or hide the source |
 | --- | --- |
 | ![Switch between Codex and Antigravity](docs/codex-shot/capture-tools.png) | ![Select an app or hide attribution](docs/codex-shot/capture-sources.png) |
-| **Start without a project** | **Choose an existing conversation** |
-| ![No project selected](docs/codex-shot/capture-general.png) | ![Search conversations](docs/codex-shot/capture-chats.png) |
+| **Start a chat in a project** | **Choose an existing conversation** |
+| ![Start a Codex chat in the selected project](docs/codex-shot/capture.png) | ![Search conversations](docs/codex-shot/capture-chats.png) |
 
 [Existing conversation selected](docs/codex-shot/capture-existing.png) · [Actual exported selection](docs/codex-shot/selection.png)
 
