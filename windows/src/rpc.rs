@@ -332,7 +332,11 @@ impl Client {
             let index = Index::load(&self.home, &all)?;
             let mut found = false;
             sender.list("thread/list", params, |row| {
-                if found || row["id"] != id || row["cwd"] != cwd || !index.accepts(p, row) {
+                if found
+                    || row["id"] != id
+                    || !route::same_directory(str_field(row, "cwd"), &cwd)
+                    || !index.accepts(p, row)
+                {
                     return Err(Problem::ChatChanged);
                 }
                 found = true;

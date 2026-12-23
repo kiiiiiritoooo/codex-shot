@@ -31,6 +31,31 @@ fn norm(raw: &str) -> String {
     s.strip_prefix("//?/").unwrap_or(&s).to_lowercase()
 }
 
+// Windows may expand a short path (e.g. the user's temporary directory)
+// or return its verbatim form when reporting the actual thread directory.
+pub fn same_directory(a: &str, b: &str) -> bool {
+    if !absolute(a) || !absolute(b) {
+        return false;
+    }
+    if norm(a) == norm(b) {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        let local = |p: &str| {
+            let s = p.strip_prefix(r"\?").unwrap_or(p);
+            s.as_bytes().get(1) == Some(&b':') && !s.contains("..")
+        };
+        if local(a)
+            && local(b)
+            && let (Ok(first), Ok(second)) = (fs::canonicalize(a), fs::canonicalize(b))
+        {
+            return first == second;
+        }
+    }
+    false
+}
+
 pub fn absolute(s: &str) -> bool {
     let b = s.as_bytes();
     !s.contains('\0')
@@ -229,10 +254,28 @@ pub fn check_created(row: &Value, id: &str, project: &Project, cwd: &str) -> Res
     } else {
         row["projectId"] == project.id
     };
+    #[cfg(test)]
+    eprintln!(
+        "Test thread verification. general={} project={} valid={} id={} cwd={} both_absolute={} short={} expanded={} same_directory={} archived={} ephemeral={} blocked={} lengths={}/{}",
+        project.is_general(),
+        correct,
+        valid_id(id),
+        row["id"] == id,
+        norm(str_field(row, "cwd")) == norm(cwd),
+        absolute(str_field(row, "cwd")) && absolute(cwd),
+        cwd.contains('~'),
+        str_field(row, "cwd").contains('~'),
+        same_directory(str_field(row, "cwd"), cwd),
+        flag(row, "archived"),
+        flag(row, "ephemeral"),
+        row["canAcceptDirectInput"] == false,
+        cwd.len(),
+        str_field(row, "cwd").len()
+    );
     if !correct
         || !valid_id(id)
         || row["id"] != id
-        || norm(str_field(row, "cwd")) != norm(cwd)
+        || !same_directory(str_field(row, "cwd"), cwd)
         || flag(row, "archived")
         || flag(row, "ephemeral")
         || row["canAcceptDirectInput"] == false
