@@ -4,8 +4,8 @@
     <context>
         <name>ImageCompressionWindow</name>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>Разрешите Snow Shot доступ к Finder в разделе «Системные настройки &gt; Конфиденциальность и безопасность &gt; Автоматизация», затем повторите попытку</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>Разрешите Codex Shot доступ к Finder в разделе «Системные настройки &gt; Конфиденциальность и безопасность &gt; Автоматизация», затем повторите попытку</translation>
         </message>
         <message>
             <source>Cancel</source>

@@ -37,7 +37,7 @@ class ScreenshotOverlayUiHost final : public QObject {
     void attachToolbarToOverlay(ScreenshotOverlayWindow* overlay);
     void undoCanvasEdit();
     void redoCanvasEdit();
-    ScreenshotSelectionToolbarWidget* selectionToolbar() const;
+    ScreenshotSelectionToolbarWidget* selectionToolbar();
     void attachSelectionToolbarToOverlay(ScreenshotOverlayWindow* overlay);
     void createColorPicker();
     void prepareColorPickerSurface(ScreenshotOverlayWindow* overlay);

@@ -208,8 +208,8 @@
             <translation>无法暂存已验证的更新软件包</translation>
         </message>
         <message>
-            <source>Could not update Snow Shot context menu registration</source>
-            <translation>无法更新 Snow Shot 右键菜单注册信息</translation>
+            <source>Could not update Codex Shot context menu registration</source>
+            <translation>无法更新 Codex Shot 右键菜单注册信息</translation>
         </message>
         <message>
             <source>Could not update the registered application version</source>
@@ -228,16 +228,16 @@
             <translation>此平台不支持提升权限</translation>
         </message>
         <message>
-            <source>Elevation requires a registered Snow Shot installation</source>
-            <translation>提升权限需要已注册的 Snow Shot 安装</translation>
+            <source>Elevation requires a registered Codex Shot installation</source>
+            <translation>提升权限需要已注册的 Codex Shot 安装</translation>
         </message>
         <message>
             <source>Incomplete update archive</source>
             <translation>更新压缩包不完整</translation>
         </message>
         <message>
-            <source>Invalid Snow Shot installation root</source>
-            <translation>无效的 Snow Shot 安装目录</translation>
+            <source>Invalid Codex Shot installation root</source>
+            <translation>无效的 Codex Shot 安装目录</translation>
         </message>
         <message>
             <source>Invalid previous installation path</source>
@@ -408,8 +408,8 @@
             <translation>更新工作进程失败</translation>
         </message>
         <message>
-            <source>This copy does not have valid Snow Shot installation metadata</source>
-            <translation>此副本缺少有效的 Snow Shot 安装元数据</translation>
+            <source>This copy does not have valid Codex Shot installation metadata</source>
+            <translation>此副本缺少有效的 Codex Shot 安装元数据</translation>
         </message>
         <message>
             <source>Unexpected update package URL</source>

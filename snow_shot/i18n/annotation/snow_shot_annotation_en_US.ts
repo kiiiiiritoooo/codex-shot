@@ -751,6 +751,10 @@
             <translation>Image</translation>
         </message>
         <message>
+            <source>Image analysis</source>
+            <translation>Image analysis</translation>
+        </message>
+        <message>
             <source>Image editing</source>
             <translation>Image editing</translation>
         </message>
@@ -1337,10 +1341,6 @@
         <message>
             <source>Smooth movement</source>
             <translation>Smooth movement</translation>
-        </message>
-        <message>
-            <source>Snow Shot visual understanding</source>
-            <translation>Snow Shot visual understanding</translation>
         </message>
         <message>
             <source>Solid arrow line</source>

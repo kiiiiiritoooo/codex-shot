@@ -1,4 +1,5 @@
 #include "snow_draw_qt/snow_canvas_image.h"
+#include "snow_shot/app/edition.h"
 #include "snow_shot/presentation/screenshotpdfexport.h"
 #include "snowimageqtcodec.h"
 #include <QBuffer>
@@ -510,7 +511,7 @@ bool writeDocument(qsizetype pageCount, const PageProducer& produce, QIODevice* 
         options.creationTime.isValid() ? options.creationTime : QDateTime::currentDateTimeUtc();
     const int info =
         writer.object("<< /Title " + pdfString(options.title) + " /Creator " +
-                      pdfString(QStringLiteral("Snow Shot")) + " /CreationDate (D:" +
+                      pdfString(snow_shot::app::edition::productName()) + " /CreationDate (D:" +
                       time.toUTC().toString(QStringLiteral("yyyyMMddHHmmss")).toLatin1() + "Z) >>");
     if (isCancelled(cancelled, error))
         return false;

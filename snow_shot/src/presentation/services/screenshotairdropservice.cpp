@@ -129,7 +129,7 @@ bool ScreenshotAirDropService::shareImage(QObject* receiver, QWidget* owner, QIm
     // the basename may enter this private directory; the format is always PNG.
     filename = QFileInfo(filename).fileName();
     if (filename.isEmpty() || filename == QStringLiteral(".") || filename == QStringLiteral(".."))
-        filename = QStringLiteral("SnowShot.png");
+        filename = QStringLiteral("CodexShot.png");
     if (!filename.endsWith(QStringLiteral(".png"), Qt::CaseInsensitive))
         filename += QStringLiteral(".png");
     struct Prepared {

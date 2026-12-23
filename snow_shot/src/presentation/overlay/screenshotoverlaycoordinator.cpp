@@ -526,7 +526,7 @@ bool ScreenshotOverlayCoordinator::stepToolbarSelectionOpacity(int direction) {
     return m_uiHost.stepToolbarSelectionOpacity(direction);
 }
 
-ScreenshotSelectionToolbarWidget* ScreenshotOverlayCoordinator::selectionToolbar() const {
+ScreenshotSelectionToolbarWidget* ScreenshotOverlayCoordinator::selectionToolbar() {
     return m_uiHost.selectionToolbar();
 }
 

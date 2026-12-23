@@ -320,9 +320,15 @@ void nativeDefaultsRemainIntact(const QString& movies, const QString& pictures) 
                     QStringLiteral("screenshot/image_save_directory")) == pictures,
             "directory factories must preserve eager native defaults before application/test-mode "
             "changes");
+    const auto resident =
+        ConfigurationSchema::defaultValue(QStringLiteral("text_recognition/resident_process"));
+#ifdef Q_OS_MACOS
+    require(resident == QJsonValue(false), "Codex Shot starts OCR on demand by default");
+#else
+    require(resident == QJsonValue(!snow_shot::app::edition::isMini),
+            "edition-specific OCR residency must remain intact");
+#endif
     require(
-        ConfigurationSchema::defaultValue(QStringLiteral("text_recognition/resident_process")) ==
-                QJsonValue(!snow_shot::app::edition::isMini) &&
             ConfigurationSchema::defaultValue(
                 QStringLiteral("pin_to_screen/automatic_text_recognition")) ==
                 QJsonValue(!snow_shot::app::edition::isMini),

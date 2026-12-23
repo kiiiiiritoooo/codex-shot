@@ -5,6 +5,7 @@
 
 #include <Carbon/Carbon.h>
 #include <ApplicationServices/ApplicationServices.h>
+#include <QDir>
 #include <functional>
 
 namespace snow_shot::presentation {
@@ -26,6 +27,8 @@ struct MacOSHotKeyApi {
         CFRelease(session);
         return active;
     };
+    QString preferencesPath = QDir::home().filePath(
+        QStringLiteral("Library/Preferences/com.apple.symbolichotkeys.plist"));
 };
 
 [[nodiscard]] std::unique_ptr<GlobalShortcutBackend>

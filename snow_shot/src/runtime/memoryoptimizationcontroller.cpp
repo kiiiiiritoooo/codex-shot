@@ -1,6 +1,7 @@
 #include "snow_shot/runtime/memoryoptimizationcontroller.h"
 #include <QCoreApplication>
 #include <QEvent>
+#include <QPointer>
 #include <QPromise>
 #include <QThreadPool>
 #include <algorithm>
@@ -69,15 +70,27 @@ void MemoryOptimizationController::evaluate() {
         m_activity.markActivity();
     }
     const auto now = m_options.clock();
-    if (m_pendingIdlePeriod || now - m_started < 60s ||
-        (m_lastAttempt && now - *m_lastAttempt < 5min))
+    if (m_pendingIdlePeriod)
         return;
     const auto snapshot = m_activity.snapshot();
-    if (snapshot.activeCount != 0 || m_attemptedIdlePeriod == snapshot.idlePeriod)
+    if (snapshot.activeCount != 0)
+        return;
+    const auto idle = now - std::max(snapshot.lastActivity, m_policyChanged);
+    if (m_options.releaseIdleCaches && idle >= 20s && m_releasedIdlePeriod != snapshot.idlePeriod) {
+        m_releasedIdlePeriod = snapshot.idlePeriod;
+        const QPointer<MemoryOptimizationController> guard(this);
+        const auto release = m_options.releaseIdleCaches;
+        release();
+        if (!guard || m_stopped || !m_enabled ||
+            m_activity.snapshot().generation != snapshot.generation)
+            return;
+    }
+    if (now - m_started < 60s || (m_lastAttempt && now - *m_lastAttempt < 5min) ||
+        m_attemptedIdlePeriod == snapshot.idlePeriod)
         return;
     const bool pressure = m_options.lowMemory && m_options.lowMemory().value_or(false);
     const auto quiet = pressure ? 15s : 60s;
-    if (now - std::max(snapshot.lastActivity, m_policyChanged) < quiet)
+    if (idle < quiet)
         return;
     const auto before = m_options.sample ? m_options.sample() : std::nullopt;
     constexpr std::uint64_t mib = 1024 * 1024;

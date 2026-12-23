@@ -2,225 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en_US">
     <context>
-        <name>AboutPageWidget</name>
-        <message>
-            <source>%1 / %2 MB</source>
-            <translation>%1 / %2 MB</translation>
-        </message>
-        <message>
-            <source>%1 logo</source>
-            <translation>%1 標誌</translation>
-        </message>
-        <message>
-            <source>%1 · %2</source>
-            <translation>%1 · %2</translation>
-        </message>
-        <message>
-            <source>%1%</source>
-            <translation>%1%</translation>
-        </message>
-        <message>
-            <source>About %1</source>
-            <translation>關於 %1</translation>
-        </message>
-        <message>
-            <source>About Snow Shot</source>
-            <translation>關於 Snow Shot</translation>
-        </message>
-        <message>
-            <source>Automatic updates are unavailable for this copy</source>
-            <translation>此副本無法使用自動更新</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Cancel download</source>
-            <translation>取消下載</translation>
-        </message>
-        <message>
-            <source>Changelog</source>
-            <translation>更新日誌</translation>
-        </message>
-        <message>
-            <source>Check</source>
-            <translation>檢查</translation>
-        </message>
-        <message>
-            <source>Check for updates</source>
-            <translation>檢查更新</translation>
-        </message>
-        <message>
-            <source>Checking for updates…</source>
-            <translation>正在檢查更新…</translation>
-        </message>
-        <message>
-            <source>Copied</source>
-            <translation>已複製</translation>
-        </message>
-        <message>
-            <source>Copy the version number to the clipboard</source>
-            <translation>將版本號碼複製到剪貼簿</translation>
-        </message>
-        <message>
-            <source>Copy version number</source>
-            <translation>複製版本號碼</translation>
-        </message>
-        <message>
-            <source>Copyright © %1 %2</source>
-            <translation>著作權所有 © %1 %2</translation>
-        </message>
-        <message>
-            <source>Could not open the link. Open %1 in your browser</source>
-            <translation>無法開啟連結。請在瀏覽器中開啟 %1</translation>
-        </message>
-        <message>
-            <source>Current version: %1</source>
-            <translation>目前版本：%1</translation>
-        </message>
-        <message>
-            <source>Details</source>
-            <translation>詳細資料</translation>
-        </message>
-        <message>
-            <source>Discussion and support · group no. %1</source>
-            <translation>交流與答疑 · 群號 %1</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>下載</translation>
-        </message>
-        <message>
-            <source>Download update</source>
-            <translation>下載更新</translation>
-        </message>
-        <message>
-            <source>Downloading %1 of %2 MB</source>
-            <translation>正在下載：%1 / %2 MB</translation>
-        </message>
-        <message>
-            <source>Downloading update…</source>
-            <translation>正在下載更新…</translation>
-        </message>
-        <message>
-            <source>Downloading…</source>
-            <translation>正在下載…</translation>
-        </message>
-        <message>
-            <source>Feedback</source>
-            <translation>意見回饋</translation>
-        </message>
-        <message>
-            <source>Free and open-source software. Distributed without any warranty</source>
-            <translation>自由開源軟體，不提供任何擔保</translation>
-        </message>
-        <message>
-            <source>GNU General Public License v3.0 or later</source>
-            <translation>GNU 通用公共授權條款 v3.0 或更新版本</translation>
-        </message>
-        <message>
-            <source>GitHub</source>
-            <translation>GitHub</translation>
-        </message>
-        <message>
-            <source>Microsoft Store</source>
-            <translation>Microsoft Store</translation>
-        </message>
-        <message>
-            <source>Official website</source>
-            <translation>官方網站</translation>
-        </message>
-        <message>
-            <source>Open Microsoft Store</source>
-            <translation>開啟 Microsoft Store</translation>
-        </message>
-        <message>
-            <source>Preparing to restart and update…</source>
-            <translation>正在準備重新啟動並更新…</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>預覽版</translation>
-        </message>
-        <message>
-            <source>Privacy policy</source>
-            <translation>隱私權政策</translation>
-        </message>
-        <message>
-            <source>QQ group 4</source>
-            <translation>QQ 群組 4</translation>
-        </message>
-        <message>
-            <source>Ready to install %1</source>
-            <translation>已準備好安裝 %1</translation>
-        </message>
-        <message>
-            <source>Restart</source>
-            <translation>重新啟動</translation>
-        </message>
-        <message>
-            <source>Restart and update</source>
-            <translation>重新啟動並更新</translation>
-        </message>
-        <message>
-            <source>Snow Shot logo</source>
-            <translation>Snow Shot 標誌</translation>
-        </message>
-        <message>
-            <source>Software updates</source>
-            <translation>軟體更新</translation>
-        </message>
-        <message>
-            <source>Unavailable</source>
-            <translation>無法使用</translation>
-        </message>
-        <message>
-            <source>Update %1 is ready. It will install after you quit and be available on your next launch</source>
-            <translation>更新 %1 已就緒。結束應用程式後將進行安裝，下次啟動時即可使用</translation>
-        </message>
-        <message>
-            <source>Update %1 will install when you quit</source>
-            <translation>更新 %1 將在結束應用程式時安裝</translation>
-        </message>
-        <message>
-            <source>Update available: %1</source>
-            <translation>發現新版本：%1</translation>
-        </message>
-        <message>
-            <source>Update download progress</source>
-            <translation>更新下載進度</translation>
-        </message>
-        <message>
-            <source>Update failed</source>
-            <translation>更新失敗</translation>
-        </message>
-        <message>
-            <source>Updates are managed by Microsoft Store</source>
-            <translation>更新由 Microsoft Store 管理</translation>
-        </message>
-        <message>
-            <source>User agreement</source>
-            <translation>使用者協議</translation>
-        </message>
-        <message>
-            <source>Verifying update…</source>
-            <translation>正在驗證更新…</translation>
-        </message>
-        <message>
-            <source>Version</source>
-            <translation>版本</translation>
-        </message>
-        <message>
-            <source>View update details</source>
-            <translation>檢視更新詳細資訊</translation>
-        </message>
-        <message>
-            <source>You are up to date</source>
-            <translation>已是最新版本</translation>
-        </message>
-    </context>
-    <context>
         <name>ApplicationRestart</name>
         <message>
             <source>Another restart operation is in progress</source>
@@ -284,6 +65,241 @@
         <message>
             <source>Thinking…</source>
             <translation>思考中…</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodexShotComposer</name>
+        <message>
+            <source>AI tool · %1</source>
+            <translation>AI 工具 · %1</translation>
+        </message>
+        <message>
+            <source>Allow Codex Shot in Accessibility to send to Antigravity</source>
+            <translation>請在「輔助使用」中允許 Codex Shot 操作 Antigravity</translation>
+        </message>
+        <message>
+            <source>Antigravity has a draft or a task in progress</source>
+            <translation>請先處理 Antigravity 中的草稿或正在執行的工作</translation>
+        </message>
+        <message>
+            <source>Automatic · %1</source>
+            <translation>自動辨識 · %1</translation>
+        </message>
+        <message>
+            <source>Cannot connect to %1</source>
+            <translation>無法連線至 %1</translation>
+        </message>
+        <message>
+            <source>Cannot safely restore the clipboard. Copy plain text and try again</source>
+            <translation>剪貼簿內容無法還原，請複製純文字後再試</translation>
+        </message>
+        <message>
+            <source>Check the draft in Antigravity. Nothing was submitted</source>
+            <translation>尚未傳送，請在 Antigravity 檢查草稿</translation>
+        </message>
+        <message>
+            <source>Check the request in Codex</source>
+            <translation>請在 Codex 中檢查請求</translation>
+        </message>
+        <message>
+            <source>Choose AI tool</source>
+            <translation>選擇 AI 工具</translation>
+        </message>
+        <message>
+            <source>Choose again</source>
+            <translation>重新選擇</translation>
+        </message>
+        <message>
+            <source>Codex took too long to respond</source>
+            <translation>Codex 回應逾時</translation>
+        </message>
+        <message>
+            <source>Collapse input</source>
+            <translation>收合輸入框</translation>
+        </message>
+        <message>
+            <source>Conversation unavailable. Choose another destination</source>
+            <translation>對話已無法使用，請重新選擇</translation>
+        </message>
+        <message>
+            <source>Conversation · %1</source>
+            <translation>對話 · %1</translation>
+        </message>
+        <message>
+            <source>Could not create a folder for this conversation</source>
+            <translation>無法為此對話建立工作目錄</translation>
+        </message>
+        <message>
+            <source>Could not export this selection. Try again</source>
+            <translation>選取範圍匯出失敗，請重試</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>預設</translation>
+        </message>
+        <message>
+            <source>Delivery unconfirmed. Check the conversation before resending</source>
+            <translation>未確認送達，請先查看對話，避免重複傳送</translation>
+        </message>
+        <message>
+            <source>Destinations</source>
+            <translation>傳送目標</translation>
+        </message>
+        <message>
+            <source>Enter to send, Shift+Enter for a new line</source>
+            <translation>按 Enter 傳送，Shift+Enter 換行</translation>
+        </message>
+        <message>
+            <source>From %1</source>
+            <translation>來自 %1</translation>
+        </message>
+        <message>
+            <source>General conversation</source>
+            <translation>一般對話</translation>
+        </message>
+        <message>
+            <source>Hide source</source>
+            <translation>本次隱藏來源</translation>
+        </message>
+        <message>
+            <source>Image exceeds 20 MB. Select a smaller area</source>
+            <translation>圖片超過 20 MB，請縮小選取範圍</translation>
+        </message>
+        <message>
+            <source>Install Codex or Antigravity to send screenshots</source>
+            <translation>安裝 Codex 或 Antigravity 後即可傳送截圖</translation>
+        </message>
+        <message>
+            <source>Instructions for %1</source>
+            <translation>給 %1 的需求</translation>
+        </message>
+        <message>
+            <source>Loading conversations…</source>
+            <translation>正在載入對話…</translation>
+        </message>
+        <message>
+            <source>Loading projects…</source>
+            <translation>正在載入專案…</translation>
+        </message>
+        <message>
+            <source>New conversation</source>
+            <translation>新增對話</translation>
+        </message>
+        <message>
+            <source>No matches</source>
+            <translation>找不到相符的結果</translation>
+        </message>
+        <message>
+            <source>No previous conversations in this project</source>
+            <translation>此專案尚無歷史對話</translation>
+        </message>
+        <message>
+            <source>No previous conversations without a project</source>
+            <translation>目前沒有未指定專案的對話</translation>
+        </message>
+        <message>
+            <source>No project</source>
+            <translation>無專案</translation>
+        </message>
+        <message>
+            <source>Open Codex</source>
+            <translation>開啟 Codex</translation>
+        </message>
+        <message>
+            <source>Open conversation</source>
+            <translation>開啟對話</translation>
+        </message>
+        <message>
+            <source>Open one Antigravity window with the message input visible</source>
+            <translation>請只保留一個 Antigravity 視窗，並顯示對話輸入框</translation>
+        </message>
+        <message>
+            <source>Open settings</source>
+            <translation>開啟設定</translation>
+        </message>
+        <message>
+            <source>Open the Codex desktop app and check its CLI</source>
+            <translation>請打開 Codex 桌面版，檢查命令列工具是否可用</translation>
+        </message>
+        <message>
+            <source>Project · %1</source>
+            <translation>專案 · %1</translation>
+        </message>
+        <message>
+            <source>Queued. Open Codex to start the task</source>
+            <translation>已加入佇列，請開啟 Codex 開始處理</translation>
+        </message>
+        <message>
+            <source>Retry</source>
+            <translation>重試</translation>
+        </message>
+        <message>
+            <source>Screenshot source: %1</source>
+            <translation>截圖來源：%1</translation>
+        </message>
+        <message>
+            <source>Search conversations</source>
+            <translation>搜尋對話</translation>
+        </message>
+        <message>
+            <source>Search projects or folders</source>
+            <translation>搜尋專案或目錄</translation>
+        </message>
+        <message>
+            <source>Search source apps</source>
+            <translation>搜尋來源應用程式</translation>
+        </message>
+        <message>
+            <source>Select project</source>
+            <translation>選擇專案</translation>
+        </message>
+        <message>
+            <source>Select this project in Antigravity and try again</source>
+            <translation>請在 Antigravity 中選擇此專案後重試</translation>
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation>傳送到 %1</translation>
+        </message>
+        <message>
+            <source>Send to %1 (Enter)</source>
+            <translation>傳送到 %1（Enter）</translation>
+        </message>
+        <message>
+            <source>Sending to %1…</source>
+            <translation>正在傳送到 %1…</translation>
+        </message>
+        <message>
+            <source>Sent to %1</source>
+            <translation>已傳送至 %1</translation>
+        </message>
+        <message>
+            <source>Sent to %1  ·  Open conversation</source>
+            <translation>已傳送至 %1  ·  開啟對話</translation>
+        </message>
+        <message>
+            <source>Show input</source>
+            <translation>展開輸入框</translation>
+        </message>
+        <message>
+            <source>Source hidden</source>
+            <translation>已隱藏來源</translation>
+        </message>
+        <message>
+            <source>This project has changed. Choose it again</source>
+            <translation>專案已變更，請重新選擇</translation>
+        </message>
+        <message>
+            <source>Unknown source</source>
+            <translation>未辨識來源</translation>
+        </message>
+        <message>
+            <source>View draft</source>
+            <translation>檢視草稿</translation>
+        </message>
+        <message>
+            <source>What should %1 do with this screenshot?</source>
+            <translation>想讓 %1 處理什麼？</translation>
         </message>
     </context>
     <context>
@@ -383,12 +399,12 @@
     <context>
         <name>EditionMetadata</name>
         <message>
-            <source>Snow Shot</source>
-            <translation>Snow Shot</translation>
+            <source>Codex Shot</source>
+            <translation>Codex Shot</translation>
         </message>
         <message>
-            <source>Snow Shot Mini</source>
-            <translation>Snow Shot Mini</translation>
+            <source>Codex Shot Mini</source>
+            <translation>Codex Shot Mini</translation>
         </message>
     </context>
     <context>
@@ -633,6 +649,89 @@
         </message>
     </context>
     <context>
+        <name>ShotSettingsPage</name>
+        <message>
+            <source>App permissions</source>
+            <translation>應用程式權限</translation>
+        </message>
+        <message>
+            <source>Capture, annotate and send a selection to your AI tool.</source>
+            <translation>截圖、標註，將選取範圍和需求一起交給 AI。</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>預設</translation>
+        </message>
+        <message>
+            <source>Default AI tool</source>
+            <translation>預設 AI 工具</translation>
+        </message>
+        <message>
+            <source>Each capture starts here. Switch tools in the capture bar for a single send.</source>
+            <translation>每次截圖預設使用所選工具，也可以在傳送前暫時切換。</translation>
+        </message>
+        <message>
+            <source>GPL-3.0-or-later · Includes third-party components under their respective licenses.</source>
+            <translation>GPL-3.0-or-later · 第三方元件遵循各自的開源授權。</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>目前使用</translation>
+        </message>
+        <message>
+            <source>Include the app name and identifier with the screenshot. Change or hide them before sending.</source>
+            <translation>隨圖附上應用程式名稱和識別碼。傳送前可改選或隱藏來源。</translation>
+        </message>
+        <message>
+            <source>Include the source app</source>
+            <translation>附帶截圖來源</translation>
+        </message>
+        <message>
+            <source>Install Codex or Antigravity. Local screenshot tools are always available.</source>
+            <translation>安裝 Codex 或 Antigravity 後即可傳送，其他截圖功能可正常使用。</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>已安裝</translation>
+        </message>
+        <message>
+            <source>Keyboard shortcuts</source>
+            <translation>快速鍵</translation>
+        </message>
+        <message>
+            <source>Licenses and credits</source>
+            <translation>開源授權與致謝</translation>
+        </message>
+        <message>
+            <source>Not installed</source>
+            <translation>未安裝</translation>
+        </message>
+        <message>
+            <source>Only %1 was found. Install the other app to switch when capturing.</source>
+            <translation>僅偵測到 %1。安裝另一款工具後，截圖時即可切換。</translation>
+        </message>
+        <message>
+            <source>Open source</source>
+            <translation>開源授權</translation>
+        </message>
+        <message>
+            <source>Scan again</source>
+            <translation>重新偵測</translation>
+        </message>
+        <message>
+            <source>Start capture</source>
+            <translation>開始截圖</translation>
+        </message>
+        <message>
+            <source>Start capture    %1</source>
+            <translation>開始截圖    %1</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>版本 %1</translation>
+        </message>
+    </context>
+    <context>
         <name>SidebarWidget</name>
         <message>
             <source>Collapse navigation</source>
@@ -734,18 +833,6 @@
             <translation>沒有可用的翻譯服務</translation>
         </message>
         <message>
-            <source>Paid calls are paused because your account has an outstanding balance. Settle the balance in Account to continue</source>
-            <translation>帳號有欠款，付費呼叫已暫停。請前往「帳號」結清欠款後繼續</translation>
-        </message>
-        <message>
-            <source>Sign in to your Snow Shot account to use Expert Model</source>
-            <translation>請登入 Snow Shot 帳號以使用專家模型</translation>
-        </message>
-        <message>
-            <source>Sign in to your Snow Shot account to use this service</source>
-            <translation>請登入 Snow Shot 帳號後使用此服務</translation>
-        </message>
-        <message>
             <source>Table recognition failed</source>
             <translation>表格辨識失敗</translation>
         </message>
@@ -814,12 +901,12 @@
             <translation>翻譯回應過大</translation>
         </message>
         <message>
-            <source>This request requires payment. Check your balance in Account</source>
-            <translation>此請求需要付費，請前往「帳號」查看餘額</translation>
-        </message>
-        <message>
             <source>This service does not support the selected language combination</source>
             <translation>此服務不支援所選語言組合</translation>
+        </message>
+        <message>
+            <source>This service is unavailable. Choose another provider in settings</source>
+            <translation>服務無法使用，請在設定中選擇其他服務</translation>
         </message>
         <message>
             <source>Translation failed</source>
@@ -840,26 +927,6 @@
         <message>
             <source>Translation stream ended unexpectedly</source>
             <translation>翻譯串流意外結束</translation>
-        </message>
-        <message>
-            <source>Your Snow Shot session is no longer valid. Sign in again</source>
-            <translation>Snow Shot 登入已失效，請重新登入</translation>
-        </message>
-        <message>
-            <source>Your available credits cannot cover this request. Purchase credits in Account</source>
-            <translation>可用餘額不足以支付本次請求，請前往「帳號」儲值</translation>
-        </message>
-        <message>
-            <source>Your credits are reserved by other calls that are still running. Wait for them to finish and try again</source>
-            <translation>餘額已被其他進行中的呼叫預留，請等待這些呼叫結束後重試</translation>
-        </message>
-        <message>
-            <source>Your credits cannot cover this Expert Model request. Purchase credits from Account to continue</source>
-            <translation>點數不足，無法使用專家模型完成此請求。請前往帳號頁面購買點數後繼續</translation>
-        </message>
-        <message>
-            <source>Your daily free allowance is exhausted. Try again after it resets</source>
-            <translation>今日免費額度已用盡，請在額度重設後重試</translation>
         </message>
     </context>
     <context>
@@ -911,8 +978,12 @@
             <translation>更新已就緒。請開啟「關於」重新啟動並更新 %1</translation>
         </message>
         <message>
-            <source>An update is ready. Open About to restart and update Snow Shot</source>
-            <translation>更新已準備就緒。請開啟「關於」頁面，重新啟動並更新 Snow Shot</translation>
+            <source>An update is ready. Open About to restart and update Codex Shot</source>
+            <translation>更新已準備就緒。請開啟「關於」頁面，重新啟動並更新 Codex Shot</translation>
+        </message>
+        <message>
+            <source>Codex Shot %1 is available. Open About for update options</source>
+            <translation>Codex Shot %1 已推出。開啟「關於」查看更新選項</translation>
         </message>
         <message>
             <source>Could not pin selected files to screen</source>
@@ -929,10 +1000,6 @@
         <message>
             <source>Restart failed</source>
             <translation>重新啟動失敗</translation>
-        </message>
-        <message>
-            <source>Snow Shot %1 is available. Open About for update options</source>
-            <translation>Snow Shot %1 已推出。開啟「關於」查看更新選項</translation>
         </message>
         <message>
             <source>The selected file path is invalid</source>

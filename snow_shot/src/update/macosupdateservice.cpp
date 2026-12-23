@@ -8,10 +8,7 @@ struct UpdateService::Impl {
     explicit Impl(UpdateService& service, Options options) : q(service) {
         if (options.macOSDriverFactory)
             driver = options.macOSDriverFactory();
-#ifdef Q_OS_MACOS
-        else
-            driver = detail::makeSparkleUpdateDriver();
-#endif
+        // Local builds have no trusted update feed. Keep injected test drivers available.
         if (!driver)
             return;
         driver->changed = [this](const UpdateStatus& value, bool check, bool cancel, bool onQuit) {

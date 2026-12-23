@@ -472,7 +472,6 @@ enum class SettingsCustomRenderer {
     FloatingToolbarEditor,
     RadialMenuEditor,
     TrayMenuOptions,
-    CloudSettingsSync,
 };
 
 struct SettingsGlobalMouseActionDefinition {
@@ -619,7 +618,7 @@ struct SettingsSectionDefinition {
 };
 
 enum class SettingsPageKind {
-    Account,
+    AiTools,
     GeneratedSettings,
     ScreenshotHistory,
     PinnedWindowManagement,

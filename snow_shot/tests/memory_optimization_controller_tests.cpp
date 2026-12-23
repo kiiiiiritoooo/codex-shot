@@ -36,6 +36,7 @@ struct Fixture {
     std::optional<ProcessMemorySample> memory = ProcessMemorySample{24 * 1024 * 1024, 7};
     MemoryTrimResult result{true, 0};
     int calls = 0;
+    int releases = 0;
     int reports = 0;
     std::function<void()> beforeSample;
     std::function<void()> prepare;
@@ -45,6 +46,10 @@ struct Fixture {
         value.clock = [this] { return now; };
         value.enabled = [this] { return enabled; };
         value.safe = [this] { return safe; };
+        value.releaseIdleCaches = [this] {
+            require(QThread::isMainThread(), "release GUI resources only on the GUI thread");
+            ++releases;
+        };
         value.lowMemory = [this] { return pressure; };
         value.sample = [this] {
             if (QThread::isMainThread() && beforeSample)
@@ -76,6 +81,31 @@ struct Fixture {
 };
 
 void testScheduling() {
+    {
+        Fixture f;
+        f.tick(0s);
+        f.tick(19s);
+        require(f.releases == 0, "retain the capture UI during a burst");
+        f.tick(20s);
+        f.tick(60s);
+        require(f.releases == 1 && f.calls == 1, "release once and leave allocator grace intact");
+        f.activity.markActivity();
+        f.tick(81s);
+        require(f.releases == 2 && f.calls == 1, "allocator cooldown must not keep new UI caches");
+        f.safe = false;
+        f.tick(100s);
+        f.tick(140s);
+        f.safe = true;
+        f.tick(141s);
+        f.tick(160s);
+        require(f.releases == 2, "restart cache grace after an active editor");
+        f.tick(161s);
+        require(f.releases == 3, "release after the editor closes");
+        f.enabled = false;
+        f.tick(162s);
+        f.tick(300s);
+        require(f.releases == 3, "respect the disabled memory policy");
+    }
     {
         Fixture f;
         f.tick(0s);

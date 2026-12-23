@@ -494,7 +494,7 @@ QVector<SettingsItemDefinition> skinItems() {
                  SettingsFilePathBinding::TrayMenuSkinPath,
                  settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Tray menu skin path")),
                  settingsText(QT_TRANSLATE_NOOP(
-                     "SettingsCatalog", "Choose an image for Snow Shot's custom tray menu. Native "
+                     "SettingsCatalog", "Choose an image for Codex Shot's custom tray menu. Native "
                                         "system menus keep their system appearance. Clear the path "
                                         "to remove this skin"))),
         positionItem(QStringLiteral("interface.skin.tray-menu-position"),
@@ -995,7 +995,7 @@ SettingsItemDefinition trayIconItem() {
     SettingsRadioDefinition payload;
     payload.options = {
         {QStringLiteral("default"), settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Default")),
-         QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-default.png")},
+         QStringLiteral(":/snow-shot/app-icons/codex-shot-tray.png")},
         {QStringLiteral("light"), settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Light")),
          QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-light.png")},
         {QStringLiteral("dark"), settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Dark")),
@@ -1057,7 +1057,7 @@ SettingsItemDefinition trayDarkIconItem() {
     payload.options.prepend(
         {QStringLiteral("inherit"),
          settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Use regular icon settings")),
-         QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-default.png")});
+         QStringLiteral(":/snow-shot/app-icons/codex-shot-tray.png")});
     return {QStringLiteral("interface.tray.dark-icon"),
             settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Dark theme icon")),
             settingsText(QT_TRANSLATE_NOOP(
@@ -1130,7 +1130,7 @@ SettingsItemDefinition applicationQoSItem() {
         settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Quality of service (QoS)")),
         settingsText(QT_TRANSLATE_NOOP(
             "SettingsCatalog", "Choose the scheduling level for the interface and application "
-                               "workers. Changes take effect after restarting Snow Shot")),
+                               "workers. Changes take effect after restarting Codex Shot")),
         {settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Scheduling")),
          settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Responsiveness"))},
         QStringLiteral("system/application_qos"),
@@ -1563,7 +1563,7 @@ SettingsItemDefinition screenshotImageQualityItem() {
         QStringLiteral("screenshot-output.image-quality"),
         settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Image quality")),
         settingsText(QT_TRANSLATE_NOOP(
-            "SettingsCatalog", "Set quality for image files saved outside the Snow Shot dialog")),
+            "SettingsCatalog", "Set quality for image files saved outside the Codex Shot dialog")),
         {},
         QStringLiteral("screenshot/image_quality"),
         SettingsSliderDefinition{SettingsSliderBinding::ScreenshotImageQuality,
@@ -1601,7 +1601,7 @@ SettingsItemDefinition screenshotSaveAsFileDialogItem() {
         SettingsSelectBinding::ScreenshotSaveAsFileDialog,
         {{QStringLiteral("system"), settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "System"))},
          {QStringLiteral("snow_shot"),
-          settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Snow Shot"))}});
+          settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Codex Shot"))}});
 }
 
 QVector<SettingsItemDefinition> exportTaskItems() {
@@ -1695,7 +1695,7 @@ QVector<SettingsItemDefinition> screenshotOutputItems() {
                    QT_TRANSLATE_NOOP("SettingsCatalog", "Show save result"),
                    QT_TRANSLATE_NOOP(
                        "SettingsCatalog",
-                       "Keep the Snow Shot save dialog open after saving to show the result"),
+                       "Keep the Codex Shot save dialog open after saving to show the result"),
                    QStringLiteral("screenshot/show_save_result"),
                    SettingsSwitchBinding::ScreenshotShowSaveResult),
         directoryPathItem(
@@ -2744,7 +2744,7 @@ SettingsItemDefinition launchAsAdministratorItem() {
         QStringLiteral("system.launch-as-administrator"),
         QT_TRANSLATE_NOOP("SettingsCatalog", "Launch as administrator"),
         QT_TRANSLATE_NOOP("SettingsCatalog",
-                          "Start Snow Shot with administrator privileges when you sign in"),
+                          "Start Codex Shot with administrator privileges when you sign in"),
         QStringLiteral("system/launch_as_administrator"),
         SettingsSwitchBinding::LaunchAsAdministrator);
 }
@@ -2756,7 +2756,7 @@ SettingsItemDefinition restartAsAdministratorItem() {
     return {QStringLiteral("system.restart-as-administrator"),
             settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Restart as administrator")),
             settingsText(QT_TRANSLATE_NOOP("SettingsCatalog",
-                                           "Restart Snow Shot with administrator privileges")),
+                                           "Restart Codex Shot with administrator privileges")),
             {},
             {},
             payload};
@@ -2767,7 +2767,7 @@ SettingsItemDefinition autoStartItem() {
         return switchItem(QStringLiteral("system.auto-start-at-boot"),
                           QT_TRANSLATE_NOOP("SettingsCatalog", "Launch at login"),
                           QT_TRANSLATE_NOOP("SettingsCatalog",
-                                            "Start Snow Shot in the background when you log in"),
+                                            "Start Codex Shot in the background when you log in"),
                           QStringLiteral("system/auto_start_at_boot"),
                           SettingsSwitchBinding::AutoStartAtBoot);
     return switchItem(
@@ -2776,11 +2776,11 @@ SettingsItemDefinition autoStartItem() {
         QT_TRANSLATE_NOOP("SettingsCatalog", "Open at login"),
         QT_TRANSLATE_NOOP(
             "SettingsCatalog",
-            "Automatically start Snow Shot in the background when you log in to your Mac"),
+            "Automatically start Codex Shot in the background when you log in to your Mac"),
 #else
         QT_TRANSLATE_NOOP("SettingsCatalog", "Auto start at boot"),
         QT_TRANSLATE_NOOP("SettingsCatalog",
-                          "Start Snow Shot in the background when Windows starts"),
+                          "Start Codex Shot in the background when Windows starts"),
 #endif
         QStringLiteral("system/auto_start_at_boot"), SettingsSwitchBinding::AutoStartAtBoot);
 }
@@ -2829,7 +2829,7 @@ SettingsItemDefinition contextMenuModeItem() {
         QStringLiteral("system.context-menu-mode"),
         QT_TRANSLATE_NOOP("SettingsCatalog", "Windows context menu scope"),
         QT_TRANSLATE_NOOP("SettingsCatalog",
-                          "Choose which file types show Snow Shot actions in File Explorer"),
+                          "Choose which file types show Codex Shot actions in File Explorer"),
         QStringLiteral("system/context_menu_mode"), SettingsSelectBinding::ContextMenuMode,
         {{QStringLiteral("images_only"),
           settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Image files"))},
@@ -2845,7 +2845,7 @@ SettingsItemDefinition mcpEnabledItem() {
                       QT_TRANSLATE_NOOP("SettingsCatalog", "Enable MCP integration"),
                       QT_TRANSLATE_NOOP("SettingsCatalog",
                                         "Allow MCP clients running as your OS user to control "
-                                        "Snow Shot. Snow Shot must be running"),
+                                        "Codex Shot. Codex Shot must be running"),
                       QStringLiteral("mcp/enabled"), SettingsSwitchBinding::McpEnabled);
 }
 
@@ -3476,19 +3476,6 @@ SettingsItemDefinition clearPinnedHistoryItem() {
         payload,
     };
 }
-
-#if !SNOW_SHOT_EDITION_MINI
-SettingsItemDefinition cloudSettingsSyncItem() {
-    return {
-        QStringLiteral("storage.cloud-settings-sync"),
-        settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Cloud settings sync")),
-        settingsText(QT_TRANSLATE_NOOP(
-            "SettingsCatalog", "Share preferences across devices signed in to the same account")),
-        {},
-        {},
-        SettingsCustomDefinition{SettingsCustomRenderer::CloudSettingsSync}};
-}
-#endif
 
 SettingsItemDefinition storageStatusItem() {
     return {
@@ -4250,11 +4237,11 @@ constexpr CatalogInlineItem catalogItemAccessibility{
     .kind = CatalogItemKind::Custom,
     .id = u"accessibility",
     .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Accessibility")),
-    .description = settingsText(
-        QT_TRANSLATE_NOOP("SettingsCatalog", "Use global mouse gestures, select individual window "
-                                             "elements, and translate selected text")),
+    .description = settingsText(QT_TRANSLATE_NOOP(
+        "SettingsCatalog", "Send screenshots to Antigravity, use global mouse "
+                           "gestures, select window elements, and translate selected text")),
     .key = {},
-    .binding = int(SettingsCustomRenderer ::PermissionAccessibility),
+    .binding = int(SettingsCustomRenderer::PermissionAccessibility),
 };
 
 #endif
@@ -4507,7 +4494,7 @@ constexpr CatalogSectionRecord catalogPageGeneralSections[] = {
         .id = u"language",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Language")),
         .description = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Application language")),
-        .reset = SettingsSectionReset ::Language,
+        .reset = SettingsSectionReset::Language,
         .items = catalogPageGeneralSectionLanguageItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -4515,10 +4502,10 @@ constexpr CatalogSectionRecord catalogPageGeneralSections[] = {
     },
     {
         .id = u"system-general",
-        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Startup & updates")),
+        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Startup")),
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "General system integration settings")),
-        .reset = SettingsSectionReset ::SystemGeneral,
+        .reset = SettingsSectionReset::SystemGeneral,
         .items = catalogPageGeneralSectionSystemGeneralItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -4529,10 +4516,10 @@ constexpr CatalogSectionRecord catalogPageGeneralSections[] = {
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Application performance")),
         .description =
             settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Core application settings")),
-        .reset = SettingsSectionReset ::SystemSettings,
+        .reset = SettingsSectionReset::SystemSettings,
         .items = catalogPageGeneralSectionCoreItems,
         .factory = nullptr,
-        .layout = SettingsSectionItemLayout ::VerticalList,
+        .layout = SettingsSectionItemLayout::VerticalList,
         .collapsed = false,
     },
 };
@@ -5359,10 +5346,7 @@ constexpr CatalogSectionRecord catalogPageDesktopToolsSections[] = {
 };
 
 constexpr CatalogRelatedLinkRecord catalogPageDesktopToolsLinks[] = {
-    {settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Theme & skins")),
-     u"general-appearance",
-     {},
-     {}},
+    {settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Theme")), u"general-appearance", {}, {}},
 };
 
 constexpr CatalogItemFactory catalogPageFilesHistorySectionHistoryItems[] = {
@@ -5386,9 +5370,6 @@ constexpr CatalogItemFactory catalogPageFilesHistorySectionPinnedHistoryItems[] 
 };
 
 constexpr CatalogItemFactory catalogPageFilesHistorySectionStorageStatusItems[] = {
-#if !SNOW_SHOT_EDITION_MINI
-    {cloudSettingsSyncItem},
-#endif
     {exportConfigurationItem}, {importConfigurationItem}, {storageStatusItem},
     {exportLogsItem},          {clearRecordingTempItem},
 };
@@ -5507,7 +5488,7 @@ constexpr CatalogSectionRecord catalogPageConnectionsServicesSections[] = {
         .description = settingsText(QT_TRANSLATE_NOOP(
             "SettingsCatalog",
             "Custom OpenAI-compatible models for translation and image conversion")),
-        .reset = SettingsSectionReset ::CustomAiModels,
+        .reset = SettingsSectionReset::CustomAiModels,
         .items = catalogPageConnectionsServicesSectionAiModelItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -5520,7 +5501,7 @@ constexpr CatalogSectionRecord catalogPageConnectionsServicesSections[] = {
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Translation services")),
         .description = settingsText(QT_TRANSLATE_NOOP(
             "SettingsCatalog", "Custom DeepL, DeepLX, Baidu, and Youdao-compatible services")),
-        .reset = SettingsSectionReset ::TextTranslationConfigurations,
+        .reset = SettingsSectionReset::TextTranslationConfigurations,
         .items = catalogPageConnectionsServicesSectionTextTranslationItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -5530,11 +5511,11 @@ constexpr CatalogSectionRecord catalogPageConnectionsServicesSections[] = {
 #if SNOW_SHOT_ENABLE_API_CONFIGURATION
     {
         .id = u"snow-shot-server",
-        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Snow Shot server")),
+        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Codex Shot server")),
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Choose the server for built-in online services. "
                                                  "Application updates are not affected")),
-        .reset = SettingsSectionReset ::Server,
+        .reset = SettingsSectionReset::Server,
         .items = catalogPageConnectionsServicesSectionSnowShotServerItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -5546,7 +5527,7 @@ constexpr CatalogSectionRecord catalogPageConnectionsServicesSections[] = {
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Network proxy")),
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Configure proxy use for network requests")),
-        .reset = SettingsSectionReset ::Network,
+        .reset = SettingsSectionReset::Network,
         .items = catalogPageConnectionsServicesSectionNetworkItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -5556,8 +5537,8 @@ constexpr CatalogSectionRecord catalogPageConnectionsServicesSections[] = {
         .id = u"mcp",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "MCP")),
         .description =
-            settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Connect AI clients to Snow Shot")),
-        .reset = SettingsSectionReset ::None,
+            settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Connect AI clients to Codex Shot")),
+        .reset = SettingsSectionReset::None,
         .items = catalogPageConnectionsServicesSectionMcpItems,
         .factory = nullptr,
         .layout = SettingsSectionItemLayout::VerticalList,
@@ -5576,7 +5557,7 @@ constexpr TranslatableText catalogPageConnectionsServicesAliases[] = {
 #if SNOW_SHOT_ENABLE_API_CONFIGURATION
     settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "API key")),
 #endif
-    settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "MCP")),
+    settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Custom services")),
 };
 
 #if defined(Q_OS_MACOS)
@@ -5622,7 +5603,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Preview and manage saved screenshot history")),
         .sections = {},
-        .kind = SettingsPageKind ::ScreenshotHistory,
+        .kind = SettingsPageKind::ScreenshotHistory,
         .links = {},
         .aliases = {},
     },
@@ -5633,7 +5614,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Browse, restore, and delete pinned windows")),
         .sections = {},
-        .kind = SettingsPageKind ::PinnedWindowManagement,
+        .kind = SettingsPageKind::PinnedWindowManagement,
         .links = {},
         .aliases = {},
     },
@@ -5657,7 +5638,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description =
             settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Translate text between languages")),
         .sections = {},
-        .kind = SettingsPageKind ::Translation,
+        .kind = SettingsPageKind::Translation,
         .links = {},
         .aliases = {},
     },
@@ -5666,32 +5647,33 @@ constexpr CatalogPageRecord catalogPages[] = {
         .id = u"general",
         .route = u"/settings/general",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "General")),
-        .description =
-            settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Language, startup and updates")),
+        .description = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Language and startup")),
         .sections = catalogPageGeneralSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = {},
         .aliases = catalogPageGeneralAliases,
     },
+#ifdef Q_OS_MACOS
     {
-        .id = u"account",
-        .route = u"/settings/account",
-        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Account")),
+        .id = u"ai-tools",
+        .route = u"/settings/ai-tools",
+        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Send to AI")),
         .description = settingsText(
-            QT_TRANSLATE_NOOP("SettingsCatalog", "Membership, credits and transactions")),
+            QT_TRANSLATE_NOOP("SettingsCatalog", "Default AI tool and screenshot source")),
         .sections = {},
-        .kind = SettingsPageKind::Account,
+        .kind = SettingsPageKind::AiTools,
         .links = {},
         .aliases = {},
     },
+#endif
     {
         .id = u"general-appearance",
         .route = u"/settings/general-appearance",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Appearance")),
-        .description = settingsText(
-            QT_TRANSLATE_NOOP("SettingsCatalog", "Theme, font, skins and toolbar size")),
+        .description =
+            settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Theme, font and toolbar size")),
         .sections = catalogPageGeneralAppearanceSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = {},
         .aliases = catalogPageGeneralAppearanceAliases,
     },
@@ -5702,7 +5684,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Selection, capture guides and annotation tools")),
         .sections = catalogPageScreenshotsSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPageScreenshotsLinks,
         .aliases = catalogPageScreenshotsAliases,
     },
@@ -5713,7 +5695,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Pinned window behavior, appearance and tools")),
         .sections = catalogPagePinnedWindowsSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPagePinnedWindowsLinks,
         .aliases = {},
     },
@@ -5724,7 +5706,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(QT_TRANSLATE_NOOP(
             "SettingsCatalog", "Video, audio and animated-image recording preferences")),
         .sections = catalogPageScreenRecordingSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPageScreenRecordingLinks,
         .aliases = catalogPageScreenRecordingAliases,
     },
@@ -5735,7 +5717,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Recognized text and language tools")),
         .sections = catalogPageTextRecognitionTranslationSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPageTextRecognitionTranslationLinks,
         .aliases = catalogPageTextRecognitionTranslationAliases,
     },
@@ -5743,10 +5725,10 @@ constexpr CatalogPageRecord catalogPages[] = {
         .id = u"shortcuts-mouse",
         .route = u"/settings/shortcuts-mouse",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Application shortcuts")),
-        .description = settingsText(
-            QT_TRANSLATE_NOOP("SettingsCatalog", "Keyboard shortcuts used within Snow Shot tools")),
+        .description = settingsText(QT_TRANSLATE_NOOP(
+            "SettingsCatalog", "Keyboard shortcuts used within Codex Shot tools")),
         .sections = catalogPageShortcutsMouseSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPageShortcutsMouseLinks,
         .aliases = catalogPageShortcutsMouseAliases,
     },
@@ -5766,7 +5748,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Desktop access to your capture tools")),
         .sections = catalogPageDesktopToolsSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPageDesktopToolsLinks,
         .aliases = {},
     },
@@ -5777,22 +5759,18 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(QT_TRANSLATE_NOOP(
             "SettingsCatalog", "Save locations, clipboard behavior, history and cleanup")),
         .sections = catalogPageFilesHistorySections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = {},
         .aliases = catalogPageFilesHistoryAliases,
     },
     {
         .id = u"connections-services",
         .route = u"/settings/connections-services",
-        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Network & connections")),
-        .description = app ::edition ::apiConfiguration
-                           ? settingsText(QT_TRANSLATE_NOOP(
-                                 "SettingsCatalog",
-                                 "Network access, online providers and AI-client connections"))
-                           : settingsText(QT_TRANSLATE_NOOP(
-                                 "SettingsCatalog", "Network access and AI-client connections")),
+        .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "Models and translation")),
+        .description = settingsText(
+            QT_TRANSLATE_NOOP("SettingsCatalog", "Optional custom models and translators")),
         .sections = catalogPageConnectionsServicesSections,
-        .kind = SettingsPageKind ::GeneratedSettings,
+        .kind = SettingsPageKind::GeneratedSettings,
         .links = catalogPageConnectionsServicesLinks,
         .aliases = catalogPageConnectionsServicesAliases,
     },
@@ -5802,7 +5780,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .route = u"/settings/appPermissions",
         .title = settingsText(QT_TRANSLATE_NOOP("SettingsCatalog", "App permissions")),
         .description = settingsText(
-            QT_TRANSLATE_NOOP("SettingsCatalog", "Manage macOS permissions for Snow Shot")),
+            QT_TRANSLATE_NOOP("SettingsCatalog", "Manage macOS permissions for Codex Shot")),
         .sections = catalogPageAppPermissionsSections,
         .kind = SettingsPageKind::GeneratedSettings,
         .links = {},
@@ -5816,7 +5794,7 @@ constexpr CatalogPageRecord catalogPages[] = {
         .description = settingsText(
             QT_TRANSLATE_NOOP("SettingsCatalog", "Software version and license information")),
         .sections = {},
-        .kind = SettingsPageKind ::About,
+        .kind = SettingsPageKind::About,
         .links = {},
         .aliases = {},
     },
@@ -5957,8 +5935,6 @@ QVector<SettingsNavigationNode> builtInNavigation() {
     settingsGroup.pages = {
         {QStringLiteral("nav.general"), QStringLiteral("general"),
          []() { return outlined_icons::Setting(); }},
-        {QStringLiteral("nav.account"), QStringLiteral("account"),
-         []() { return outlined_icons::User(); }},
         {QStringLiteral("nav.general-appearance"), QStringLiteral("general-appearance"),
          []() { return outlined_icons::Control(); }},
         {QStringLiteral("nav.screenshots"), QStringLiteral("screenshots"),
@@ -6002,11 +5978,21 @@ QVector<SettingsNavigationNode> builtInNavigation() {
     pinned.id = QStringLiteral("nav.pin-to-screen-management");
     pinned.pageId = QString::fromLatin1(PINNED_PAGE_ID);
     pinned.iconFactory = []() { return custom_outlined_icons::PinToScreenManagement(); };
-    return {globalShortcuts, globalMouse, history, pinned,
-#if SNOW_SHOT_ENABLE_TEXT_TRANSLATION
-            translation,
+    // Keep the daily actions visible and group secondary controls.
+    settingsGroup.pages.insert(1, globalMouse);
+    return {
+#ifdef Q_OS_MACOS
+        SettingsNavigationPageDefinition{QStringLiteral("nav.ai-tools"), QStringLiteral("ai-tools"),
+                                         []() { return outlined_icons::Send(); }},
 #endif
-            settingsGroup,   about};
+        history,
+        pinned,
+        globalShortcuts,
+#if SNOW_SHOT_ENABLE_TEXT_TRANSLATION
+        translation,
+#endif
+        settingsGroup,
+        about};
 }
 
 QString locationText(const SettingsLocation& location) {
@@ -6055,8 +6041,7 @@ SettingsCatalog::SettingsCatalog(QVector<SettingsPageDefinition> pages,
                   !app::edition::textTranslation || !app::edition::apiConfiguration ||
                   !app::edition::extendedFeatures) {
         const auto pageAvailable = [](const QString& id) {
-            return (!app::edition::isMini || id != QStringLiteral("account")) &&
-                   (app::edition::textTranslation || id != QStringLiteral("translation")) &&
+            return (app::edition::textTranslation || id != QStringLiteral("translation")) &&
                    (app::edition::apiConfiguration || id != QStringLiteral("api-configuration")) &&
                    (app::edition::extendedFeatures || id != QStringLiteral("extended-features"));
         };
@@ -7586,7 +7571,7 @@ QStringList SettingsCatalog::validationErrors() const {
                     case SettingsCustomRenderer::PermissionInputMonitoring:
                     case SettingsCustomRenderer::PermissionMicrophone:
                     case SettingsCustomRenderer::McpStatus:
-                    case SettingsCustomRenderer::CloudSettingsSync:
+
                     case SettingsCustomRenderer::StorageStatus:
                         rendererSupported = true;
                         break;
@@ -7684,8 +7669,11 @@ QStringList SettingsCatalog::validationErrors() const {
         section(m_defaultLocation.pageId, m_defaultLocation.sectionId);
     const bool defaultItemValid =
         m_defaultLocation.itemId.isEmpty() || item(m_defaultLocation) != nullptr;
-    if (m_defaultLocation.isEmpty() || defaultPage == nullptr || defaultSection == nullptr ||
-        !defaultItemValid) {
+    const bool pageOnly = defaultPage && defaultPage->kind != SettingsPageKind::GeneratedSettings &&
+                          m_defaultLocation.sectionId.isEmpty() &&
+                          m_defaultLocation.itemId.isEmpty();
+    if (m_defaultLocation.isEmpty() || defaultPage == nullptr ||
+        (!pageOnly && defaultSection == nullptr) || !defaultItemValid) {
         errors.push_back(
             QStringLiteral("invalid default location: %1").arg(locationText(m_defaultLocation)));
     }
@@ -7694,6 +7682,40 @@ QStringList SettingsCatalog::validationErrors() const {
 
 SettingsCatalog buildBuiltInSettingsCatalog() {
     auto pages = builtInPages();
+#ifdef Q_OS_MACOS
+    // Trim the catalog before indexing it. Hidden controls must not reappear
+    // via search, reset actions or related links.
+    for (auto& definition : pages) {
+        for (auto& section : definition.sections) {
+            section.items.removeIf([](const SettingsItemDefinition& item) {
+                const auto& key = item.configurationKey;
+                return key == u"updates/mode" || key == u"tray/icon" || key == u"tray/dark_icon" ||
+                       key == u"tray/custom_icon" || key == u"tray/dark_custom_icon";
+            });
+        }
+        definition.sections.removeIf([&](const SettingsSectionDefinition& section) {
+            if (section.items.isEmpty() && definition.kind == SettingsPageKind::GeneratedSettings)
+                return true;
+            if (definition.id == u"connections-services")
+                return section.id == u"snow-shot-server" || section.id == u"network" ||
+                       section.id == u"mcp";
+            return (definition.id == u"general-appearance" && section.id == u"skin") ||
+                   (definition.id == u"general" && section.id == u"core");
+        });
+    }
+    for (auto& definition : pages)
+        definition.relatedLinks.removeIf([&](const SettingsRelatedLink& link) {
+            for (const auto& dest : pages)
+                if (dest.id == link.location.pageId) {
+                    if (link.location.sectionId.isEmpty())
+                        return false;
+                    for (const auto& section : dest.sections)
+                        if (section.id == link.location.sectionId)
+                            return false;
+                }
+            return true;
+        });
+#endif
     if (app::distribution::isStoreManaged()) {
         for (auto& page : pages) {
             for (auto& section : page.sections)
@@ -7726,10 +7748,14 @@ SettingsCatalog buildBuiltInSettingsCatalog() {
             }
         }
     }
+#ifdef Q_OS_MACOS
+    return {std::move(pages), builtInNavigation(), {QStringLiteral("ai-tools"), {}, {}}};
+#else
     return {std::move(pages),
             builtInNavigation(),
             {QString::fromLatin1(GLOBAL_SHORTCUTS_PAGE_ID), QStringLiteral("screenshot"),
              QStringLiteral("quick.screenshot")}};
+#endif
 }
 
 QString generatedObjectName(const QString& prefix, const QString& stableId) {

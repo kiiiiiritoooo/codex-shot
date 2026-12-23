@@ -1469,15 +1469,16 @@ class ScreenshotOcrRecognitionService::Impl final {
                 ? QCoreApplication::translate(
                       "ScreenshotOcrController",
                       "The packaged text recognition runtime is missing or damaged. Repair or "
-                      "reinstall Snow Shot from Microsoft Store")
+                      "reinstall Codex Shot from Microsoft Store")
             : m_assetStatus.error == QStringLiteral("bundled_runtime_invalid")
                 ? QCoreApplication::translate(
                       "ScreenshotOcrController",
                       "The bundled text recognition runtime is damaged or incompatible. Reinstall "
-                      "Snow Shot for this Mac")
+                      "Codex Shot for this Mac")
             : m_assetStatus.error == QStringLiteral("ocr_model_requires_new_runtime")
-                ? QCoreApplication::translate("ScreenshotOcrController",
-                                              "Update Snow Shot to use this text recognition model")
+                ? QCoreApplication::translate(
+                      "ScreenshotOcrController",
+                      "Update Codex Shot to use this text recognition model")
                 : QCoreApplication::translate("ScreenshotOcrController",
                                               "Text recognition components could not be prepared");
         const auto failed = m_pending;

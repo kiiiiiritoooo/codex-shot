@@ -1288,7 +1288,7 @@ void ScreenshotRecognitionSessionController::loadRecognitionModels(bool refresh)
             if (!result.error.isEmpty() ||
                 !m_tableRecognition->hasBuiltInModels(
                     snow_shot::presentation::LanguageManager::instance().currentLocale().name())) {
-                m_recognitionModelsError = tr("Unable to load Snow Shot vision models");
+                m_recognitionModelsError = tr("Unable to load vision models");
             }
             if (!updateRecognitionModels())
                 return;
@@ -1304,7 +1304,7 @@ void ScreenshotRecognitionSessionController::loadRecognitionModels(bool refresh)
                 : SnowShotApiClient::ChatModelsCachePolicy::UseCached);
     if (!m_recognitionModelsToken) {
         m_recognitionModelsLoading = false;
-        m_recognitionModelsError = tr("Unable to load Snow Shot vision models");
+        m_recognitionModelsError = tr("Unable to load vision models");
         if (!updateRecognitionModels())
             return;
     }
@@ -1516,7 +1516,7 @@ void ScreenshotRecognitionSessionController::activateModelResult() {
         } else {
             m_recognitionAwaitingModel = false;
             if (!notify(&ScreenshotRecognitionSessionController::failModelRecognition,
-                        tr("Snow Shot's visual understanding model is unavailable. Choose "
+                        tr("The vision model is unavailable. Choose "
                            "another model or retry")))
                 return;
         }
@@ -4866,7 +4866,7 @@ bool ScreenshotRecognitionSessionController::openDocumentFile(std::function<void
     QThreadPool::globalInstance()->start([guard, key, generation, snapshot = *snapshot,
                                           opened = std::move(opened)] {
         auto directory = std::make_shared<QTemporaryDir>(
-            QDir::tempPath() + QStringLiteral("/SnowShot-document-XXXXXX"));
+            QDir::tempPath() + QStringLiteral("/CodexShot-document-XXXXXX"));
         const auto result =
             directory->isValid()
                 ? ScreenshotRecognitionFileExport::saveToPath(

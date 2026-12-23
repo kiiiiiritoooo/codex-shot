@@ -539,11 +539,11 @@ void AboutPageWidget::retranslateUi() {
     const bool hasVersion = !m_version.trimmed().isEmpty();
     setAccessibleName(snow_shot::app::edition::isMini
                           ? tr("About %1").arg(snow_shot::app::edition::productName())
-                          : tr("About Snow Shot"));
+                          : tr("About Codex Shot"));
     m_ui->productName->setAccessibleName(snow_shot::app::edition::productName());
     m_ui->logo->setAccessibleName(snow_shot::app::edition::isMini
                                       ? tr("%1 logo").arg(snow_shot::app::edition::productName())
-                                      : tr("Snow Shot logo"));
+                                      : tr("Codex Shot logo"));
     m_ui->versionPrefix->setText(tr("Version"));
     m_ui->versionValue->setText(hasVersion ? m_version : tr("Unavailable"));
     m_ui->versionValue->setAccessibleName(

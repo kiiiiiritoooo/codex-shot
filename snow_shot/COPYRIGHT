@@ -1,6 +1,13 @@
 Snow Shot - a screenshot, annotation, and screen-content utility.
 Copyright (C) 2025-2026 mg-chao
 
+Codex Shot 2.0.3 is an independent modification of Snow Shot 1.9.3.
+Modified by the Codex Shot project on 22-23 December 2026. Changes include
+macOS AI delivery, source-app context, settings, appearance, memory use,
+localization, deployment and tests. Licensed under GPL-3.0-or-later.
+Upstream: https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot
+Modified source: https://github.com/kiiiiiritoooo/codex-shot
+
 Unless otherwise noted, the original files in this directory are free
 software: you can redistribute them and/or modify them under the terms of the
 GNU General Public License as published by the Free Software Foundation,

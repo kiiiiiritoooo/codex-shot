@@ -208,8 +208,8 @@
             <translation>Не удалось подготовить проверенный пакет обновления</translation>
         </message>
         <message>
-            <source>Could not update Snow Shot context menu registration</source>
-            <translation>Не удалось обновить регистрацию контекстного меню Snow Shot</translation>
+            <source>Could not update Codex Shot context menu registration</source>
+            <translation>Не удалось обновить регистрацию контекстного меню Codex Shot</translation>
         </message>
         <message>
             <source>Could not update the registered application version</source>
@@ -228,16 +228,16 @@
             <translation>Повышение прав недоступно на этой платформе</translation>
         </message>
         <message>
-            <source>Elevation requires a registered Snow Shot installation</source>
-            <translation>Для повышения прав нужна зарегистрированная установка Snow Shot</translation>
+            <source>Elevation requires a registered Codex Shot installation</source>
+            <translation>Для повышения прав нужна зарегистрированная установка Codex Shot</translation>
         </message>
         <message>
             <source>Incomplete update archive</source>
             <translation>Архив обновления неполный</translation>
         </message>
         <message>
-            <source>Invalid Snow Shot installation root</source>
-            <translation>Неверный корневой каталог установки Snow Shot</translation>
+            <source>Invalid Codex Shot installation root</source>
+            <translation>Неверный корневой каталог установки Codex Shot</translation>
         </message>
         <message>
             <source>Invalid previous installation path</source>
@@ -408,8 +408,8 @@
             <translation>Сбой процесса обновления</translation>
         </message>
         <message>
-            <source>This copy does not have valid Snow Shot installation metadata</source>
-            <translation>В этой копии нет действительных метаданных установки Snow Shot</translation>
+            <source>This copy does not have valid Codex Shot installation metadata</source>
+            <translation>В этой копии нет действительных метаданных установки Codex Shot</translation>
         </message>
         <message>
             <source>Unexpected update package URL</source>

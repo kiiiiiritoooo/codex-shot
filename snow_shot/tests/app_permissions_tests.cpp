@@ -471,8 +471,8 @@ void pageAndAlerts() {
                  QStringLiteral("Screen & System Audio Recording"),
                  QStringLiteral("Capture screenshots and record your screen and system audio")},
                 {QStringLiteral("accessibility"), QStringLiteral("Accessibility"),
-                 QStringLiteral("Use global mouse gestures, select individual window elements, "
-                                "and translate selected text")},
+                 QStringLiteral("Send screenshots to Antigravity, use global mouse gestures, "
+                                "select window elements, and translate selected text")},
                 {QStringLiteral("input-monitoring"), QStringLiteral("Input Monitoring"),
                  QStringLiteral("Recognize global mouse gestures while you use other apps")},
                 {QStringLiteral("microphone"), QStringLiteral("Microphone"),

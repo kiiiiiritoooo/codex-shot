@@ -56,7 +56,7 @@
         </message>
         <message>
             <source>Unable to load vision models</source>
-            <translation>Не удалось загрузить визуальные модели</translation>
+            <translation>Не удалось загрузить модели анализа изображений</translation>
         </message>
     </context>
     <context>
@@ -109,12 +109,12 @@
             <translation>Не удалось распознать текст</translation>
         </message>
         <message>
-            <source>The bundled text recognition runtime is damaged or incompatible. Reinstall Snow Shot for this Mac</source>
-            <translation>Встроенная среда распознавания текста повреждена или несовместима. Переустановите Snow Shot для этого Mac</translation>
+            <source>The bundled text recognition runtime is damaged or incompatible. Reinstall Codex Shot for this Mac</source>
+            <translation>Встроенная среда распознавания текста повреждена или несовместима. Переустановите Codex Shot для этого Mac</translation>
         </message>
         <message>
-            <source>The packaged text recognition runtime is missing or damaged. Repair or reinstall Snow Shot from Microsoft Store</source>
-            <translation>Среда распознавания текста в пакете отсутствует или повреждена. Восстановите или переустановите Snow Shot из Microsoft Store</translation>
+            <source>The packaged text recognition runtime is missing or damaged. Repair or reinstall Codex Shot from Microsoft Store</source>
+            <translation>Среда распознавания текста в пакете отсутствует или повреждена. Восстановите или переустановите Codex Shot из Microsoft Store</translation>
         </message>
         <message>
             <source>The text recognition component could not be started: %1</source>
@@ -129,8 +129,8 @@
             <translation>Не удалось прочитать выбранный скриншот</translation>
         </message>
         <message>
-            <source>Update Snow Shot to use this text recognition model</source>
-            <translation>Обновите Snow Shot, чтобы использовать эту модель распознавания текста</translation>
+            <source>Update Codex Shot to use this text recognition model</source>
+            <translation>Обновите Codex Shot, чтобы использовать эту модель распознавания текста</translation>
         </message>
     </context>
     <context>
@@ -236,10 +236,6 @@
             <translation>Распознавание текста</translation>
         </message>
         <message>
-            <source>Snow Shot's visual understanding model is unavailable. Choose another model or retry</source>
-            <translation>Визуальная модель Snow Shot недоступна. Выберите другую модель или повторите попытку</translation>
-        </message>
-        <message>
             <source>Some text could not be translated</source>
             <translation>Часть текста перевести не удалось</translation>
         </message>
@@ -284,6 +280,10 @@
             <translation>Выбранная модель распознавания недоступна. Выберите другую модель или повторите попытку</translation>
         </message>
         <message>
+            <source>The vision model is unavailable. Choose another model or retry</source>
+            <translation>Модель недоступна. Выберите другую или повторите попытку</translation>
+        </message>
+        <message>
             <source>Translating text</source>
             <translation>Перевод текста</translation>
         </message>
@@ -300,8 +300,8 @@
             <translation>Не удалось скопировать результаты перевода</translation>
         </message>
         <message>
-            <source>Unable to load Snow Shot vision models</source>
-            <translation>Не удалось загрузить визуальные модели Snow Shot</translation>
+            <source>Unable to load vision models</source>
+            <translation>Не удалось загрузить модели анализа изображений</translation>
         </message>
         <message>
             <source>Unable to read the selected screenshot</source>

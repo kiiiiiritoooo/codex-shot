@@ -514,7 +514,7 @@ QString httpFailureMessage(const QNetworkReply& reply, int status, const QString
 
 QString translationSystemPrompt(const SnowShotTranslationRequest& request) {
     return QStringLiteral(
-               "You are the translation engine for Snow Shot's screenshot text editor.\n"
+               "You are the translation engine for Codex Shot's screenshot text editor.\n"
                "Source language: %1\n"
                "Target language: %2\n\n"
                "Translate the entire user message faithfully and naturally into the target "
@@ -842,30 +842,12 @@ QByteArray SnowShotApiClient::encodeWebp(const QImage& image) {
 
 QString SnowShotApiClient::formatFailure(int httpStatus, const QString& failureCode,
                                          const QString& description, QStringView model) {
-    if (snowShotExpertModelId(model)) {
-        if (failureCode == u"account_required")
-            return tr("Sign in to your Snow Shot account to use Expert Model");
-        if (failureCode == u"insufficient_credits")
-            return tr("Your credits cannot cover this Expert Model request. "
-                      "Purchase credits from Account to continue");
-    }
-    if (failureCode == u"account_required" ||
-        (httpStatus == 401 && description.isEmpty() && failureCode.isEmpty()))
-        return tr("Sign in to your Snow Shot account to use this service");
-    if (failureCode == u"invalid_session")
-        return tr("Your Snow Shot session is no longer valid. Sign in again");
-    if (failureCode == u"insufficient_credits")
-        return tr("Your available credits cannot cover this request. Purchase credits in Account");
-    if (httpStatus == 402 && description.isEmpty() && failureCode.isEmpty())
-        return tr("This request requires payment. Check your balance in Account");
-    if (failureCode == u"outstanding_balance")
-        return tr("Paid calls are paused because your account has an outstanding balance. "
-                  "Settle the balance in Account to continue");
-    if (failureCode == u"funds_temporarily_reserved")
-        return tr("Your credits are reserved by other calls that are still running. "
-                  "Wait for them to finish and try again");
-    if (failureCode == u"allowance_exhausted")
-        return tr("Your daily free allowance is exhausted. Try again after it resets");
+    Q_UNUSED(model);
+    if (httpStatus == 401 || httpStatus == 402 || failureCode == u"account_required" ||
+        failureCode == u"invalid_session" || failureCode == u"insufficient_credits" ||
+        failureCode == u"outstanding_balance" || failureCode == u"funds_temporarily_reserved" ||
+        failureCode == u"allowance_exhausted")
+        return tr("This service is unavailable. Choose another provider in settings");
     if (failureCode == u"operator_budget_exhausted")
         return tr("The service has reached its usage limit. Try again later");
     return formatRequestFailure(httpStatus, failureCode, description);
@@ -1265,6 +1247,7 @@ QString SnowShotApiClient::modelFingerprint(const QString& id) const {
 
 void SnowShotApiClient::rebuildAvailableModels() {
     m_availableModels = m_cachedChatModels;
+    m_availableModels.removeIf([](const auto& m) { return snowShotExpertModelId(m.id); });
     appendLocalModels(m_availableModels);
 }
 

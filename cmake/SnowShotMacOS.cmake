@@ -1,4 +1,4 @@
-snow_embed_sparkle(snow_shot snow_shot.app SnowShot)
+
 # The Rust static archive does not propagate Cargo's native link metadata to CMake.
 find_package(PkgConfig REQUIRED)
 set(_snow_saved_pkg_config_path "$ENV{PKG_CONFIG_PATH}")
@@ -49,7 +49,7 @@ endif()
 
 set_target_properties(snow_shot PROPERTIES
     MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_LIST_DIR}/../snow_shot/packaging/macos/Info.plist.in"
-    MACOSX_BUNDLE_BUNDLE_NAME "Snow Shot"
+    MACOSX_BUNDLE_BUNDLE_NAME "Codex Shot"
     MACOSX_BUNDLE_BUNDLE_VERSION "${SNOW_SHOT_VERSION_NUMERIC}"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${SNOW_SHOT_VERSION_NUMERIC}"
     MACOSX_BUNDLE_ICON_FILE "snow-shot.icns"
@@ -76,32 +76,11 @@ add_custom_command(
     DEPENDS
         "${_snow_macos_icon_artwork}"
         "${CMAKE_CURRENT_LIST_DIR}/GenerateMacOSIcon.cmake"
-    COMMENT "Generating the Snow Shot macOS application icon"
+    COMMENT "Generating the Codex Shot macOS application icon"
     VERBATIM)
 set(_snow_macos_icons "${_snow_macos_icon}")
-# Icon Composer adds system-rendered appearances. Keep the full-size ICNS for
-# older macOS releases and for builds using only the Command Line Tools.
-execute_process(COMMAND xcrun --find actool
-    OUTPUT_VARIABLE _snow_actool OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
-execute_process(COMMAND xcrun --sdk macosx --show-sdk-version
-    OUTPUT_VARIABLE _snow_sdk_version OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+# The fork uses the same Codex Shot artwork on all supported macOS versions.
 set(SNOW_SHOT_ICON_PLIST_ENTRY "")
-if(_snow_actool AND _snow_sdk_version VERSION_GREATER_EQUAL 26)
-    set(_snow_icon_source "${CMAKE_CURRENT_SOURCE_DIR}/packaging/macos/snow-shot.icon")
-    set(_snow_catalog_dir "${CMAKE_CURRENT_BINARY_DIR}/macos/catalog")
-    add_custom_command(
-        OUTPUT "${_snow_catalog_dir}/Assets.car"
-        COMMAND "${CMAKE_COMMAND}" -E make_directory "${_snow_catalog_dir}"
-        COMMAND "${_snow_actool}" --compile "${_snow_catalog_dir}" --platform macosx
-            --minimum-deployment-target "${CMAKE_OSX_DEPLOYMENT_TARGET}"
-            --app-icon snow-shot --output-partial-info-plist "${_snow_catalog_dir}/icon.plist"
-            "${_snow_icon_source}"
-        DEPENDS "${_snow_icon_source}/icon.json" "${_snow_icon_source}/Assets/SnowShot.svg"
-        COMMENT "Compiling Snow Shot macOS icon appearances"
-        VERBATIM)
-    list(APPEND _snow_macos_icons "${_snow_catalog_dir}/Assets.car")
-    set(SNOW_SHOT_ICON_PLIST_ENTRY "<key>CFBundleIconName</key><string>snow-shot</string>")
-endif()
 set_source_files_properties(${_snow_macos_icons} PROPERTIES
     GENERATED TRUE
     MACOSX_PACKAGE_LOCATION Resources)
@@ -257,7 +236,7 @@ if(NOT SNOW_MACOS_CODESIGN_IDENTITY STREQUAL "-")
         COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:snow_shot>"
             "$<TARGET_FILE:snow_shot>.snow-signing"
         COMMAND /usr/bin/codesign --force --sign "${SNOW_MACOS_CODESIGN_IDENTITY}"
-            --identifier com.snowshot.snow_shot "$<TARGET_FILE:snow_shot>.snow-signing"
+            --identifier local.codexshot.app "$<TARGET_FILE:snow_shot>.snow-signing"
         COMMAND /usr/bin/codesign --verify --strict "$<TARGET_FILE:snow_shot>.snow-signing"
         COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:snow_shot>.snow-signing"
             "$<TARGET_FILE:snow_shot>"

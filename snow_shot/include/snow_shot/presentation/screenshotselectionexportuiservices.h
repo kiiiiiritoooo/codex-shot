@@ -62,6 +62,7 @@ class ScreenshotSelectionExportUiServices final : public ScreenshotSelectionExpo
     void cancelClipboardPublication();
     // Prepares one hidden native shell for the next Pin to Screen presentation.
     void prewarmPinnedWindow(QScreen* screen = nullptr);
+    void releaseSparePinnedWindow();
     // Stop native shell acquisition and retain pool retry/replenishment intent until resume.
     void setPresentationSuspended(bool suspended);
     [[nodiscard]] bool

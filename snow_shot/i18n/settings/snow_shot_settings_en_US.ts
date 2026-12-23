@@ -2,356 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US" sourcelanguage="en_US">
     <context>
-        <name>AccountPageWidget</name>
-        <message>
-            <source>3–32 letters, numbers, _, . or -</source>
-            <translation>3–32 letters, numbers, _, . or -</translation>
-        </message>
-        <message>
-            <source>8–16 characters</source>
-            <translation>8–16 characters</translation>
-        </message>
-        <message>
-            <source>Account</source>
-            <translation>Account</translation>
-        </message>
-        <message>
-            <source>Account linked</source>
-            <translation>Account linked</translation>
-        </message>
-        <message>
-            <source>Account transactions</source>
-            <translation>Account transactions</translation>
-        </message>
-        <message>
-            <source>Activate %1</source>
-            <translation>Activate %1</translation>
-        </message>
-        <message>
-            <source>Already have an account? Sign in</source>
-            <translation>Already have an account? Sign in</translation>
-        </message>
-        <message>
-            <source>Available credits</source>
-            <translation>Available credits</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Cancel</translation>
-        </message>
-        <message>
-            <source>Cancel payment</source>
-            <translation>Cancel payment</translation>
-        </message>
-        <message>
-            <source>Code valid for %1:%2 · Valid until %3</source>
-            <translation>Code valid for %1:%2 · Valid until %3</translation>
-        </message>
-        <message>
-            <source>Completed</source>
-            <translation>Completed</translation>
-        </message>
-        <message>
-            <source>Confirm password</source>
-            <translation>Confirm password</translation>
-        </message>
-        <message>
-            <source>Confirming payment</source>
-            <translation>Confirming payment</translation>
-        </message>
-        <message>
-            <source>Continue</source>
-            <translation>Continue</translation>
-        </message>
-        <message>
-            <source>Create an account</source>
-            <translation>Create an account</translation>
-        </message>
-        <message>
-            <source>Create your account</source>
-            <translation>Create your account</translation>
-        </message>
-        <message>
-            <source>Credits</source>
-            <translation>Credits</translation>
-        </message>
-        <message>
-            <source>Date</source>
-            <translation>Date</translation>
-        </message>
-        <message>
-            <source>Dismiss</source>
-            <translation>Dismiss</translation>
-        </message>
-        <message>
-            <source>Failed</source>
-            <translation>Failed</translation>
-        </message>
-        <message>
-            <source>Get a new QR code</source>
-            <translation>Get a new QR code</translation>
-        </message>
-        <message>
-            <source>I have read and agree to the %1 and %2</source>
-            <translation>I have read and agree to the %1 and %2</translation>
-        </message>
-        <message>
-            <source>I've paid</source>
-            <translation>I've paid</translation>
-        </message>
-        <message>
-            <source>Image code</source>
-            <translation>Image code</translation>
-        </message>
-        <message>
-            <source>Load more</source>
-            <translation>Load more</translation>
-        </message>
-        <message>
-            <source>Manage and view account data</source>
-            <translation>Manage and view account data</translation>
-        </message>
-        <message>
-            <source>No transactions yet</source>
-            <translation>No transactions yet</translation>
-        </message>
-        <message>
-            <source>Order ID: %1</source>
-            <translation>Order ID: %1</translation>
-        </message>
-        <message>
-            <source>Outstanding balance: %1</source>
-            <translation>Outstanding balance: %1</translation>
-        </message>
-        <message>
-            <source>Paid calls are paused. Your free allowance remains available. New purchases pay this balance first</source>
-            <translation>Paid calls are paused. Your free allowance remains available. New purchases pay this balance first</translation>
-        </message>
-        <message>
-            <source>Password</source>
-            <translation>Password</translation>
-        </message>
-        <message>
-            <source>Payment confirmation continues after the code's original expiry</source>
-            <translation>Payment confirmation continues after the code's original expiry</translation>
-        </message>
-        <message>
-            <source>Payment failed or the order was closed</source>
-            <translation>Payment failed or the order was closed</translation>
-        </message>
-        <message>
-            <source>Payment received</source>
-            <translation>Payment received</translation>
-        </message>
-        <message>
-            <source>Payment refunded</source>
-            <translation>Payment refunded</translation>
-        </message>
-        <message>
-            <source>Payment status unavailable</source>
-            <translation>Payment status unavailable</translation>
-        </message>
-        <message>
-            <source>Pending</source>
-            <translation>Pending</translation>
-        </message>
-        <message>
-            <source>Previous registration orders</source>
-            <translation>Previous registration orders</translation>
-        </message>
-        <message>
-            <source>Privacy policy</source>
-            <translation>Privacy policy</translation>
-        </message>
-        <message>
-            <source>Processing</source>
-            <translation>Processing</translation>
-        </message>
-        <message>
-            <source>Purchase credits</source>
-            <translation>Purchase credits</translation>
-        </message>
-        <message>
-            <source>Purchase credits for %1</source>
-            <translation>Purchase credits for %1</translation>
-        </message>
-        <message>
-            <source>Purchases are currently unavailable. Your account and transaction records are still available</source>
-            <translation>Purchases are currently unavailable. Your account and transaction records are still available</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Refresh</translation>
-        </message>
-        <message>
-            <source>Refresh code</source>
-            <translation>Refresh code</translation>
-        </message>
-        <message>
-            <source>Refund</source>
-            <translation>Refund</translation>
-        </message>
-        <message>
-            <source>Register and continue</source>
-            <translation>Register and continue</translation>
-        </message>
-        <message>
-            <source>Registration image code</source>
-            <translation>Registration image code</translation>
-        </message>
-        <message>
-            <source>Return to registration and generate a new code. Your previous order records are retained</source>
-            <translation>Return to registration and generate a new code. Your previous order records are retained</translation>
-        </message>
-        <message>
-            <source>Scan this Mini Program code with WeChat</source>
-            <translation>Scan this Mini Program code with WeChat</translation>
-        </message>
-        <message>
-            <source>Scan with your own WeChat account. An existing temporary account will be linked and signed in automatically using these desktop credentials. Otherwise, select a package and confirm your order. The WeChat link cannot be changed</source>
-            <translation>Scan with your own WeChat account. An existing temporary account will be linked and signed in automatically using these desktop credentials. Otherwise, select a package and confirm your order. The WeChat link cannot be changed</translation>
-        </message>
-        <message>
-            <source>Sign in</source>
-            <translation>Sign in</translation>
-        </message>
-        <message>
-            <source>Sign in to Snow Shot</source>
-            <translation>Sign in to Snow Shot</translation>
-        </message>
-        <message>
-            <source>Sign in to an existing account</source>
-            <translation>Sign in to an existing account</translation>
-        </message>
-        <message>
-            <source>Sign out</source>
-            <translation>Sign out</translation>
-        </message>
-        <message>
-            <source>Status</source>
-            <translation>Status</translation>
-        </message>
-        <message>
-            <source>The account service is unavailable</source>
-            <translation>The account service is unavailable</translation>
-        </message>
-        <message>
-            <source>The payment result is still being checked</source>
-            <translation>The payment result is still being checked</translation>
-        </message>
-        <message>
-            <source>This purchase code has expired</source>
-            <translation>This purchase code has expired</translation>
-        </message>
-        <message>
-            <source>Top-up</source>
-            <translation>Top-up</translation>
-        </message>
-        <message>
-            <source>Top-ups, usage charges, and refunds</source>
-            <translation>Top-ups, usage charges, and refunds</translation>
-        </message>
-        <message>
-            <source>Top-ups, usage charges, and refunds appear here</source>
-            <translation>Top-ups, usage charges, and refunds appear here</translation>
-        </message>
-        <message>
-            <source>Total top-ups: %1</source>
-            <translation>Total top-ups: %1</translation>
-        </message>
-        <message>
-            <source>Transaction</source>
-            <translation>Transaction</translation>
-        </message>
-        <message>
-            <source>Usage</source>
-            <translation>Usage</translation>
-        </message>
-        <message>
-            <source>User agreement</source>
-            <translation>User agreement</translation>
-        </message>
-        <message>
-            <source>Username</source>
-            <translation>Username</translation>
-        </message>
-        <message>
-            <source>View account benefits</source>
-            <translation>View account benefits</translation>
-        </message>
-        <message>
-            <source>View your balance in the Mini Program with the WeChat account used to pay.</source>
-            <translation>View your balance in the Mini Program with the WeChat account used to pay.</translation>
-        </message>
-        <message>
-            <source>Waiting for payment</source>
-            <translation>Waiting for payment</translation>
-        </message>
-    </context>
-    <context>
-        <name>AccountSessionService</name>
-        <message>
-            <source>Complete your first payment to activate this account</source>
-            <translation>Complete your first payment to activate this account</translation>
-        </message>
-        <message>
-            <source>Payment has not been confirmed. We will keep checking</source>
-            <translation>Payment has not been confirmed. We will keep checking</translation>
-        </message>
-        <message>
-            <source>Purchases are currently unavailable. Please try again later</source>
-            <translation>Purchases are currently unavailable. Please try again later</translation>
-        </message>
-        <message>
-            <source>The image code is incorrect or expired. Refresh it and try again</source>
-            <translation>The image code is incorrect or expired. Refresh it and try again</translation>
-        </message>
-        <message>
-            <source>The passwords do not match</source>
-            <translation>The passwords do not match</translation>
-        </message>
-        <message>
-            <source>The payment result needs confirmation. Your request remains reserved</source>
-            <translation>The payment result needs confirmation. Your request remains reserved</translation>
-        </message>
-        <message>
-            <source>The username or password is incorrect</source>
-            <translation>The username or password is incorrect</translation>
-        </message>
-        <message>
-            <source>This purchase code has expired. Generate a new code to continue</source>
-            <translation>This purchase code has expired. Generate a new code to continue</translation>
-        </message>
-        <message>
-            <source>This purchase must use the WeChat account linked to your Snow Shot account</source>
-            <translation>This purchase must use the WeChat account linked to your Snow Shot account</translation>
-        </message>
-        <message>
-            <source>This username is already taken or temporarily reserved</source>
-            <translation>This username is already taken or temporarily reserved</translation>
-        </message>
-        <message>
-            <source>Too many requests. Wait a moment and try again</source>
-            <translation>Too many requests. Wait a moment and try again</translation>
-        </message>
-        <message>
-            <source>Unable to complete the request. Check your connection and try again</source>
-            <translation>Unable to complete the request. Check your connection and try again</translation>
-        </message>
-        <message>
-            <source>Your session has expired. Sign in again</source>
-            <translation>Your session has expired. Sign in again</translation>
-        </message>
-    </context>
-    <context>
         <name>AdministratorLaunch</name>
         <message>
             <source> Recovery failed: %1</source>
             <translation> Recovery failed: %1</translation>
         </message>
         <message>
-            <source> Settings recovery failed. Retry before closing Snow Shot</source>
-            <translation> Settings recovery failed. Retry before closing Snow Shot</translation>
+            <source> Settings recovery failed. Retry before closing Codex Shot</source>
+            <translation> Settings recovery failed. Retry before closing Codex Shot</translation>
         </message>
         <message>
             <source>Administrator authorization was declined</source>
@@ -480,8 +138,8 @@
     <context>
         <name>AutoStartRegistration</name>
         <message>
-            <source>Enable Snow Shot in Windows Settings &gt; Apps &gt; Startup</source>
-            <translation>Enable Snow Shot in Windows Settings &gt; Apps &gt; Startup</translation>
+            <source>Enable Codex Shot in Windows Settings &gt; Apps &gt; Startup</source>
+            <translation>Enable Codex Shot in Windows Settings &gt; Apps &gt; Startup</translation>
         </message>
         <message>
             <source>Startup is managed by your organization</source>
@@ -490,33 +148,6 @@
         <message>
             <source>Windows startup settings are unavailable</source>
             <translation>Windows startup settings are unavailable</translation>
-        </message>
-    </context>
-    <context>
-        <name>CloudSettingsSyncWidget</name>
-        <message>
-            <source>Last sync: %1</source>
-            <translation>Last sync: %1</translation>
-        </message>
-        <message>
-            <source>Not synced yet</source>
-            <translation>Not synced yet</translation>
-        </message>
-        <message>
-            <source>Settings</source>
-            <translation>Settings</translation>
-        </message>
-        <message>
-            <source>Sign in to sync settings</source>
-            <translation>Sign in to sync settings</translation>
-        </message>
-        <message>
-            <source>Sync now</source>
-            <translation>Sync now</translation>
-        </message>
-        <message>
-            <source>Sync on this device</source>
-            <translation>Sync on this device</translation>
         </message>
     </context>
     <context>
@@ -845,8 +476,8 @@
             <translation>The API key must not contain line breaks</translation>
         </message>
         <message>
-            <source>The model name displayed in Snow Shot</source>
-            <translation>The model name displayed in Snow Shot</translation>
+            <source>The model name displayed in Codex Shot</source>
+            <translation>The model name displayed in Codex Shot</translation>
         </message>
         <message>
             <source>This model was deleted. Close this form and create a new model</source>
@@ -1072,8 +703,8 @@
             <translation>A launch-at-login change is already in progress</translation>
         </message>
         <message>
-            <source>Approval required. Allow Snow Shot in System Settings &gt; General &gt; Login Items</source>
-            <translation>Approval required. Allow Snow Shot in System Settings &gt; General &gt; Login Items</translation>
+            <source>Approval required. Allow Codex Shot in System Settings &gt; General &gt; Login Items</source>
+            <translation>Approval required. Allow Codex Shot in System Settings &gt; General &gt; Login Items</translation>
         </message>
         <message>
             <source>Could not change launch at login: %1</source>
@@ -1588,8 +1219,8 @@
             <translation>Add this configuration to your MCP client, then restart the client to connect. Keep %1 running while using MCP</translation>
         </message>
         <message>
-            <source>Add this configuration to your MCP client, then restart the client to connect. Keep Snow Shot running while using MCP</source>
-            <translation>Add this configuration to your MCP client, then restart the client to connect. Keep Snow Shot running while using MCP</translation>
+            <source>Add this configuration to your MCP client, then restart the client to connect. Keep Codex Shot running while using MCP</source>
+            <translation>Add this configuration to your MCP client, then restart the client to connect. Keep Codex Shot running while using MCP</translation>
         </message>
         <message>
             <source>Connected clients: %1</source>
@@ -1865,10 +1496,6 @@
             <translation>Accessibility</translation>
         </message>
         <message>
-            <source>Account</source>
-            <translation>Account</translation>
-        </message>
-        <message>
             <source>Accuracy first</source>
             <translation>Accuracy first</translation>
         </message>
@@ -1933,8 +1560,8 @@
             <translation>All windows</translation>
         </message>
         <message>
-            <source>Allow MCP clients running as your OS user to control Snow Shot. Snow Shot must be running</source>
-            <translation>Allow MCP clients running as your OS user to control Snow Shot. Snow Shot must be running</translation>
+            <source>Allow MCP clients running as your OS user to control Codex Shot. Codex Shot must be running</source>
+            <translation>Allow MCP clients running as your OS user to control Codex Shot. Codex Shot must be running</translation>
         </message>
         <message>
             <source>Allow resizing the selection from its borders while non-move tools are active</source>
@@ -2177,8 +1804,8 @@
             <translation>Automatically select newly created elements</translation>
         </message>
         <message>
-            <source>Automatically start Snow Shot in the background when you log in to your Mac</source>
-            <translation>Automatically start Snow Shot in the background when you log in to your Mac</translation>
+            <source>Automatically start Codex Shot in the background when you log in to your Mac</source>
+            <translation>Automatically start Codex Shot in the background when you log in to your Mac</translation>
         </message>
         <message>
             <source>Autostart</source>
@@ -2377,8 +2004,8 @@
             <translation>Child elements</translation>
         </message>
         <message>
-            <source>Choose an image for Snow Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</source>
-            <translation>Choose an image for Snow Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</translation>
+            <source>Choose an image for Codex Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</source>
+            <translation>Choose an image for Codex Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</translation>
         </message>
         <message>
             <source>Choose an image for the screenshot, pin-to-screen, full-screen canvas and screen recording toolbar rows. Clear the path to remove this skin</source>
@@ -2497,8 +2124,8 @@
             <translation>Choose the primary target language for translation</translation>
         </message>
         <message>
-            <source>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Snow Shot</source>
-            <translation>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Snow Shot</translation>
+            <source>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Codex Shot</source>
+            <translation>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Codex Shot</translation>
         </message>
         <message>
             <source>Choose the server for built-in online services. Application updates are not affected</source>
@@ -2569,8 +2196,8 @@
             <translation>Choose whether to keep editable screenshot sessions, only final images, or no new history</translation>
         </message>
         <message>
-            <source>Choose which file types show Snow Shot actions in File Explorer</source>
-            <translation>Choose which file types show Snow Shot actions in File Explorer</translation>
+            <source>Choose which file types show Codex Shot actions in File Explorer</source>
+            <translation>Choose which file types show Codex Shot actions in File Explorer</translation>
         </message>
         <message>
             <source>Choose which fullscreen windows trigger automatic disabling</source>
@@ -2657,12 +2284,16 @@
             <translation>Closed window count</translation>
         </message>
         <message>
-            <source>Cloud settings sync</source>
-            <translation>Cloud settings sync</translation>
-        </message>
-        <message>
             <source>Cloud upload</source>
             <translation>Cloud upload</translation>
+        </message>
+        <message>
+            <source>Codex Shot</source>
+            <translation>Codex Shot</translation>
+        </message>
+        <message>
+            <source>Codex Shot server</source>
+            <translation>Codex Shot server</translation>
         </message>
         <message>
             <source>Color mode</source>
@@ -2733,8 +2364,8 @@
             <translation>Confirm before exiting screenshot via shortcut</translation>
         </message>
         <message>
-            <source>Connect AI clients to Snow Shot</source>
-            <translation>Connect AI clients to Snow Shot</translation>
+            <source>Connect AI clients to Codex Shot</source>
+            <translation>Connect AI clients to Codex Shot</translation>
         </message>
         <message>
             <source>Contain</source>
@@ -2885,6 +2516,10 @@
             <translation>Custom screenshot toolbar</translation>
         </message>
         <message>
+            <source>Custom services</source>
+            <translation>Custom services</translation>
+        </message>
+        <message>
             <source>Custom translation endpoints and concurrency</source>
             <translation>Custom translation endpoints and concurrency</translation>
         </message>
@@ -2963,6 +2598,10 @@
         <message>
             <source>Default</source>
             <translation>Default</translation>
+        </message>
+        <message>
+            <source>Default AI tool and screenshot source</source>
+            <translation>Default AI tool and screenshot source</translation>
         </message>
         <message>
             <source>Default formatting</source>
@@ -3713,8 +3352,8 @@
             <translation>Keep selection width and height consistent</translation>
         </message>
         <message>
-            <source>Keep the Snow Shot save dialog open after saving to show the result</source>
-            <translation>Keep the Snow Shot save dialog open after saving to show the result</translation>
+            <source>Keep the Codex Shot save dialog open after saving to show the result</source>
+            <translation>Keep the Codex Shot save dialog open after saving to show the result</translation>
         </message>
         <message>
             <source>Keep the recognition process running to avoid startup delays. Uses memory while idle</source>
@@ -3725,8 +3364,8 @@
             <translation>Keyboard shortcuts</translation>
         </message>
         <message>
-            <source>Keyboard shortcuts used within Snow Shot tools</source>
-            <translation>Keyboard shortcuts used within Snow Shot tools</translation>
+            <source>Keyboard shortcuts used within Codex Shot tools</source>
+            <translation>Keyboard shortcuts used within Codex Shot tools</translation>
         </message>
         <message>
             <source>Korean V5</source>
@@ -3741,12 +3380,12 @@
             <translation>Language</translation>
         </message>
         <message>
-            <source>Language detection confidence threshold</source>
-            <translation>Language detection confidence threshold</translation>
+            <source>Language and startup</source>
+            <translation>Language and startup</translation>
         </message>
         <message>
-            <source>Language, startup and updates</source>
-            <translation>Language, startup and updates</translation>
+            <source>Language detection confidence threshold</source>
+            <translation>Language detection confidence threshold</translation>
         </message>
         <message>
             <source>Last used tool</source>
@@ -3853,8 +3492,8 @@
             <translation>Main interface skin position</translation>
         </message>
         <message>
-            <source>Manage macOS permissions for Snow Shot</source>
-            <translation>Manage macOS permissions for Snow Shot</translation>
+            <source>Manage macOS permissions for Codex Shot</source>
+            <translation>Manage macOS permissions for Codex Shot</translation>
         </message>
         <message>
             <source>Manual</source>
@@ -3901,10 +3540,6 @@
             <translation>Medium V6</translation>
         </message>
         <message>
-            <source>Membership, credits and transactions</source>
-            <translation>Membership, credits and transactions</translation>
-        </message>
-        <message>
             <source>Memory optimization policy</source>
             <translation>Memory optimization policy</translation>
         </message>
@@ -3939,6 +3574,10 @@
         <message>
             <source>Model type</source>
             <translation>Model type</translation>
+        </message>
+        <message>
+            <source>Models and translation</source>
+            <translation>Models and translation</translation>
         </message>
         <message>
             <source>Monitor capture</source>
@@ -4003,18 +3642,6 @@
         <message>
             <source>Move entire selection</source>
             <translation>Move entire selection</translation>
-        </message>
-        <message>
-            <source>Network &amp; connections</source>
-            <translation>Network &amp; connections</translation>
-        </message>
-        <message>
-            <source>Network access and AI-client connections</source>
-            <translation>Network access and AI-client connections</translation>
-        </message>
-        <message>
-            <source>Network access, online providers and AI-client connections</source>
-            <translation>Network access, online providers and AI-client connections</translation>
         </message>
         <message>
             <source>Network proxy</source>
@@ -4151,6 +3778,10 @@
         <message>
             <source>OpenAI-compatible Chat Completions</source>
             <translation>OpenAI-compatible Chat Completions</translation>
+        </message>
+        <message>
+            <source>Optional custom models and translators</source>
+            <translation>Optional custom models and translators</translation>
         </message>
         <message>
             <source>Optional. Record your microphone when microphone audio is enabled for recording</source>
@@ -4605,8 +4236,8 @@
             <translation>Restart</translation>
         </message>
         <message>
-            <source>Restart Snow Shot with administrator privileges</source>
-            <translation>Restart Snow Shot with administrator privileges</translation>
+            <source>Restart Codex Shot with administrator privileges</source>
+            <translation>Restart Codex Shot with administrator privileges</translation>
         </message>
         <message>
             <source>Restart app</source>
@@ -5041,6 +4672,14 @@
             <translation>Selection, capture guides and annotation tools</translation>
         </message>
         <message>
+            <source>Send screenshots to Antigravity, use global mouse gestures, select window elements, and translate selected text</source>
+            <translation>Send screenshots to Antigravity, use global mouse gestures, select window elements, and translate selected text</translation>
+        </message>
+        <message>
+            <source>Send to AI</source>
+            <translation>Send to AI</translation>
+        </message>
+        <message>
             <source>Sequence number</source>
             <translation>Sequence number</translation>
         </message>
@@ -5053,8 +4692,8 @@
             <translation>Set how much Ctrl+mouse wheel changes pinned window opacity</translation>
         </message>
         <message>
-            <source>Set quality for image files saved outside the Snow Shot dialog</source>
-            <translation>Set quality for image files saved outside the Snow Shot dialog</translation>
+            <source>Set quality for image files saved outside the Codex Shot dialog</source>
+            <translation>Set quality for image files saved outside the Codex Shot dialog</translation>
         </message>
         <message>
             <source>Set the border color of locked pinned screenshots</source>
@@ -5171,10 +4810,6 @@
         <message>
             <source>Shape tool</source>
             <translation>Shape tool</translation>
-        </message>
-        <message>
-            <source>Share preferences across devices signed in to the same account</source>
-            <translation>Share preferences across devices signed in to the same account</translation>
         </message>
         <message>
             <source>Shared image export settings for screenshot and pin-to-screen windows</source>
@@ -5377,14 +5012,6 @@
             <translation>Smooth</translation>
         </message>
         <message>
-            <source>Snow Shot</source>
-            <translation>Snow Shot</translation>
-        </message>
-        <message>
-            <source>Snow Shot server</source>
-            <translation>Snow Shot server</translation>
-        </message>
-        <message>
             <source>Snowflake</source>
             <translation>Snowflake</translation>
         </message>
@@ -5453,16 +5080,16 @@
             <translation>Standalone translation window</translation>
         </message>
         <message>
-            <source>Start Snow Shot in the background when Windows starts</source>
-            <translation>Start Snow Shot in the background when Windows starts</translation>
+            <source>Start Codex Shot in the background when Windows starts</source>
+            <translation>Start Codex Shot in the background when Windows starts</translation>
         </message>
         <message>
-            <source>Start Snow Shot in the background when you log in</source>
-            <translation>Start Snow Shot in the background when you log in</translation>
+            <source>Start Codex Shot in the background when you log in</source>
+            <translation>Start Codex Shot in the background when you log in</translation>
         </message>
         <message>
-            <source>Start Snow Shot with administrator privileges when you sign in</source>
-            <translation>Start Snow Shot with administrator privileges when you sign in</translation>
+            <source>Start Codex Shot with administrator privileges when you sign in</source>
+            <translation>Start Codex Shot with administrator privileges when you sign in</translation>
         </message>
         <message>
             <source>Start a screen recording from a confirmed selection</source>
@@ -5489,8 +5116,8 @@
             <translation>Start/pause/resume recording</translation>
         </message>
         <message>
-            <source>Startup &amp; updates</source>
-            <translation>Startup &amp; updates</translation>
+            <source>Startup</source>
+            <translation>Startup</translation>
         </message>
         <message>
             <source>Stitch images</source>
@@ -5621,10 +5248,6 @@
             <translation>Theme</translation>
         </message>
         <message>
-            <source>Theme &amp; skins</source>
-            <translation>Theme &amp; skins</translation>
-        </message>
-        <message>
             <source>Theme configuration</source>
             <translation>Theme configuration</translation>
         </message>
@@ -5637,8 +5260,8 @@
             <translation>Theme, accent color and application font</translation>
         </message>
         <message>
-            <source>Theme, font, skins and toolbar size</source>
-            <translation>Theme, font, skins and toolbar size</translation>
+            <source>Theme, font and toolbar size</source>
+            <translation>Theme, font and toolbar size</translation>
         </message>
         <message>
             <source>Thumbnail mode</source>
@@ -5855,10 +5478,6 @@
         <message>
             <source>Use an HTTP proxy for HTTP and HTTPS requests, for example http://127.0.0.1:7890</source>
             <translation>Use an HTTP proxy for HTTP and HTTPS requests, for example http://127.0.0.1:7890</translation>
-        </message>
-        <message>
-            <source>Use global mouse gestures, select individual window elements, and translate selected text</source>
-            <translation>Use global mouse gestures, select individual window elements, and translate selected text</translation>
         </message>
         <message>
             <source>Use one letter (A–Z) or digit (0–9) when the classic Windows context menu is open</source>
@@ -6340,8 +5959,8 @@ Unavailable: %2</translation>
             <translation>Storage migration is in progress</translation>
         </message>
         <message>
-            <source>The default directory already contains %1. Snow Shot cannot merge existing data</source>
-            <translation>The default directory already contains %1. Snow Shot cannot merge existing data</translation>
+            <source>The default directory already contains %1. Codex Shot cannot merge existing data</source>
+            <translation>The default directory already contains %1. Codex Shot cannot merge existing data</translation>
         </message>
         <message>
             <source>The destination does not have enough writable disk space</source>
@@ -6759,60 +6378,14 @@ Unavailable: %2</translation>
         </message>
     </context>
     <context>
-        <name>snow_shot::app::AccountSessionService</name>
-        <message numerus="yes">
-            <source>%1 credits</source>
-            <translation>
-            <numerusform>%1 credit</numerusform>
-            <numerusform>%1 credits</numerusform>
-        </translation>
-        </message>
-        <message>
-            <source>Confirm your password</source>
-            <translation>Confirm your password</translation>
-        </message>
-        <message>
-            <source>Enter the image code</source>
-            <translation>Enter the image code</translation>
-        </message>
-        <message>
-            <source>Enter your password</source>
-            <translation>Enter your password</translation>
-        </message>
-        <message>
-            <source>Enter your username</source>
-            <translation>Enter your username</translation>
-        </message>
-        <message>
-            <source>This payment is already being processed. We will keep checking its result</source>
-            <translation>This payment is already being processed. We will keep checking its result</translation>
-        </message>
-        <message>
-            <source>Use 3–32 letters, numbers, underscores, dots, or hyphens for your username</source>
-            <translation>Use 3–32 letters, numbers, underscores, dots, or hyphens for your username</translation>
-        </message>
-        <message>
-            <source>Use a password between 8 and 16 characters</source>
-            <translation>Use a password between 8 and 16 characters</translation>
-        </message>
-        <message>
-            <source>Your account is activated. Sign in with your username and password if automatic sign-in does not complete</source>
-            <translation>Your account is activated. Sign in with your username and password if automatic sign-in does not complete</translation>
-        </message>
-        <message>
-            <source>Your session could not be saved securely. Keep this app open until payment is confirmed; you may need to sign in again after restarting</source>
-            <translation>Your session could not be saved securely. Keep this app open until payment is confirmed; you may need to sign in again after restarting</translation>
-        </message>
-    </context>
-    <context>
         <name>snow_shot::presentation::GlobalMouseManager</name>
         <message>
-            <source>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</source>
-            <translation>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</translation>
+            <source>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</source>
+            <translation>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</translation>
         </message>
         <message>
-            <source>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</source>
-            <translation>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</translation>
+            <source>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</source>
+            <translation>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</translation>
         </message>
         <message>
             <source>Checking global mouse permissions...</source>
@@ -6865,12 +6438,12 @@ Unavailable: %2</translation>
             <translation>The configuration archive could not be created</translation>
         </message>
         <message>
-            <source>The configuration archive was created by a newer version of Snow Shot</source>
-            <translation>The configuration archive was created by a newer version of Snow Shot</translation>
+            <source>The configuration archive was created by a newer version of Codex Shot</source>
+            <translation>The configuration archive was created by a newer version of Codex Shot</translation>
         </message>
         <message>
-            <source>The file is not a Snow Shot configuration archive</source>
-            <translation>The file is not a Snow Shot configuration archive</translation>
+            <source>The file is not a Codex Shot configuration archive</source>
+            <translation>The file is not a Codex Shot configuration archive</translation>
         </message>
         <message>
             <source>The file is not a valid configuration archive</source>

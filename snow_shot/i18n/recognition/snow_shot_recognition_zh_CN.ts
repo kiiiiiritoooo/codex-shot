@@ -109,12 +109,12 @@
             <translation>文本识别失败</translation>
         </message>
         <message>
-            <source>The bundled text recognition runtime is damaged or incompatible. Reinstall Snow Shot for this Mac</source>
-            <translation>内置文本识别运行时已损坏或不兼容。请重新安装适用于此 Mac 的 Snow Shot</translation>
+            <source>The bundled text recognition runtime is damaged or incompatible. Reinstall Codex Shot for this Mac</source>
+            <translation>内置文本识别运行时已损坏或不兼容。请重新安装适用于此 Mac 的 Codex Shot</translation>
         </message>
         <message>
-            <source>The packaged text recognition runtime is missing or damaged. Repair or reinstall Snow Shot from Microsoft Store</source>
-            <translation>软件包中的文本识别运行时缺失或已损坏。请通过 Microsoft Store 修复或重新安装 Snow Shot</translation>
+            <source>The packaged text recognition runtime is missing or damaged. Repair or reinstall Codex Shot from Microsoft Store</source>
+            <translation>软件包中的文本识别运行时缺失或已损坏。请通过 Microsoft Store 修复或重新安装 Codex Shot</translation>
         </message>
         <message>
             <source>The text recognition component could not be started: %1</source>
@@ -129,8 +129,8 @@
             <translation>无法读取所选屏幕截图</translation>
         </message>
         <message>
-            <source>Update Snow Shot to use this text recognition model</source>
-            <translation>请更新 Snow Shot 以使用此文字识别模型</translation>
+            <source>Update Codex Shot to use this text recognition model</source>
+            <translation>请更新 Codex Shot 以使用此文字识别模型</translation>
         </message>
     </context>
     <context>
@@ -236,10 +236,6 @@
             <translation>正在识别文本</translation>
         </message>
         <message>
-            <source>Snow Shot's visual understanding model is unavailable. Choose another model or retry</source>
-            <translation>Snow Shot 的视觉理解模型不可用。请选择其他模型或重试</translation>
-        </message>
-        <message>
             <source>Some text could not be translated</source>
             <translation>部分文字未能翻译</translation>
         </message>
@@ -284,6 +280,10 @@
             <translation>所选识别模型不可用。请选择其他模型或重试</translation>
         </message>
         <message>
+            <source>The vision model is unavailable. Choose another model or retry</source>
+            <translation>视觉模型不可用，请选择其他模型或重试</translation>
+        </message>
+        <message>
             <source>Translating text</source>
             <translation>正在翻译文本</translation>
         </message>
@@ -300,8 +300,8 @@
             <translation>无法复制翻译结果</translation>
         </message>
         <message>
-            <source>Unable to load Snow Shot vision models</source>
-            <translation>无法加载 Snow Shot 视觉模型</translation>
+            <source>Unable to load vision models</source>
+            <translation>无法加载视觉模型</translation>
         </message>
         <message>
             <source>Unable to read the selected screenshot</source>

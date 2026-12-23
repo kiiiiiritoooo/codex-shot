@@ -126,10 +126,12 @@ class ScreenshotPinnedWindowPool final : public QObject {
     explicit ScreenshotPinnedWindowPool(QObject* parent = nullptr) : QObject(parent) {}
 
     ~ScreenshotPinnedWindowPool() override {
-        if (m_spare != nullptr) {
-            delete m_spare;
-            m_spare = nullptr;
-        }
+        releaseSpare();
+    }
+
+    void releaseSpare() {
+        m_prewarmPending = false;
+        delete m_spare.data();
     }
 
     ScreenshotPinnedWindow* acquire(QScreen* screen) {
@@ -748,6 +750,11 @@ bool ScreenshotSelectionExportUiServices::publishClipboard(QObject* receiver,
 
 void ScreenshotSelectionExportUiServices::cancelClipboardPublication() {
     m_clipboardScope.cancelAll();
+}
+
+void ScreenshotSelectionExportUiServices::releaseSparePinnedWindow() {
+    if (m_windowPool)
+        m_windowPool->releaseSpare();
 }
 
 void ScreenshotSelectionExportUiServices::prewarmPinnedWindow(QScreen* screen) {

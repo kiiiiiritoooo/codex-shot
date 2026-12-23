@@ -142,7 +142,7 @@ class ScreenshotOverlayCoordinator final : public ScreenshotOverlayExclusionPort
     void prewarmToolbarSurface(const ScreenshotDisplaySession& displaySession);
     void undoCanvasEdit();
     void redoCanvasEdit();
-    ScreenshotSelectionToolbarWidget* selectionToolbar() const;
+    ScreenshotSelectionToolbarWidget* selectionToolbar();
     void attachSelectionToolbarToOverlay(ScreenshotOverlayWindow* overlay);
     void createColorPicker(const QPoint& initialCursorGlobalPosition);
     void prepareColorPickerSurface(const ScreenshotDisplaySession& displaySession);

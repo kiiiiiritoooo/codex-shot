@@ -1,9 +1,27 @@
 # Local agent state
 /.agents/
 /.codex/
+/.playwright-cli/
+/项目进展日志-*.md
 /scripts/publish-snow-shot-release.local.ps1
 .zcode
 output
+
+# Keep local credentials, signing identities and packaged applications out of Git.
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.keychain-db
+*.mobileprovision
+identity.pem
+bypass-domains.txt
+*.app/
+*.app.saved/
+*.dSYM/
+*.dmg
 
 # Rust build output
 **/target/

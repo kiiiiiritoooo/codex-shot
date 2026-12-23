@@ -2,10 +2,11 @@
 
 #include "snow_shot/app/editionfeatures.h"
 
+#ifdef Q_OS_MACOS
+#include "../../codex/shotsettings.h"
+#include "snow_shot/shortcuts/shortcutdisplayservice.h"
+#else
 #include "snow_shot/presentation/components/aboutpagewidget.h"
-#if !SNOW_SHOT_EDITION_MINI
-#include "snow_shot/presentation/components/accountpagewidget.h"
-#include "snow_shot/app/accountsessionservice.h"
 #endif
 #if SNOW_SHOT_ENABLE_TEXT_TRANSLATION
 #include "snow_shot/presentation/components/translationpagewidget.h"
@@ -232,13 +233,35 @@ QWidget* ContentCardWidget::createPage(
         page = translationPage;
 #endif
 
-    } else if (definition.kind == snow_shot::presentation::settings::SettingsPageKind::Account) {
-#if !SNOW_SHOT_EDITION_MINI
-        page = new AccountPageWidget(
-            snow_shot::app::AccountSessionService::forClient(m_translationClient), m_stack);
-#endif
+#ifdef Q_OS_MACOS
+    } else if (definition.kind == snow_shot::presentation::settings::SettingsPageKind::AiTools ||
+               definition.kind == snow_shot::presentation::settings::SettingsPageKind::About) {
+        const auto state = m_runtimeSession.shortcutState(
+            snow_shot::presentation::GlobalShortcutAction::Screenshot);
+        auto* home = new ShotSettingsPage(
+            snow_shot::shortcuts::formatShortcutListDisplayText(state.shortcuts),
+            definition.kind == snow_shot::presentation::settings::SettingsPageKind::About, m_stack);
+        connect(&m_runtimeSession,
+                &snow_shot::presentation::settings::SettingsRuntimeSession::shortcutStateChanged,
+                home,
+                [home](snow_shot::presentation::GlobalShortcutAction action,
+                       const snow_shot::presentation::GlobalShortcutRegistrationState& updated) {
+                    if (action == snow_shot::presentation::GlobalShortcutAction::Screenshot)
+                        home->setShortcut(
+                            snow_shot::shortcuts::formatShortcutListDisplayText(updated.shortcuts));
+                });
+        connect(home, &ShotSettingsPage::captureRequested, this,
+                &ContentCardWidget::screenshotRequested);
+        connect(home, &ShotSettingsPage::permissionsRequested, this,
+                [this] { navigateTo({QStringLiteral("app-permissions"), {}, {}}); });
+        connect(home, &ShotSettingsPage::shortcutsRequested, this, [this] {
+            navigateTo({QStringLiteral("global-hotkeys"), QStringLiteral("screenshot"), {}});
+        });
+        page = home;
+#else
     } else if (definition.kind == snow_shot::presentation::settings::SettingsPageKind::About) {
         page = new AboutPageWidget(m_stack);
+#endif
     } else {
         auto* settingsPage =
             new SettingsPageWidget(m_registry, definition.id, m_runtimeSession, m_stack);

@@ -23,10 +23,6 @@
 #include "snow_shot/platform/windows/administratorlaunch.h"
 #if SNOW_SHOT_ENABLE_TEXT_TRANSLATION
 #include "snow_shot/translation/translationservice.h"
-#include "snow_shot/app/accountsessionservice.h"
-#endif
-#if !SNOW_SHOT_EDITION_MINI
-#include "snow_shot/app/cloudsettingssyncservice.h"
 #endif
 #include "snow_shot/presentation/languagemanager.h"
 #include "snow_shot/presentation/styles/thememanager.h"
@@ -137,6 +133,13 @@ const QString kOcrModelTypeKey = QStringLiteral("text_recognition/model_type");
 const QString kOcrTextDetectionProcessingKey =
     QStringLiteral("text_recognition/text_detection_processing");
 const QString kMcpEnabledKey = QStringLiteral("mcp/enabled");
+
+bool smartMemoryControl() {
+    return storage::ApplicationStorage::instance()
+               .configuration()
+               .value(QStringLiteral("system/memory_optimization_policy"))
+               .toString() == QStringLiteral("smart_control");
+}
 
 QStringList stringList(const QJsonValue& value) {
     QStringList result;
@@ -397,15 +400,7 @@ class ApplicationController::Impl {
         }
 #if SNOW_SHOT_ENABLE_TEXT_TRANSLATION
         translationClient =
-            std::make_unique<SnowShotApiClient>(SnowShotApiClient::configuredBaseUrl(
-                applicationStorage.configuration()
-                    .value(QStringLiteral("api_configuration/server_url"))
-                    .toString()));
-        auto* accountSession = AccountSessionService::forClient(translationClient.get());
-        QObject::connect(accountSession, &AccountSessionService::registrationActivated, &q, [this] {
-            static_cast<void>(actionGate.dispatch(
-                [this] { ensureMainWindow().showSettingsLocation(QStringLiteral("account")); }));
-        });
+            std::make_unique<SnowShotApiClient>(SnowShotApiClient::configuredBaseUrl());
         translationService = &translation::TranslationService::forClient(
             *translationClient, applicationStorage.configuration(),
             presentation::LanguageManager::instance().currentLocale());
@@ -419,11 +414,6 @@ class ApplicationController::Impl {
         // instances receive a consumer of this service instead of creating a
         // second child process for each controller.
         ScreenshotOcrRecognitionService::Options ocrOptions;
-#if !SNOW_SHOT_EDITION_MINI
-        deferSynchronizedOcrModel = CloudSettingsSyncService::shouldDeferOcrModelDownload(
-            applicationStorage.configuration());
-        ocrOptions.tryCachedFallbackAtStartup = deferSynchronizedOcrModel;
-#endif
         ocrOptions.offlineRoot =
             QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("assets/ocr"));
         if (applicationStorage.isInitialized() &&
@@ -468,7 +458,7 @@ class ApplicationController::Impl {
                                "%1 %2 is available. Open About for update options")
                                .arg(edition::productName(), version)
                          : ApplicationController::tr(
-                               "Snow Shot %1 is available. Open About for update options")
+                               "Codex Shot %1 is available. Open About for update options")
                                .arg(version)));
             });
 #ifndef Q_OS_MACOS
@@ -479,7 +469,7 @@ class ApplicationController::Impl {
                            "An update is ready. Open About to restart and update %1")
                            .arg(edition::productName())
                      : ApplicationController::tr(
-                           "An update is ready. Open About to restart and update Snow Shot")));
+                           "An update is ready. Open About to restart and update Codex Shot")));
         });
 #endif
         platform::windows::setAdministratorRestartGuard([this] { return restartAllowed(); });
@@ -703,17 +693,6 @@ class ApplicationController::Impl {
                     applyOcrConfiguration();
                 }
             });
-#if !SNOW_SHOT_EDITION_MINI
-        CloudSettingsSyncService::Options syncOptions;
-#ifdef Q_OS_WIN
-        syncOptions.commitMenuSettings = [](const auto& values, const auto& commit) {
-            const platform::windows::ShellContextMenuRegistration registration;
-            return registration.change(registration.preferences(values), commit).success;
-        };
-#endif
-        cloudSettingsSync = std::make_unique<CloudSettingsSyncService>(
-            *accountSession, configuration, std::move(syncOptions), &q);
-#endif
         mcpLifecycle = std::make_unique<mcp::McpRuntimeLifecycle>(mcp::McpRuntimeLifecycle::Hooks{
             [this] { return startMcp(); }, [this](auto done) { mcpGraph.drain(std::move(done)); },
             [this] { mcpGraph.stop(); }});
@@ -740,13 +719,14 @@ class ApplicationController::Impl {
 #endif
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
         auto memoryOptions = runtime::nativeMemoryOptimizationOptions();
-        memoryOptions.enabled = [] {
-            return storage::ApplicationStorage::instance()
-                       .configuration()
-                       .value(QStringLiteral("system/memory_optimization_policy"))
-                       .toString() == QStringLiteral("smart_control");
-        };
+        memoryOptions.enabled = smartMemoryControl;
         memoryOptions.safe = [this] { return memoryTrimmingIsSafe(); };
+#ifdef CODEX_SHOT
+        memoryOptions.releaseIdleCaches = [this] {
+            if (screenshotController)
+                screenshotController->releaseIdleResources();
+        };
+#endif
         memoryOptimization = std::make_unique<runtime::MemoryOptimizationController>(
             runtime::RuntimeActivityTracker::shared(), std::move(memoryOptions), &q);
 #endif
@@ -1177,8 +1157,13 @@ class ApplicationController::Impl {
     }
 
     void reconcileMcpConfiguration() {
+#ifdef CODEX_SHOT
+        // The desktop clients do not require an inbound control endpoint.
+        const bool enabled = false;
+#else
         const bool enabled =
             storage::ApplicationStorage::instance().configuration().value(kMcpEnabledKey).toBool();
+#endif
         if (!enabled)
             app.setProperty("snowShotMcpStartError", QVariant());
         if (mcpLifecycle)
@@ -1460,7 +1445,9 @@ class ApplicationController::Impl {
             else
                 controller->mcpUndoCanvasEdit();
         };
-        ports.artifact = [controller](qreal scale) { return controller->mcpExportArtifact(scale); };
+        ports.artifact = [controller](qreal scale) {
+            return controller->selectionExportArtifact(scale);
+        };
         ports.pin = [controller](auto artifact, auto completion) {
             return controller->mcpPinArtifact(std::move(artifact), std::move(completion));
         };
@@ -1475,7 +1462,7 @@ class ApplicationController::Impl {
         auto outcome = mcpGraph.start(std::move(graphPorts));
         if (!outcome.available) {
             app.setProperty("snowShotMcpStartError", QVariant::fromValue(mcpGraph.startupError()));
-            qWarning("Unable to start Snow Shot MCP server: %s", qPrintable(outcome.error));
+            qWarning("Unable to start Codex Shot MCP server: %s", qPrintable(outcome.error));
         }
         return outcome;
     }
@@ -1497,9 +1484,17 @@ class ApplicationController::Impl {
         });
         QObject::connect(&permissions, &presentation::AppPermissionService::refreshed, &q, [this] {
             const auto missing = permissions.takeStartupMissing();
+#ifdef CODEX_SHOT
+            // The standard capture shortcut needs only screen recording. The
+            // other tools retain their checks when the user chooses them.
+            if (missing.contains(presentation::AppPermission::ScreenRecording))
+                ensureMainWindow().showAppPermissions(
+                    presentation::appPermissionId(presentation::AppPermission::ScreenRecording));
+#else
             if (!missing.isEmpty())
                 ensureMainWindow().showAppPermissions(
                     presentation::appPermissionId(missing.first()));
+#endif
         });
         QObject::connect(&globalMouseManager,
                          &presentation::GlobalMouseManager::permissionRefreshRequested,
@@ -1535,6 +1530,10 @@ class ApplicationController::Impl {
     void finishStartup(std::function<void()> maintenance) {
         deferredStartup.start({[this] { updates->start(); }, std::move(maintenance),
                                [this] {
+#ifdef CODEX_SHOT
+                                   if (smartMemoryControl())
+                                       return;
+#endif
                                    if (auto* controller = ensureScreenshotController())
                                        controller->prewarmResources();
                                },
@@ -1891,23 +1890,6 @@ class ApplicationController::Impl {
         if (runtimeSession == nullptr) {
             runtimeSession = std::make_unique<presentation::settings::SettingsRuntimeSession>(
                 *settingsRegistry, *settingsBackend);
-#if !SNOW_SHOT_EDITION_MINI
-            using Session = presentation::settings::SettingsRuntimeSession;
-            auto publishSyncState = [this] {
-                runtimeSession->setCloudSettingsSyncState(
-                    {cloudSettingsSync->signedIn(), cloudSettingsSync->enabled(),
-                     cloudSettingsSync->lastSuccessfulSync()});
-            };
-            QObject::connect(cloudSettingsSync.get(), &CloudSettingsSyncService::changed,
-                             runtimeSession.get(), publishSyncState);
-            QObject::connect(runtimeSession.get(), &Session::cloudSettingsSyncEnabledRequested,
-                             cloudSettingsSync.get(), &CloudSettingsSyncService::setEnabled);
-            QObject::connect(runtimeSession.get(), &Session::cloudSettingsSyncRequested,
-                             cloudSettingsSync.get(), &CloudSettingsSyncService::syncNow);
-            QObject::connect(runtimeSession.get(), &Session::cloudSettingsSyncCheckRequested,
-                             cloudSettingsSync.get(), &CloudSettingsSyncService::settingsOpened);
-            publishSyncState();
-#endif
         }
     }
 
@@ -2475,9 +2457,6 @@ class ApplicationController::Impl {
 #endif
 #if SNOW_SHOT_ENABLE_TEXT_TRANSLATION
     translation::TranslationService* translationService = nullptr;
-#endif
-#if !SNOW_SHOT_EDITION_MINI
-    std::unique_ptr<CloudSettingsSyncService> cloudSettingsSync;
 #endif
     std::unique_ptr<ScreenshotOcrRecognitionService> ocrRecognition;
     bool deferSynchronizedOcrModel = false;

@@ -2,6 +2,8 @@
 
 #include <Carbon/Carbon.h>
 
+#include <QFileInfo>
+#include <QFileSystemWatcher>
 #include <QHash>
 #include <QKeySequence>
 #include <QSet>
@@ -143,13 +145,20 @@ class MacOSGlobalShortcutBackend final : public GlobalShortcutBackend {
   public:
     explicit MacOSGlobalShortcutBackend(MacOSHotKeyApi api)
         : m_api(api), m_reservations(readSystemReservations(api)) {
-        // Carbon provides a snapshot but no public symbolic-hotkey change event.
-        // Compare normalized snapshots at low frequency, including while all
-        // bindings are conflicted, so disabling a system owner can recover them.
-        m_availabilityTimer.setInterval(2000);
-        m_availabilityTimer.setTimerType(Qt::VeryCoarseTimer);
+        // A Carbon snapshot performs many synchronous WindowServer calls. Watch
+        // for preference writes, but always ask Carbon for the actual bindings.
+        m_availabilityTimer.setSingleShot(true);
         QObject::connect(&m_availabilityTimer, &QTimer::timeout, &m_availabilityTimer,
                          [this] { refreshAvailability(); });
+        QObject::connect(&m_preferences, &QFileSystemWatcher::fileChanged, &m_availabilityTimer,
+                         [this] {
+                             if (!m_availabilityChangedHandler)
+                                 return;
+                             // Reattach after atomic replacement and coalesce a burst of edits.
+                             detachPreferences();
+                             m_availabilityTimer.setTimerType(Qt::CoarseTimer);
+                             m_availabilityTimer.start(200);
+                         });
         const EventTypeSpec eventTypes[] = {
             {kEventClassKeyboard, kEventHotKeyPressed},
             {kEventClassKeyboard, kEventHotKeyReleased},
@@ -176,14 +185,16 @@ class MacOSGlobalShortcutBackend final : public GlobalShortcutBackend {
     void setAvailabilityChangedHandler(AvailabilityChangedHandler handler) override {
         m_availabilityChangedHandler = std::move(handler);
         if (m_availabilityChangedHandler) {
-            m_availabilityTimer.start();
+            watchReservations();
         } else {
             m_availabilityTimer.stop();
+            detachPreferences();
         }
     }
 
     void refreshAvailability() override {
         updateSystemReservations();
+        watchReservations();
         if (!m_availabilityChanged) {
             return;
         }
@@ -218,7 +229,7 @@ class MacOSGlobalShortcutBackend final : public GlobalShortcutBackend {
             return {false, GlobalShortcutFailureReason::SystemError,
                     static_cast<qint64>(m_handlerStatus)};
         }
-        // Read afresh for explicit edits/resume as well as periodic changes.
+        // Explicit edits and resume never depend on the preference watcher.
         updateSystemReservations();
         const auto policy = m_reservations.policyFor(native);
         if (policy.status != noErr) {
@@ -271,6 +282,23 @@ class MacOSGlobalShortcutBackend final : public GlobalShortcutBackend {
     }
 
   private:
+    void detachPreferences() {
+        if (!m_preferences.files().isEmpty())
+            m_preferences.removePath(m_api.preferencesPath);
+    }
+
+    void watchReservations() {
+        if (!m_availabilityChangedHandler)
+            return;
+        const bool watching =
+            !m_preferences.files().isEmpty() || (QFileInfo::exists(m_api.preferencesPath) &&
+                                                 m_preferences.addPath(m_api.preferencesPath));
+        // Recover failed lookups quickly. The slower check covers missing files,
+        // in-memory changes and conflicts even if none of our bindings are live.
+        m_availabilityTimer.setTimerType(Qt::VeryCoarseTimer);
+        m_availabilityTimer.start(m_reservations.status != noErr ? 2000 : watching ? 60000 : 10000);
+    }
+
     void updateSystemReservations() {
         auto reservations = readSystemReservations(m_api);
         if (reservations != m_reservations) {
@@ -316,6 +344,7 @@ class MacOSGlobalShortcutBackend final : public GlobalShortcutBackend {
     MacOSHotKeyApi m_api;
     SystemReservations m_reservations;
     bool m_availabilityChanged = false;
+    QFileSystemWatcher m_preferences;
     QTimer m_availabilityTimer;
     AvailabilityChangedHandler m_availabilityChangedHandler;
     ActivationHandler m_activationHandler;

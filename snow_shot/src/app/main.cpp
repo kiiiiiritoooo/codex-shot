@@ -112,6 +112,11 @@ QString updateInstallationRoot(const QString& executableDirectory) {
 } // namespace
 
 int main(int argc, char* argv[]) {
+#if defined(Q_OS_MACOS) && defined(CODEX_SHOT)
+    // libmalloc reads this launch hint before main. Keep it out of child processes,
+    // including the user's Codex CLI and any programs it starts.
+    qunsetenv("MallocSpaceEfficient");
+#endif
     if (argc > 1 && QByteArray(argv[1]) == "--distribution-probe") {
         if (argc != 2)
             return 64;

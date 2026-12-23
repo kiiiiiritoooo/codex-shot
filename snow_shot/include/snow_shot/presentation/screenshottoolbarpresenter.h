@@ -14,11 +14,13 @@
 #include <QPointF>
 #include <QRect>
 #include <QRectF>
+#include <functional>
 
 struct CapturedDisplayModel;
 class ScreenshotDisplaySession;
 class ScreenshotGeometryMapper;
 class ScreenshotOverlayCoordinator;
+class ScreenshotToolbarWindow;
 
 struct ScreenshotToolbarPresentationState {
     ScreenshotSelectionDisplayUnit selectionDisplayUnit = kDefaultScreenshotSelectionDisplayUnit;
@@ -56,6 +58,8 @@ class ScreenshotToolbarPresenter final : public QObject {
     ScreenshotToolbarPresenter(ScreenshotOverlayCoordinator& overlayCoordinator,
                                const ScreenshotGeometryMapper& geometry,
                                const ScreenshotDisplaySession& displaySession);
+
+    std::function<void(ScreenshotToolbarWindow*, const QRect&, const QRect&)> placementObserver;
 
     void hideToolbar();
     void hideMainToolbar();

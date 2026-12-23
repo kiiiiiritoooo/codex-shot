@@ -204,6 +204,14 @@ void ScreenshotToolbarPresenter::moveToolbar(const ScreenshotToolbarPresentation
         toolbar->styleToolbarAboveMain() != placement.usesTopRightPlacement)
         toolbar->setStyleToolbarAboveMain(placement.usesTopRightPlacement);
     toolbar->resetPositionForSelection(placement.contentPosition);
+    // A confirmed frame with the default Move tool is MovingSelection, not
+    // Editing. The observer follows the toolbar's actual show/hide lifecycle.
+    if (placementObserver && display && !state.inactive && hasValidSelection(selection)) {
+        const QRectF area = state.selectionCanvas;
+        const QRect logicalSelection(logicalPositionForCanvasPoint(*display, area.topLeft()),
+                                     logicalPositionForCanvasPoint(*display, area.bottomRight()));
+        placementObserver(toolbar, logicalSelection.normalized(), placementGeometry.logicalBounds);
+    }
 }
 
 void ScreenshotToolbarPresenter::moveSelectionToolbar(

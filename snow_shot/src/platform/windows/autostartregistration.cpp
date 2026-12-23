@@ -187,8 +187,8 @@ QString AutoStartRegistration::hint() {
         return {};
     const auto current = snapshot();
     if (current.state == AutoStartState::DisabledByUser)
-        return QCoreApplication::translate("AutoStartRegistration",
-                                           "Enable Snow Shot in Windows Settings > Apps > Startup");
+        return QCoreApplication::translate(
+            "AutoStartRegistration", "Enable Codex Shot in Windows Settings > Apps > Startup");
     if (current.state == AutoStartState::DisabledByPolicy ||
         current.state == AutoStartState::EnabledByPolicy)
         return QCoreApplication::translate("AutoStartRegistration",

@@ -109,12 +109,12 @@
             <translation>Text recognition failed</translation>
         </message>
         <message>
-            <source>The bundled text recognition runtime is damaged or incompatible. Reinstall Snow Shot for this Mac</source>
-            <translation>The bundled text recognition runtime is damaged or incompatible. Reinstall Snow Shot for this Mac</translation>
+            <source>The bundled text recognition runtime is damaged or incompatible. Reinstall Codex Shot for this Mac</source>
+            <translation>The bundled text recognition runtime is damaged or incompatible. Reinstall Codex Shot for this Mac</translation>
         </message>
         <message>
-            <source>The packaged text recognition runtime is missing or damaged. Repair or reinstall Snow Shot from Microsoft Store</source>
-            <translation>The packaged text recognition runtime is missing or damaged. Repair or reinstall Snow Shot from Microsoft Store</translation>
+            <source>The packaged text recognition runtime is missing or damaged. Repair or reinstall Codex Shot from Microsoft Store</source>
+            <translation>The packaged text recognition runtime is missing or damaged. Repair or reinstall Codex Shot from Microsoft Store</translation>
         </message>
         <message>
             <source>The text recognition component could not be started: %1</source>
@@ -129,8 +129,8 @@
             <translation>Unable to read the selected screenshot</translation>
         </message>
         <message>
-            <source>Update Snow Shot to use this text recognition model</source>
-            <translation>Update Snow Shot to use this text recognition model</translation>
+            <source>Update Codex Shot to use this text recognition model</source>
+            <translation>Update Codex Shot to use this text recognition model</translation>
         </message>
     </context>
     <context>
@@ -236,10 +236,6 @@
             <translation>Recognizing text</translation>
         </message>
         <message>
-            <source>Snow Shot's visual understanding model is unavailable. Choose another model or retry</source>
-            <translation>Snow Shot's visual understanding model is unavailable. Choose another model or retry</translation>
-        </message>
-        <message>
             <source>Some text could not be translated</source>
             <translation>Some text could not be translated</translation>
         </message>
@@ -284,6 +280,10 @@
             <translation>The selected recognition model is unavailable. Choose another model or retry</translation>
         </message>
         <message>
+            <source>The vision model is unavailable. Choose another model or retry</source>
+            <translation>The vision model is unavailable. Choose another model or retry</translation>
+        </message>
+        <message>
             <source>Translating text</source>
             <translation>Translating text</translation>
         </message>
@@ -300,8 +300,8 @@
             <translation>Unable to copy translation results</translation>
         </message>
         <message>
-            <source>Unable to load Snow Shot vision models</source>
-            <translation>Unable to load Snow Shot vision models</translation>
+            <source>Unable to load vision models</source>
+            <translation>Unable to load vision models</translation>
         </message>
         <message>
             <source>Unable to read the selected screenshot</source>

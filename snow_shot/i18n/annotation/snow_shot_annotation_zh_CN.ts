@@ -751,6 +751,10 @@
             <translation>图像</translation>
         </message>
         <message>
+            <source>Image analysis</source>
+            <translation>图像分析</translation>
+        </message>
+        <message>
             <source>Image editing</source>
             <translation>图像编辑</translation>
         </message>
@@ -1337,10 +1341,6 @@
         <message>
             <source>Smooth movement</source>
             <translation>平滑移动</translation>
-        </message>
-        <message>
-            <source>Snow Shot visual understanding</source>
-            <translation>Snow Shot 视觉理解</translation>
         </message>
         <message>
             <source>Solid arrow line</source>

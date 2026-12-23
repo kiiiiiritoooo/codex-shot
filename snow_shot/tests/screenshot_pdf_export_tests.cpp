@@ -53,8 +53,8 @@ void validateStructure(const QByteArray& pdf, int pages = 1) {
                 pdf.contains("/Count " + QByteArray::number(pages)),
             "PDF must contain its expected number of pages");
     require(pdf.contains("1 1 1 rg\n0 0 "), "PDF must explicitly paint a white page");
-    require(pdf.contains("/Creator <feff0053006e006f0077002000530068006f0074>"),
-            "PDF creator must identify Snow Shot");
+    require(pdf.contains("/Creator <feff0043006f006400650078002000530068006f0074>"),
+            "PDF creator must identify Codex Shot");
 }
 void layoutRules() {
     for (QSize size :

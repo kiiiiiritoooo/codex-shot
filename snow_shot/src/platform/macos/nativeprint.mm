@@ -139,7 +139,7 @@ ScreenshotPrintService::NativeBackend screenshotNativePrintBackend(bool legacy) 
                 view.image = nativeImage;
                 NSPrintOperation* operation = [NSPrintOperation printOperationWithView:view
                                                                              printInfo:info];
-                operation.jobTitle = @"SnowShot";
+                operation.jobTitle = @"Codex Shot";
                 operation.showsPrintPanel = YES;
                 operation.showsProgressPanel = YES;
                 operation.canSpawnSeparateThread = NO;

@@ -2,225 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru" sourcelanguage="en_US">
     <context>
-        <name>AboutPageWidget</name>
-        <message>
-            <source>%1 / %2 MB</source>
-            <translation>%1 / %2 МБ</translation>
-        </message>
-        <message>
-            <source>%1 logo</source>
-            <translation>Логотип %1</translation>
-        </message>
-        <message>
-            <source>%1 · %2</source>
-            <translation>%1 · %2</translation>
-        </message>
-        <message>
-            <source>%1%</source>
-            <translation>%1%</translation>
-        </message>
-        <message>
-            <source>About %1</source>
-            <translation>О программе %1</translation>
-        </message>
-        <message>
-            <source>About Snow Shot</source>
-            <translation>О программе Snow Shot</translation>
-        </message>
-        <message>
-            <source>Automatic updates are unavailable for this copy</source>
-            <translation>В этой копии автоматические обновления недоступны</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отмена</translation>
-        </message>
-        <message>
-            <source>Cancel download</source>
-            <translation>Отменить загрузку</translation>
-        </message>
-        <message>
-            <source>Changelog</source>
-            <translation>Список изменений</translation>
-        </message>
-        <message>
-            <source>Check</source>
-            <translation>Проверить</translation>
-        </message>
-        <message>
-            <source>Check for updates</source>
-            <translation>Проверить обновления</translation>
-        </message>
-        <message>
-            <source>Checking for updates…</source>
-            <translation>Проверка обновлений…</translation>
-        </message>
-        <message>
-            <source>Copied</source>
-            <translation>Скопировано</translation>
-        </message>
-        <message>
-            <source>Copy the version number to the clipboard</source>
-            <translation>Скопировать номер версии в буфер обмена</translation>
-        </message>
-        <message>
-            <source>Copy version number</source>
-            <translation>Копировать номер версии</translation>
-        </message>
-        <message>
-            <source>Copyright © %1 %2</source>
-            <translation>© %1 %2</translation>
-        </message>
-        <message>
-            <source>Could not open the link. Open %1 in your browser</source>
-            <translation>Не удалось открыть ссылку. Откройте %1 в браузере</translation>
-        </message>
-        <message>
-            <source>Current version: %1</source>
-            <translation>Текущая версия: %1</translation>
-        </message>
-        <message>
-            <source>Details</source>
-            <translation>Подробнее</translation>
-        </message>
-        <message>
-            <source>Discussion and support · group no. %1</source>
-            <translation>Обсуждение и поддержка · группа № %1</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Скачать</translation>
-        </message>
-        <message>
-            <source>Download update</source>
-            <translation>Скачать обновление</translation>
-        </message>
-        <message>
-            <source>Downloading %1 of %2 MB</source>
-            <translation>Загрузка %1 из %2 МБ</translation>
-        </message>
-        <message>
-            <source>Downloading update…</source>
-            <translation>Загрузка обновления…</translation>
-        </message>
-        <message>
-            <source>Downloading…</source>
-            <translation>Загрузка…</translation>
-        </message>
-        <message>
-            <source>Feedback</source>
-            <translation>Обратная связь</translation>
-        </message>
-        <message>
-            <source>Free and open-source software. Distributed without any warranty</source>
-            <translation>Свободное ПО с открытым исходным кодом. Предоставляется без каких-либо гарантий</translation>
-        </message>
-        <message>
-            <source>GNU General Public License v3.0 or later</source>
-            <translation>GNU General Public License v3.0 или новее</translation>
-        </message>
-        <message>
-            <source>GitHub</source>
-            <translation>GitHub</translation>
-        </message>
-        <message>
-            <source>Microsoft Store</source>
-            <translation>Microsoft Store</translation>
-        </message>
-        <message>
-            <source>Official website</source>
-            <translation>Официальный сайт</translation>
-        </message>
-        <message>
-            <source>Open Microsoft Store</source>
-            <translation>Открыть Microsoft Store</translation>
-        </message>
-        <message>
-            <source>Preparing to restart and update…</source>
-            <translation>Подготовка к перезапуску и обновлению…</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>Предварительная версия</translation>
-        </message>
-        <message>
-            <source>Privacy policy</source>
-            <translation>Политика конфиденциальности</translation>
-        </message>
-        <message>
-            <source>QQ group 4</source>
-            <translation>QQ-группа 4</translation>
-        </message>
-        <message>
-            <source>Ready to install %1</source>
-            <translation>Готово к установке %1</translation>
-        </message>
-        <message>
-            <source>Restart</source>
-            <translation>Перезапустить</translation>
-        </message>
-        <message>
-            <source>Restart and update</source>
-            <translation>Перезапустить и обновить</translation>
-        </message>
-        <message>
-            <source>Snow Shot logo</source>
-            <translation>Логотип Snow Shot</translation>
-        </message>
-        <message>
-            <source>Software updates</source>
-            <translation>Обновления ПО</translation>
-        </message>
-        <message>
-            <source>Unavailable</source>
-            <translation>Недоступно</translation>
-        </message>
-        <message>
-            <source>Update %1 is ready. It will install after you quit and be available on your next launch</source>
-            <translation>Обновление %1 готово. Оно установится после выхода из приложения и будет доступно при следующем запуске</translation>
-        </message>
-        <message>
-            <source>Update %1 will install when you quit</source>
-            <translation>Обновление %1 установится при выходе из приложения</translation>
-        </message>
-        <message>
-            <source>Update available: %1</source>
-            <translation>Доступно обновление: %1</translation>
-        </message>
-        <message>
-            <source>Update download progress</source>
-            <translation>Ход загрузки обновления</translation>
-        </message>
-        <message>
-            <source>Update failed</source>
-            <translation>Ошибка обновления</translation>
-        </message>
-        <message>
-            <source>Updates are managed by Microsoft Store</source>
-            <translation>Обновлениями управляет Microsoft Store</translation>
-        </message>
-        <message>
-            <source>User agreement</source>
-            <translation>Пользовательское соглашение</translation>
-        </message>
-        <message>
-            <source>Verifying update…</source>
-            <translation>Проверка обновления…</translation>
-        </message>
-        <message>
-            <source>Version</source>
-            <translation>Версия</translation>
-        </message>
-        <message>
-            <source>View update details</source>
-            <translation>Подробнее об обновлении</translation>
-        </message>
-        <message>
-            <source>You are up to date</source>
-            <translation>У вас последняя версия</translation>
-        </message>
-    </context>
-    <context>
         <name>ApplicationRestart</name>
         <message>
             <source>Another restart operation is in progress</source>
@@ -284,6 +65,241 @@
         <message>
             <source>Thinking…</source>
             <translation>Обработка…</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodexShotComposer</name>
+        <message>
+            <source>AI tool · %1</source>
+            <translation>ИИ · %1</translation>
+        </message>
+        <message>
+            <source>Allow Codex Shot in Accessibility to send to Antigravity</source>
+            <translation>Разрешите Codex Shot управлять Antigravity в разделе «Универсальный доступ»</translation>
+        </message>
+        <message>
+            <source>Antigravity has a draft or a task in progress</source>
+            <translation>В Antigravity есть черновик или активная задача</translation>
+        </message>
+        <message>
+            <source>Automatic · %1</source>
+            <translation>Автоматически · %1</translation>
+        </message>
+        <message>
+            <source>Cannot connect to %1</source>
+            <translation>Не удалось подключиться к %1</translation>
+        </message>
+        <message>
+            <source>Cannot safely restore the clipboard. Copy plain text and try again</source>
+            <translation>Невозможно восстановить буфер обмена. Скопируйте обычный текст и повторите попытку</translation>
+        </message>
+        <message>
+            <source>Check the draft in Antigravity. Nothing was submitted</source>
+            <translation>Не отправлено. Проверьте черновик в Antigravity</translation>
+        </message>
+        <message>
+            <source>Check the request in Codex</source>
+            <translation>Проверьте запрос в Codex</translation>
+        </message>
+        <message>
+            <source>Choose AI tool</source>
+            <translation>Выберите ИИ</translation>
+        </message>
+        <message>
+            <source>Choose again</source>
+            <translation>Выбрать снова</translation>
+        </message>
+        <message>
+            <source>Codex took too long to respond</source>
+            <translation>Время ожидания ответа Codex истекло</translation>
+        </message>
+        <message>
+            <source>Collapse input</source>
+            <translation>Свернуть поле ввода</translation>
+        </message>
+        <message>
+            <source>Conversation unavailable. Choose another destination</source>
+            <translation>Чат недоступен. Выберите другой</translation>
+        </message>
+        <message>
+            <source>Conversation · %1</source>
+            <translation>Чат · %1</translation>
+        </message>
+        <message>
+            <source>Could not create a folder for this conversation</source>
+            <translation>Не удалось создать папку для этого чата</translation>
+        </message>
+        <message>
+            <source>Could not export this selection. Try again</source>
+            <translation>Не удалось сохранить область. Попробуйте снова</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>По умолчанию</translation>
+        </message>
+        <message>
+            <source>Delivery unconfirmed. Check the conversation before resending</source>
+            <translation>Отправка не подтверждена. Сначала проверьте чат</translation>
+        </message>
+        <message>
+            <source>Destinations</source>
+            <translation>Получатели</translation>
+        </message>
+        <message>
+            <source>Enter to send, Shift+Enter for a new line</source>
+            <translation>Enter — отправить, Shift+Enter — новая строка</translation>
+        </message>
+        <message>
+            <source>From %1</source>
+            <translation>Из %1</translation>
+        </message>
+        <message>
+            <source>General conversation</source>
+            <translation>Обычный чат</translation>
+        </message>
+        <message>
+            <source>Hide source</source>
+            <translation>Скрыть источник</translation>
+        </message>
+        <message>
+            <source>Image exceeds 20 MB. Select a smaller area</source>
+            <translation>Изображение больше 20 МБ. Уменьшите область</translation>
+        </message>
+        <message>
+            <source>Install Codex or Antigravity to send screenshots</source>
+            <translation>Для отправки установите Codex или Antigravity</translation>
+        </message>
+        <message>
+            <source>Instructions for %1</source>
+            <translation>Задание для %1</translation>
+        </message>
+        <message>
+            <source>Loading conversations…</source>
+            <translation>Загрузка чатов…</translation>
+        </message>
+        <message>
+            <source>Loading projects…</source>
+            <translation>Загрузка проектов…</translation>
+        </message>
+        <message>
+            <source>New conversation</source>
+            <translation>Новый чат</translation>
+        </message>
+        <message>
+            <source>No matches</source>
+            <translation>Нет совпадений</translation>
+        </message>
+        <message>
+            <source>No previous conversations in this project</source>
+            <translation>В этом проекте пока нет чатов</translation>
+        </message>
+        <message>
+            <source>No previous conversations without a project</source>
+            <translation>Пока нет чатов без проекта</translation>
+        </message>
+        <message>
+            <source>No project</source>
+            <translation>Без проекта</translation>
+        </message>
+        <message>
+            <source>Open Codex</source>
+            <translation>Открыть Codex</translation>
+        </message>
+        <message>
+            <source>Open conversation</source>
+            <translation>Открыть чат</translation>
+        </message>
+        <message>
+            <source>Open one Antigravity window with the message input visible</source>
+            <translation>Оставьте одно окно Antigravity с открытым полем ввода</translation>
+        </message>
+        <message>
+            <source>Open settings</source>
+            <translation>Открыть настройки</translation>
+        </message>
+        <message>
+            <source>Open the Codex desktop app and check its CLI</source>
+            <translation>Откройте Codex и проверьте его CLI</translation>
+        </message>
+        <message>
+            <source>Project · %1</source>
+            <translation>Проект · %1</translation>
+        </message>
+        <message>
+            <source>Queued. Open Codex to start the task</source>
+            <translation>В очереди. Откройте Codex для запуска</translation>
+        </message>
+        <message>
+            <source>Retry</source>
+            <translation>Повторить</translation>
+        </message>
+        <message>
+            <source>Screenshot source: %1</source>
+            <translation>Источник снимка: %1</translation>
+        </message>
+        <message>
+            <source>Search conversations</source>
+            <translation>Поиск чата</translation>
+        </message>
+        <message>
+            <source>Search projects or folders</source>
+            <translation>Поиск проекта или папки</translation>
+        </message>
+        <message>
+            <source>Search source apps</source>
+            <translation>Поиск приложения</translation>
+        </message>
+        <message>
+            <source>Select project</source>
+            <translation>Выбрать проект</translation>
+        </message>
+        <message>
+            <source>Select this project in Antigravity and try again</source>
+            <translation>Выберите этот проект в Antigravity и повторите попытку</translation>
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation>Отправить в %1</translation>
+        </message>
+        <message>
+            <source>Send to %1 (Enter)</source>
+            <translation>Отправить в %1 (Enter)</translation>
+        </message>
+        <message>
+            <source>Sending to %1…</source>
+            <translation>Отправка в %1…</translation>
+        </message>
+        <message>
+            <source>Sent to %1</source>
+            <translation>Отправлено в %1</translation>
+        </message>
+        <message>
+            <source>Sent to %1  ·  Open conversation</source>
+            <translation>Отправлено в %1  ·  Открыть чат</translation>
+        </message>
+        <message>
+            <source>Show input</source>
+            <translation>Показать поле ввода</translation>
+        </message>
+        <message>
+            <source>Source hidden</source>
+            <translation>Источник скрыт</translation>
+        </message>
+        <message>
+            <source>This project has changed. Choose it again</source>
+            <translation>Проект изменён. Выберите его снова</translation>
+        </message>
+        <message>
+            <source>Unknown source</source>
+            <translation>Неизвестный источник</translation>
+        </message>
+        <message>
+            <source>View draft</source>
+            <translation>Открыть черновик</translation>
+        </message>
+        <message>
+            <source>What should %1 do with this screenshot?</source>
+            <translation>Что поручить %1?</translation>
         </message>
     </context>
     <context>
@@ -383,12 +399,12 @@
     <context>
         <name>EditionMetadata</name>
         <message>
-            <source>Snow Shot</source>
-            <translation>Snow Shot</translation>
+            <source>Codex Shot</source>
+            <translation>Codex Shot</translation>
         </message>
         <message>
-            <source>Snow Shot Mini</source>
-            <translation>Snow Shot Mini</translation>
+            <source>Codex Shot Mini</source>
+            <translation>Codex Shot Mini</translation>
         </message>
     </context>
     <context>
@@ -633,6 +649,89 @@
         </message>
     </context>
     <context>
+        <name>ShotSettingsPage</name>
+        <message>
+            <source>App permissions</source>
+            <translation>Разрешения</translation>
+        </message>
+        <message>
+            <source>Capture, annotate and send a selection to your AI tool.</source>
+            <translation>Выделяйте область, добавляйте пометки и отправляйте снимок в ИИ.</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>По умолчанию</translation>
+        </message>
+        <message>
+            <source>Default AI tool</source>
+            <translation>ИИ по умолчанию</translation>
+        </message>
+        <message>
+            <source>Each capture starts here. Switch tools in the capture bar for a single send.</source>
+            <translation>Выбранный инструмент можно сменить перед отправкой снимка.</translation>
+        </message>
+        <message>
+            <source>GPL-3.0-or-later · Includes third-party components under their respective licenses.</source>
+            <translation>GPL-3.0-or-later · Сторонние компоненты распространяются по собственным лицензиям.</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>Используется</translation>
+        </message>
+        <message>
+            <source>Include the app name and identifier with the screenshot. Change or hide them before sending.</source>
+            <translation>Добавлять название и идентификатор приложения. Перед отправкой источник можно изменить или скрыть.</translation>
+        </message>
+        <message>
+            <source>Include the source app</source>
+            <translation>Указывать приложение</translation>
+        </message>
+        <message>
+            <source>Install Codex or Antigravity. Local screenshot tools are always available.</source>
+            <translation>Установите Codex или Antigravity. Локальные инструменты доступны и без них.</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>Установлен</translation>
+        </message>
+        <message>
+            <source>Keyboard shortcuts</source>
+            <translation>Горячие клавиши</translation>
+        </message>
+        <message>
+            <source>Licenses and credits</source>
+            <translation>Лицензии и авторы</translation>
+        </message>
+        <message>
+            <source>Not installed</source>
+            <translation>Не установлен</translation>
+        </message>
+        <message>
+            <source>Only %1 was found. Install the other app to switch when capturing.</source>
+            <translation>Обнаружен только %1. Чтобы переключаться между приложениями, установите второе.</translation>
+        </message>
+        <message>
+            <source>Open source</source>
+            <translation>Лицензия</translation>
+        </message>
+        <message>
+            <source>Scan again</source>
+            <translation>Проверить снова</translation>
+        </message>
+        <message>
+            <source>Start capture</source>
+            <translation>Сделать снимок</translation>
+        </message>
+        <message>
+            <source>Start capture    %1</source>
+            <translation>Сделать снимок    %1</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Версия %1</translation>
+        </message>
+    </context>
+    <context>
         <name>SidebarWidget</name>
         <message>
             <source>Collapse navigation</source>
@@ -734,18 +833,6 @@
             <translation>Нет доступных служб перевода</translation>
         </message>
         <message>
-            <source>Paid calls are paused because your account has an outstanding balance. Settle the balance in Account to continue</source>
-            <translation>Платные запросы приостановлены из-за задолженности по аккаунту. Погасите задолженность в разделе «Аккаунт», чтобы продолжить</translation>
-        </message>
-        <message>
-            <source>Sign in to your Snow Shot account to use Expert Model</source>
-            <translation>Войдите в аккаунт Snow Shot, чтобы использовать экспертную модель</translation>
-        </message>
-        <message>
-            <source>Sign in to your Snow Shot account to use this service</source>
-            <translation>Войдите в аккаунт Snow Shot, чтобы использовать эту службу</translation>
-        </message>
-        <message>
             <source>Table recognition failed</source>
             <translation>Не удалось распознать таблицу</translation>
         </message>
@@ -814,12 +901,12 @@
             <translation>Ответ перевода слишком велик</translation>
         </message>
         <message>
-            <source>This request requires payment. Check your balance in Account</source>
-            <translation>Этот запрос платный. Проверьте баланс в разделе «Аккаунт»</translation>
-        </message>
-        <message>
             <source>This service does not support the selected language combination</source>
             <translation>Эта служба не поддерживает выбранную языковую пару</translation>
+        </message>
+        <message>
+            <source>This service is unavailable. Choose another provider in settings</source>
+            <translation>Сервис недоступен. Выберите другой в настройках</translation>
         </message>
         <message>
             <source>Translation failed</source>
@@ -840,26 +927,6 @@
         <message>
             <source>Translation stream ended unexpectedly</source>
             <translation>Поток перевода неожиданно завершился</translation>
-        </message>
-        <message>
-            <source>Your Snow Shot session is no longer valid. Sign in again</source>
-            <translation>Сеанс Snow Shot больше не действителен. Войдите снова</translation>
-        </message>
-        <message>
-            <source>Your available credits cannot cover this request. Purchase credits in Account</source>
-            <translation>Доступных средств не хватает для этого запроса. Пополните баланс в разделе «Аккаунт»</translation>
-        </message>
-        <message>
-            <source>Your credits are reserved by other calls that are still running. Wait for them to finish and try again</source>
-            <translation>Средства зарезервированы другими незавершёнными запросами. Дождитесь их завершения и повторите попытку</translation>
-        </message>
-        <message>
-            <source>Your credits cannot cover this Expert Model request. Purchase credits from Account to continue</source>
-            <translation>Недостаточно кредитов для запроса к экспертной модели. Чтобы продолжить, купите кредиты в разделе «Аккаунт»</translation>
-        </message>
-        <message>
-            <source>Your daily free allowance is exhausted. Try again after it resets</source>
-            <translation>Дневной бесплатный лимит исчерпан. Повторите попытку после его сброса</translation>
         </message>
     </context>
     <context>
@@ -911,8 +978,12 @@
             <translation>Обновление готово. Откройте «О программе», чтобы перезапустить приложение и обновить %1</translation>
         </message>
         <message>
-            <source>An update is ready. Open About to restart and update Snow Shot</source>
-            <translation>Обновление готово. Откройте «О программе», чтобы перезапустить приложение и обновить Snow Shot</translation>
+            <source>An update is ready. Open About to restart and update Codex Shot</source>
+            <translation>Обновление готово. Откройте «О программе», чтобы перезапустить приложение и обновить Codex Shot</translation>
+        </message>
+        <message>
+            <source>Codex Shot %1 is available. Open About for update options</source>
+            <translation>Доступна версия Codex Shot %1. Откройте «О программе», чтобы выбрать способ обновления</translation>
         </message>
         <message>
             <source>Could not pin selected files to screen</source>
@@ -929,10 +1000,6 @@
         <message>
             <source>Restart failed</source>
             <translation>Не удалось перезапустить</translation>
-        </message>
-        <message>
-            <source>Snow Shot %1 is available. Open About for update options</source>
-            <translation>Доступна версия Snow Shot %1. Откройте «О программе», чтобы выбрать способ обновления</translation>
         </message>
         <message>
             <source>The selected file path is invalid</source>

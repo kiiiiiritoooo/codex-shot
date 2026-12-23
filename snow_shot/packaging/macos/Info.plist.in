@@ -6,10 +6,14 @@
     <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
     <key>NSHumanReadableCopyright</key><string>${SNOW_SHOT_COPYRIGHT}</string>
     <key>CFBundleExecutable</key><string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
-    <key>CFBundleIdentifier</key><string>com.snowshot.snow_shot</string>
-    <key>CFBundleName</key><string>Snow Shot</string>
-    <key>CFBundleDisplayName</key><string>Snow Shot</string>
+    <key>CFBundleIdentifier</key><string>local.codexshot.app</string>
+    <key>CFBundleName</key><string>Codex Shot</string>
+    <key>CFBundleDisplayName</key><string>Codex Shot</string>
     <key>LSUIElement</key><true/>
+    <key>LSEnvironment</key>
+    <dict>
+        <key>MallocSpaceEfficient</key><string>1</string>
+    </dict>
     <key>CFBundleIconFile</key><string>${MACOSX_BUNDLE_ICON_FILE}</string>
     ${SNOW_SHOT_ICON_PLIST_ENTRY}
     <key>CFBundlePackageType</key><string>APPL</string>
@@ -26,18 +30,9 @@
     <key>CFBundleShortVersionString</key><string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
     <key>LSMinimumSystemVersion</key><string>${CMAKE_OSX_DEPLOYMENT_TARGET}</string>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSAppleEventsUsageDescription</key><string>Snow Shot reads selected image files from Finder to pin them to the screen.</string>
-    <key>NSCameraUsageDescription</key><string>Snow Shot records webcam video when you enable webcam recording for a screen recording.</string>
-    <key>NSMicrophoneUsageDescription</key><string>Snow Shot records microphone audio when you enable it for a screen recording.</string>
-    <key>NSAudioCaptureUsageDescription</key><string>Snow Shot captures system audio when you enable it for a screen recording.</string>
-    <key>SUFeedURL</key><string>${SNOW_SPARKLE_GITHUB_FEED_BASE}/snow-shot-macos-${SNOW_SPARKLE_FEED_ARCH}.xml</string>
-    <key>SnowSparkleMirrorFeedURL</key><string>${SNOW_SPARKLE_GITEE_FEED_BASE}/snow-shot-macos-${SNOW_SPARKLE_FEED_ARCH}.xml</string>
-    <key>SUPublicEDKey</key><string>${SNOW_SPARKLE_PUBLIC_KEY}</string>
-    <key>SUEnableAutomaticChecks</key><true/>
-    <key>SUAutomaticallyUpdate</key><true/>
-    <key>SUAllowsAutomaticUpdates</key><true/>
-    <key>SUVerifyUpdateBeforeExtraction</key><true/>
-    <key>SURequireSignedFeed</key><true/>
-    <key>SUEnableSystemProfiling</key><false/>
+    <key>NSAppleEventsUsageDescription</key><string>Codex Shot reads selected image files from Finder to pin them to the screen.</string>
+    <key>NSCameraUsageDescription</key><string>Codex Shot records webcam video when you enable webcam recording for a screen recording.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Codex Shot records microphone audio when you enable it for a screen recording.</string>
+    <key>NSAudioCaptureUsageDescription</key><string>Codex Shot captures system audio when you enable it for a screen recording.</string>
 </dict>
 </plist>

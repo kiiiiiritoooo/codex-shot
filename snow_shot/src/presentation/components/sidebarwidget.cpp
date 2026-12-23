@@ -27,7 +27,7 @@ namespace {
 using adqt::widgets::AdNavigationMenu;
 namespace outlined_icons = adqt::icons::antd::outlined;
 
-constexpr int SIDEBAR_EXPANDED_WIDTH = 220;
+constexpr int SIDEBAR_EXPANDED_WIDTH = 200;
 constexpr int SIDEBAR_COLLAPSED_WIDTH = 80;
 constexpr int COLLAPSE_TRIGGER_HEIGHT = 48;
 constexpr int COLLAPSE_TRIGGER_ICON_SIZE = 18;
@@ -242,7 +242,7 @@ void SidebarWidget::rebuildNavigationModel() {
         if (m_menuModel->rowCount(index) > 0) {
             m_menu->setExpanded(
                 index,
-                expansion.value(index.data(AdNavigationMenu::StableIdRole).toString(), true));
+                expansion.value(index.data(AdNavigationMenu::StableIdRole).toString(), false));
         }
     }
 }
@@ -391,6 +391,14 @@ SidebarWidget::SidebarWidget(const snow_shot::presentation::settings::SettingsRe
     auto menuTokens = m_menu->componentTokens();
     // The fixed search container owns the gap so it cannot scroll out of view.
     menuTokens.metrics.rootPaddingBlockStart = 0;
+    menuTokens.colors.light.itemSelectedBackground = QColor(QStringLiteral("#dff4f1"));
+    menuTokens.colors.light.itemSelectedText = QColor(QStringLiteral("#00665f"));
+    menuTokens.colors.light.itemHoverBackground = QColor(QStringLiteral("#f0f7f8"));
+    menuTokens.colors.light.subMenuItemBackground = QColor(QStringLiteral("#f7f9fb"));
+    menuTokens.colors.light.itemText = QColor(QStringLiteral("#253a50"));
+    menuTokens.colors.dark.itemSelectedBackground = QColor(QStringLiteral("#183f43"));
+    menuTokens.colors.dark.itemSelectedText = QColor(QStringLiteral("#6ce3d3"));
+    menuTokens.colors.dark.itemHoverBackground = QColor(QStringLiteral("#233645"));
     m_menu->setComponentTokens(menuTokens);
     m_menu->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 

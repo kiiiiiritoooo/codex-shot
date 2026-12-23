@@ -5616,7 +5616,7 @@ void scrollingMcpExportCompletesWhenMaterializationIsRejected() {
     ScreenshotControllerTestAccess::prepareSelection(controller, fixture(), selection);
     const auto snapshot = scrollingSnapshot(fixture());
     ScreenshotControllerTestAccess::prepareScrollingSnapshot(controller, snapshot);
-    const auto rejected = controller.mcpExportArtifact(1.0);
+    const auto rejected = controller.selectionExportArtifact(1.0);
     require(rejected && rejected->isValid(), "create an accepted scrolling MCP source");
     require(coordinator.pendingJobCount() == 0, "scrolling admission starts without export work");
 
@@ -5678,7 +5678,7 @@ void scrollingMcpExportCompletesWhenMaterializationIsRejected() {
     gate->release(int(blockers.size()));
     waitUntil([&] { return coordinator.pendingJobCount() == 0; },
               "release every saturated export slot");
-    const auto retry = controller.mcpExportArtifact(1.0);
+    const auto retry = controller.selectionExportArtifact(1.0);
     bool recovered = false;
     require(retry && retry->requestImage(&receiver,
                                          [&](ScreenshotExportImageResult result) {
@@ -5698,7 +5698,7 @@ void scrollingMcpExportCompletesWhenSnapshotIsCancelled() {
     ScreenshotControllerTestAccess::prepareSelection(controller, fixture(), selection);
     ScreenshotControllerTestAccess::prepareScrollingSnapshot(controller,
                                                              scrollingSnapshot(fixture()));
-    const auto artifact = controller.mcpExportArtifact(1.0);
+    const auto artifact = controller.selectionExportArtifact(1.0);
     QObject receiver;
     int completions = 0;
     require(artifact &&
@@ -5750,7 +5750,7 @@ void scrollingMcpSavesLargeSnapshotsFromRows() {
     };
     ports.cancel = [] {};
     ports.artifact = [&](qreal scale) {
-        artifact = controller.mcpExportArtifact(scale);
+        artifact = controller.selectionExportArtifact(scale);
         return artifact;
     };
     ScreenshotMcpSession session(std::move(ports));
@@ -5820,7 +5820,7 @@ void scrollingMcpPinsTheStitchedImage() {
     ScreenshotControllerTestAccess::prepareSelection(controller, fixture(), selection);
     const auto image = fixture();
     ScreenshotControllerTestAccess::prepareScrollingSnapshot(controller, scrollingSnapshot(image));
-    const auto record = pinScrollingArtifact(controller, controller.mcpExportArtifact(1.0));
+    const auto record = pinScrollingArtifact(controller, controller.selectionExportArtifact(1.0));
     require(samePixels(record.image, image),
             "MCP pin keeps the complete stitched image without the editor mask or compaction");
 }
@@ -5833,7 +5833,7 @@ void scrollingMcpPinKeepsSnapshotGeometry() {
     const auto image = fixture();
     Access::prepareSelection(controller, image, selection, true);
     Access::prepareScrollingSnapshot(controller, scrollingSnapshot(image));
-    const auto artifact = controller.mcpExportArtifact(0.5);
+    const auto artifact = controller.selectionExportArtifact(0.5);
     std::optional<ScreenshotExportImageResult> output;
     require(artifact && artifact->requestImage(&controller,
                                                [&](auto result) { output = std::move(result); }),
@@ -5843,7 +5843,7 @@ void scrollingMcpPinKeepsSnapshotGeometry() {
             "the artifact contains the scaled snapshot");
 
     // The session encodes the image asynchronously before publishing the pin.
-    const auto deferred = controller.mcpExportArtifact(1.0);
+    const auto deferred = controller.selectionExportArtifact(1.0);
     bool trimmed = false;
     controller.mcpCommand(QStringLiteral("snow_shot_screenshot_scrolling"),
                           {{QStringLiteral("action"), QStringLiteral("trim")},
@@ -5889,7 +5889,7 @@ void scrollingMcpPinFallsBackWhenViewportCenterIsBetweenDisplays() {
     // The left edge is on the first display and the center is above the second.
     Access::selection(controller).setSelectionRect(QRect(image.width() - 20, 10, 80, 40));
     Access::prepareScrollingSnapshot(controller, scrollingSnapshot(image));
-    const auto record = pinScrollingArtifact(controller, controller.mcpExportArtifact(1.0));
+    const auto record = pinScrollingArtifact(controller, controller.selectionExportArtifact(1.0));
     require(record.initialWindowSize == image.size() && samePixels(record.image, image),
             "a viewport centered in a display gap can still pin on its overlapping display");
 }
@@ -5902,7 +5902,7 @@ void scrollingMcpPreservesExplicitOutputScale() {
     const auto input = fixture();
     ScreenshotControllerTestAccess::prepareScrollingSnapshot(controller, scrollingSnapshot(input));
     for (const qreal scale : {0.5, 1.5}) {
-        const auto artifact = controller.mcpExportArtifact(scale);
+        const auto artifact = controller.selectionExportArtifact(scale);
         const auto expected = input.size() * scale;
         std::optional<ScreenshotImageRowSource> rows;
         std::optional<ScreenshotExportImageResult> image;
@@ -6032,7 +6032,7 @@ void hiDpiScalingAffectsOnlyCopiedAndSavedOutputs() {
         auto& history = snow_shot::storage::ApplicationStorage::instance().captureHistory();
         const qsizetype before = history.records().size();
         if (scenario == 4) {
-            const auto explicitArtifact = controller.mcpExportArtifact(1.0);
+            const auto explicitArtifact = controller.selectionExportArtifact(1.0);
             QImage explicitImage;
             require(explicitArtifact &&
                         explicitArtifact->requestImage(

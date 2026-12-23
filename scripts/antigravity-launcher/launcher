@@ -1,0 +1,71 @@
+#!/bin/zsh -f
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Configure only this app and its child processes. Never change macOS network settings.
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+config="$HOME/Library/Application Support/io.github.clash-verge-rev.clash-verge-rev"
+port=$(awk '$1=="mixed-port:" && $2 ~ /^[0-9]+$/ && $2+0>0 && $2+0<65536 { print $2+0; exit }' "$config/clash-verge.yaml" 2>/dev/null)
+port=${port:-7897}
+proxy="http://127.0.0.1:$port"
+bypass="localhost,127.0.0.1,::1,local,.local,127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,169.254.0.0/16"
+browser="<local>;localhost;*.local;127.0.0.0/8;[::1];10.0.0.0/8;172.16.0.0/12;192.168.0.0/16;169.254.0.0/16"
+# Keep organization-specific domains outside the repository and the signed app.
+domain_file="$HOME/Library/Application Support/CodexShot/Antigravity/bypass-domains.txt"
+if [[ -f "$domain_file" && -r "$domain_file" ]]; then
+  while IFS= read -r domain; do
+    bypass+=",$domain,.$domain"
+    browser+=";$domain;*.$domain"
+  done < <(LC_ALL=C awk '
+    NF != 1 || length($1) > 253 { next }
+    {
+      host = tolower($1)
+      count = split(host, labels, /[.]/)
+      if (count < 2 || labels[count] !~ /[a-z]/) next
+      for (i = 1; i <= count; ++i)
+        if (length(labels[i]) > 63 || labels[i] !~ /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/) next
+      if (!seen[host]++) print host
+    }' "$domain_file")
+fi
+silent=0
+[[ "$1" == --background || "$1" == --check ]] && silent=1
+warn() {
+  if (( silent )); then
+    print -u2 -- "$1"
+  else
+    osascript -e "display dialog \"$1\" with title \"Antigravity · Clash\" buttons {\"知道了\"} default button 1 with icon caution" >/dev/null
+  fi
+}
+target=""
+for bundle in /Applications/Antigravity.app "$HOME/Applications/Antigravity.app"; do
+  if [[ -x "$bundle/Contents/MacOS/Antigravity" ]] && [[ "$(plutil -extract CFBundleIdentifier raw "$bundle/Contents/Info.plist" 2>/dev/null)" == com.google.antigravity ]]; then
+    target="$bundle"; break
+  fi
+done
+[[ -n "$target" ]] || { warn "未找到 Antigravity，请检查应用安装位置。"; exit 1; }
+listening() { nc -z -w 1 127.0.0.1 "$port" >/dev/null 2>&1; }
+if [[ "$1" == --check ]]; then
+  listening || { warn "Clash 端口 $port 未就绪。"; exit 1; }
+  curl -qsS --noproxy '' -x "$proxy" --max-time 12 -o /dev/null -w 'CONNECT %{http_connect} HTTP %{http_code}\n' https://antigravity.google/
+  exit $?
+fi
+if ! listening; then
+  [[ ! -d "/Applications/Clash Verge.app" ]] || open -g "/Applications/Clash Verge.app"
+  for i in {1..20}; do sleep 0.5; listening && break; done
+  listening || { warn "Clash 端口 $port 未就绪，请检查内核和混合端口。"; exit 1; }
+fi
+pid=$(ps -axo pid=,comm= | awk -v exe="$target/Contents/MacOS/Antigravity" '{ n=$1; sub(/^[[:space:]]*[0-9]+[[:space:]]+/, ""); if ($0==exe){print n; exit} }')
+if [[ -n "$pid" ]]; then
+  if ps -p "$pid" -o command= | grep -Fq -- "--proxy-server=$proxy "; then
+    (( silent )) || open "$target"
+    exit 0
+  fi
+  warn "当前 Antigravity 没有使用此代理。请先保存工作并按 ⌘Q 完全退出，再双击启动器。"
+  exit 2
+fi
+if (( !silent )) && { scutil --proxy | grep -Eq '(HTTP|HTTPS|SOCKS)Enable : 1' || grep -qs '^enable_tun_mode: true' "$config/verge.yaml"; }; then
+  warn "系统代理或 TUN 已开启。如果只想让指定应用使用代理，请在 Clash Verge 中关闭这两个开关并保持内核运行。"
+fi
+opts=()
+(( silent )) && opts+=(-g)
+for key in HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy; do opts+=(--env "$key=$proxy"); done
+opts+=(--env "NO_PROXY=$bypass" --env "no_proxy=$bypass")
+open "${opts[@]}" "$target" --args "--proxy-server=$proxy" "--proxy-bypass-list=$browser" || { warn "启动失败，请检查 Antigravity 的安装状态。"; exit 1; }

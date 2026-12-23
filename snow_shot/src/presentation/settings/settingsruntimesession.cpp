@@ -1015,7 +1015,7 @@ QVariant SettingsRuntimeSession::readValue(const SettingsFieldDescriptor& descri
                 case SettingsCustomRenderer::CloudUploadConfigurations:
                     return QVariant::fromValue(m_backend.cloudUploadSettings());
                 case SettingsCustomRenderer::McpStatus:
-                case SettingsCustomRenderer::CloudSettingsSync:
+
                 case SettingsCustomRenderer::PermissionScreenRecording:
                 case SettingsCustomRenderer::PermissionAccessibility:
                 case SettingsCustomRenderer::PermissionInputMonitoring:
@@ -1115,7 +1115,7 @@ bool SettingsRuntimeSession::writeValue(const SettingsFieldDescriptor& descripto
             } else if constexpr (std::is_same_v<Payload, SettingsCustomDefinition>) {
                 switch (payload.renderer) {
                 case SettingsCustomRenderer::McpStatus:
-                case SettingsCustomRenderer::CloudSettingsSync:
+
                 case SettingsCustomRenderer::PermissionScreenRecording:
                 case SettingsCustomRenderer::PermissionAccessibility:
                 case SettingsCustomRenderer::PermissionInputMonitoring:
@@ -1310,7 +1310,6 @@ bool SettingsRuntimeSession::isReadOnly(const SettingsFieldDescriptor& descripto
     if (const auto* custom = std::get_if<SettingsCustomDefinition>(&descriptor.definition->payload);
         custom != nullptr &&
         (custom->renderer == SettingsCustomRenderer::StorageStatus ||
-         custom->renderer == SettingsCustomRenderer::CloudSettingsSync ||
          custom->renderer == SettingsCustomRenderer::PermissionScreenRecording ||
          custom->renderer == SettingsCustomRenderer::PermissionAccessibility ||
          custom->renderer == SettingsCustomRenderer::PermissionInputMonitoring ||

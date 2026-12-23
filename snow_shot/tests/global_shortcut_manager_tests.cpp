@@ -10,6 +10,7 @@
 #include <QFile>
 #include <QProcess>
 #include <QProcessEnvironment>
+#include <QSaveFile>
 #include <QTemporaryDir>
 #include <QTimer>
 
@@ -1863,6 +1864,7 @@ struct SymbolicHotKeyFixture {
 
 QList<SymbolicHotKeyFixture> symbolicHotKeys;
 OSStatus symbolicLookupStatus = noErr;
+int symbolicLookupCalls = 0;
 OSStatus nativeRegistrationStatus = noErr;
 int nativeRegistrationCalls = 0;
 int nativeUnregistrationCalls = 0;
@@ -1871,6 +1873,7 @@ UInt32 lastNativeModifiers = 0;
 OptionBits lastNativeOptions = 0;
 
 OSStatus copySymbolicHotKeyFixture(CFArrayRef* output) {
+    ++symbolicLookupCalls;
     auto array = CFArrayCreateMutable(nullptr, 0, &kCFTypeArrayCallBacks);
     for (const auto& entry : symbolicHotKeys) {
         auto dictionary = CFDictionaryCreateMutable(nullptr, 0, &kCFTypeDictionaryKeyCallBacks,
@@ -1996,6 +1999,49 @@ void macGroupInputTracksPhysicalKeys() {
     require(backend->inputState(0)->escapeDown, "macOS Escape is observable without a binding");
     available = false;
     require(!backend->inputState(123), "unobservable macOS input is not a release");
+}
+
+void macOSSystemReservationMonitorSleepsUntilAnEdit() {
+    QTemporaryDir preferences;
+    require(preferences.isValid(), "isolated shortcut preferences");
+    MacOSHotKeyApi api{copySymbolicHotKeyFixture, registerHotKeyFixture, unregisterHotKeyFixture};
+    api.preferencesPath = preferences.filePath(QStringLiteral("test.plist"));
+    const auto replaceFile = [&] {
+        QSaveFile file(api.preferencesPath);
+        require(file.open(QIODevice::WriteOnly) && file.write("test") == 4 && file.commit(),
+                "atomically replace shortcut preferences");
+    };
+    replaceFile();
+    symbolicHotKeys = {{kVK_ANSI_1, controlKey, false}};
+    auto backend = createMacOSGlobalShortcutBackend(api);
+    int changes = 0;
+    QEventLoop loop;
+    QTimer timeout;
+    timeout.setSingleShot(true);
+    QObject::connect(&timeout, &QTimer::timeout, &loop, &QEventLoop::quit);
+    backend->setAvailabilityChangedHandler([&](const QList<int>&) {
+        ++changes;
+        loop.quit();
+    });
+    const int initial = symbolicLookupCalls;
+    timeout.start(3200);
+    loop.exec();
+    require(symbolicLookupCalls == initial,
+            "idle shortcuts must not poll Carbon every two seconds");
+    for (int i = 1; i <= 2; ++i) {
+        symbolicHotKeys.first().enabled = !symbolicHotKeys.first().enabled;
+        replaceFile();
+        timeout.start(5000);
+        loop.exec();
+        require(changes == i, "watch repeated atomic replacements and reconcile each change");
+    }
+    backend->setAvailabilityChangedHandler({});
+    const auto stopped = symbolicLookupCalls;
+    replaceFile();
+    timeout.start(600);
+    loop.exec();
+    require(symbolicLookupCalls == stopped, "detach the hotkey watcher at shutdown");
+    symbolicHotKeys.clear();
 }
 
 void macOSSystemReservationChangesReconcileLiveBindings() {
@@ -2273,6 +2319,7 @@ int main(int argc, char** argv) {
     backendAvailabilityInvalidatesOwnershipAndRecovers();
 #ifdef Q_OS_MACOS
     disabledMacOSSystemReservationsRemainUsable();
+    macOSSystemReservationMonitorSleepsUntilAnEdit();
     macOSSystemReservationChangesReconcileLiveBindings();
     macGroupInputTracksPhysicalKeys();
 #endif

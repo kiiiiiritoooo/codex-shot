@@ -219,8 +219,8 @@
             <translation>%1 像素</translation>
         </message>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Snow Shot 存取 Finder，然後再試一次</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Codex Shot 存取 Finder，然後再試一次</translation>
         </message>
         <message>
             <source>Choose a strip that does not cross a brush mosaic or a rotated mosaic</source>
@@ -486,8 +486,8 @@
     <context>
         <name>ImageSplitWindow</name>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Snow Shot 存取 Finder，然後再試一次</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Codex Shot 存取 Finder，然後再試一次</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1375,8 +1375,8 @@
             <translation>將從此影像拼接中移除全部影像</translation>
         </message>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Snow Shot 存取 Finder，然後再試一次</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Codex Shot 存取 Finder，然後再試一次</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1781,7 +1781,7 @@ Files:
         </message>
         <message>
             <source>Pin to screen management</source>
-            <translation>固定到螢幕管理</translation>
+            <translation>貼圖管理</translation>
         </message>
         <message>
             <source>Pinned images and text will appear here</source>

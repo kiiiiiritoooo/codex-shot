@@ -9,7 +9,7 @@ namespace {
 NSMutableDictionary* query(const QString& identity) {
     return [NSMutableDictionary dictionaryWithDictionary:@{
         (__bridge id)kSecClass : (__bridge id)kSecClassGenericPassword,
-        (__bridge id)kSecAttrService : @"com.snowshot.account",
+        (__bridge id)kSecAttrService : @"local.codexshot.account",
         (__bridge id)kSecAttrAccount : identity.toNSString(),
         (__bridge id)kSecAttrSynchronizable : @NO
     }];

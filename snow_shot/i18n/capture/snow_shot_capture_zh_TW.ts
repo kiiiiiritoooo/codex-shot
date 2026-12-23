@@ -30,8 +30,8 @@
     <context>
         <name>ScreenshotController</name>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Snow Shot 存取 Finder，然後再試一次</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>請在「系統設定 &gt; 隱私權與安全性 &gt; 自動化」中允許 Codex Shot 存取 Finder，然後再試一次</translation>
         </message>
         <message>
             <source>Barcode content copied to clipboard</source>
@@ -732,8 +732,8 @@
     <context>
         <name>snow_shot::app::mcp::ScreenshotMcpServer</name>
         <message>
-            <source>Another Snow Shot instance owns the MCP endpoint</source>
-            <translation>另一個 Snow Shot 執行個體正在使用 MCP 端點</translation>
+            <source>Another Codex Shot instance owns the MCP endpoint</source>
+            <translation>另一個 Codex Shot 執行個體正在使用 MCP 端點</translation>
         </message>
         <message>
             <source>Could not open the local MCP endpoint</source>

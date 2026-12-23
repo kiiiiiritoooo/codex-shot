@@ -974,7 +974,7 @@ constexpr SchemaEntryDescriptor kEntryDescriptors[] = {
      ConfigurationValueKind::Integer, &kSchemaRange1},
     {u"interface/theme_mode", stringDefault(u"system"), ConfigurationValueKind::String, nullptr,
      &kSchemaAllowed1},
-    {u"interface/theme_primary_color", stringDefault(u"#1677FFFF"), ConfigurationValueKind::String},
+    {u"interface/theme_primary_color", stringDefault(u"#007970FF"), ConfigurationValueKind::String},
     {u"interface/app_font", stringDefault(u""), ConfigurationValueKind::String},
     {u"interface/app_font_size", integerDefault(14), ConfigurationValueKind::Integer,
      &kSchemaRange2},
@@ -1026,8 +1026,12 @@ constexpr SchemaEntryDescriptor kEntryDescriptors[] = {
     {u"network/proxy", stringDefault(u"none"), ConfigurationValueKind::String, nullptr,
      &kSchemaAllowed10},
     {u"network/http_proxy", stringDefault({}), ConfigurationValueKind::String},
+#ifdef Q_OS_MACOS
+    {u"text_recognition/resident_process", booleanDefault(false), ConfigurationValueKind::Boolean},
+#else
     {u"text_recognition/resident_process", booleanDefault(!app::edition::isMini),
      ConfigurationValueKind::Boolean},
+#endif
     {u"text_recognition/model_hot_start", booleanDefault(false), ConfigurationValueKind::Boolean},
     {u"text_recognition/hardware_acceleration", booleanDefault(false),
      ConfigurationValueKind::Boolean},
@@ -1352,7 +1356,7 @@ constexpr SchemaEntryDescriptor kEntryDescriptors[] = {
     {u"screen_recording/video_save_directory",
      factoryDefault(SchemaDefaultFactory::MoviesDirectory), ConfigurationValueKind::String},
     {u"screen_recording/video_filename_format",
-     stringDefault(u"SnowShot_Video_{YYYY-MM-DD_HH-mm-ss}"), ConfigurationValueKind::String},
+     stringDefault(u"CodexShot_Video_{YYYY-MM-DD_HH-mm-ss}"), ConfigurationValueKind::String},
     {u"drawing/automatically_select_newly_created_elements", booleanDefault(false),
      ConfigurationValueKind::Boolean},
     {u"drawing/automatic_selection_excluded_tools", stringsDefault(kSchemaStrings33),
@@ -1772,7 +1776,11 @@ constexpr SchemaEntryDescriptor kEntryDescriptors[] = {
     {u"pin_to_screen/ignore_image_processing_on_export", emptyArrayDefault(),
      ConfigurationValueKind::StringList, nullptr, &kIgnoredPinExportProcessingAllowed},
     {u"tray/enabled", booleanDefault(true), ConfigurationValueKind::Boolean},
+#ifdef Q_OS_MACOS
+    {u"tray/use_system_icon_color", booleanDefault(true), ConfigurationValueKind::Boolean},
+#else
     {u"tray/use_system_icon_color", booleanDefault(false), ConfigurationValueKind::Boolean},
+#endif
     {u"tray/icon", stringDefault(u"default"), ConfigurationValueKind::String, nullptr,
      &kSchemaAllowed47},
     {u"tray/custom_icon", stringDefault({}), ConfigurationValueKind::String},
@@ -1921,9 +1929,9 @@ constexpr SchemaEntryDescriptor kEntryDescriptors[] = {
      &kSchemaAllowed71},
     {u"screenshot/window_element_api", stringDefault(u"uia"), ConfigurationValueKind::String,
      nullptr, &kSchemaAllowed72},
-    {u"screenshot/manual_save_filename_format", stringDefault(u"SnowShot_{YYYY-MM-DD_HH-mm-ss}"),
+    {u"screenshot/manual_save_filename_format", stringDefault(u"CodexShot_{YYYY-MM-DD_HH-mm-ss}"),
      ConfigurationValueKind::String},
-    {u"screenshot/auto_save_filename_format", stringDefault(u"SnowShot_{YYYY-MM-DD_HH-mm-ss}"),
+    {u"screenshot/auto_save_filename_format", stringDefault(u"CodexShot_{YYYY-MM-DD_HH-mm-ss}"),
      ConfigurationValueKind::String},
     {u"screenshot_selection/selection_rect_presets", emptyArrayDefault(),
      ConfigurationValueKind::Structured},
@@ -2110,15 +2118,15 @@ QVector<ConfigurationSchemaEntry> buildEntries() {
             found->defaultValue = value;
         }
     };
-    // Portable Meta maps to the physical Control key on Apple platforms.
+    // Keep the fork's default hotkeys separate from an installed Snow Shot.
     replaceDefault(QStringLiteral("global_shortcuts/screenshot"),
-                   macGlobalShortcutDefault(QStringLiteral("Meta+1"), 18));
+                   macGlobalShortcutDefault(QStringLiteral("Ctrl+Alt+1"), 18));
     replaceDefault(QStringLiteral("global_shortcuts/screenshot_copy"),
-                   macGlobalShortcutDefault(QStringLiteral("Meta+2"), 19));
+                   macGlobalShortcutDefault(QStringLiteral("Ctrl+Alt+2"), 19));
     replaceDefault(QStringLiteral("global_shortcuts/restore_last_closed_windows"),
-                   macGlobalShortcutDefault(QStringLiteral("Meta+Shift+3"), 20));
+                   macGlobalShortcutDefault(QStringLiteral("Ctrl+Alt+Shift+3"), 20));
     replaceDefault(QStringLiteral("global_shortcuts/pin_clipboard_content"),
-                   macGlobalShortcutDefault(QStringLiteral("Meta+3"), 20));
+                   macGlobalShortcutDefault(QStringLiteral("Ctrl+Alt+3"), 20));
 #endif
     result.removeIf([](const ConfigurationSchemaEntry& entry) {
         return !app::editionConfigurationKeyAvailable(entry.key);
@@ -3375,6 +3383,19 @@ void repairOcrCopyShortcut(QMap<QString, QJsonValue>& values) {
 QMap<QString, QJsonValue> ConfigurationSchema::migrateLegacyValues(QMap<QString, QJsonValue> values,
                                                                    int version,
                                                                    const QString& defaultScope) {
+    // 1.9.3 persisted even unmodified factory templates. Do not rename files
+    // or overwrite a template chosen by the user.
+    for (const auto& key : {QStringLiteral("screenshot/manual_save_filename_format"),
+                            QStringLiteral("screenshot/auto_save_filename_format"),
+                            QStringLiteral("screen_recording/video_filename_format")}) {
+        const auto initial = defaultValue(key);
+        if (!initial.isString() || !values.contains(key))
+            continue;
+        const auto legacy =
+            initial.toString().replace(QStringLiteral("CodexShot_"), QStringLiteral("SnowShot_"));
+        if (values.value(key).toString() == legacy)
+            values.insert(key, initial);
+    }
     if (version > 0 && version < 13) {
         const auto text = values.value(QStringLiteral("drawing/text_style")).toObject();
         auto centered = text;

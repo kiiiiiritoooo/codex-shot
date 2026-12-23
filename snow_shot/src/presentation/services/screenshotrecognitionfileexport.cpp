@@ -554,7 +554,7 @@ ScreenshotRecognitionFileSaveResult ScreenshotRecognitionFileExport::openTempora
     if (snapshot.kind != ScreenshotRecognitionFileKind::Table || !snapshot.hasContent())
         return {{}, noResultMessage()};
     QTemporaryDir directory(
-        QDir(QDir::tempPath()).filePath(QStringLiteral("SnowShot-table-XXXXXX")));
+        QDir(QDir::tempPath()).filePath(QStringLiteral("CodexShot-table-XXXXXX")));
     if (!directory.isValid())
         return {{},
                 message(QT_TRANSLATE_NOOP("ScreenshotRecognitionFileExport",
@@ -612,7 +612,7 @@ ScreenshotRecognitionFileExport::kindForPath(ScreenshotRecognitionFileKind kind,
 #if SNOW_SHOT_ENABLE_DOCUMENT_RECOGNITION
 ScreenshotRecognitionFileSaveResult ScreenshotRecognitionFileExport::openTemporaryDocument(
     const ScreenshotRecognitionFileSnapshot& snapshot, std::function<bool(const QUrl&)> openUrl) {
-    QTemporaryDir directory(QDir::tempPath() + QStringLiteral("/SnowShot-document-XXXXXX"));
+    QTemporaryDir directory(QDir::tempPath() + QStringLiteral("/CodexShot-document-XXXXXX"));
     if (!directory.isValid())
         return {{},
                 message(QT_TRANSLATE_NOOP("ScreenshotRecognitionFileExport",

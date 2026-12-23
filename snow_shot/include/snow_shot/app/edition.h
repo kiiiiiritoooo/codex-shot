@@ -44,14 +44,14 @@ inline constexpr bool apiConfiguration = SNOW_SHOT_ENABLE_API_CONFIGURATION != 0
 inline constexpr bool extendedFeatures = SNOW_SHOT_ENABLE_EXTENDED_FEATURES != 0;
 
 [[nodiscard]] inline QString productName() {
-    return isMini ? QCoreApplication::translate("EditionMetadata", "Snow Shot Mini")
-                  : QCoreApplication::translate("EditionMetadata", "Snow Shot");
+    return isMini ? QCoreApplication::translate("EditionMetadata", "Codex Shot Mini")
+                  : QCoreApplication::translate("EditionMetadata", "Codex Shot");
 }
 [[nodiscard]] inline QString applicationName() {
-    return isMini ? QStringLiteral("snow_shot_mini") : QStringLiteral("snow_shot");
+    return isMini ? QStringLiteral("snow_shot_mini") : QStringLiteral("codex_shot");
 }
 [[nodiscard]] inline QString registryName() {
-    return isMini ? QStringLiteral("SnowShotMini") : QStringLiteral("SnowShot");
+    return isMini ? QStringLiteral("SnowShotMini") : QStringLiteral("CodexShot");
 }
 [[nodiscard]] inline QString executableName() {
 #ifdef Q_OS_WIN
@@ -61,7 +61,7 @@ inline constexpr bool extendedFeatures = SNOW_SHOT_ENABLE_EXTENDED_FEATURES != 0
 #endif
 }
 [[nodiscard]] inline QString productId() {
-    return isMini ? QStringLiteral("snow-shot-mini") : QStringLiteral("snow-shot");
+    return isMini ? QStringLiteral("snow-shot-mini") : QStringLiteral("codex-shot");
 }
 [[nodiscard]] inline QString portableMarkerName() {
     return isMini ? QStringLiteral("__mini_data_directory") : QStringLiteral("__data_directory");
@@ -81,7 +81,8 @@ inline constexpr bool extendedFeatures = SNOW_SHOT_ENABLE_EXTENDED_FEATURES != 0
 #endif
 }
 [[nodiscard]] inline QString bundleId() {
-    return QStringLiteral("com.snowshot.") + applicationName();
+    return isMini ? QStringLiteral("com.snowshot.snow_shot_mini")
+                  : QStringLiteral("local.codexshot.app");
 }
 } // namespace snow_shot::app::edition
 

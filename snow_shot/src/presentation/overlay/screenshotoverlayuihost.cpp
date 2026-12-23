@@ -405,20 +405,6 @@ void ScreenshotOverlayUiHost::setToolbarCommandSinks(
     ScreenshotSelectionToolbarCommandSink& selectionToolbarCommands) {
     m_toolbarCommands = &toolbarCommands;
     m_selectionToolbarCommands = &selectionToolbarCommands;
-
-    if (m_selectionToolbar == nullptr) {
-        auto* selectionToolbar = new ScreenshotSelectionToolbarWidget(selectionToolbarCommands);
-        m_ownedWidgets.add(selectionToolbar);
-        m_selectionToolbar = selectionToolbar;
-        selectionToolbar->hide();
-        selectionToolbar->prewarm();
-    }
-
-    if (m_shortcutHints == nullptr) {
-        auto* hints = new ScreenshotShortcutHintsWidget();
-        m_ownedWidgets.add(hints);
-        m_shortcutHints = hints;
-    }
 }
 
 ScreenshotToolbarWindow* ScreenshotOverlayUiHost::ensureToolbar() {
@@ -519,12 +505,19 @@ void ScreenshotOverlayUiHost::redoCanvasEdit() {
     }
 }
 
-ScreenshotSelectionToolbarWidget* ScreenshotOverlayUiHost::selectionToolbar() const {
+ScreenshotSelectionToolbarWidget* ScreenshotOverlayUiHost::selectionToolbar() {
+    if (!m_selectionToolbar && m_selectionToolbarCommands) {
+        auto* widget = new ScreenshotSelectionToolbarWidget(*m_selectionToolbarCommands);
+        m_ownedWidgets.add(widget);
+        m_selectionToolbar = widget;
+        widget->hide();
+        widget->prewarm();
+    }
     return m_selectionToolbar.data();
 }
 
 void ScreenshotOverlayUiHost::attachSelectionToolbarToOverlay(ScreenshotOverlayWindow* overlay) {
-    ScreenshotSelectionToolbarWidget* toolbarWidget = trackedWidget(m_selectionToolbar);
+    ScreenshotSelectionToolbarWidget* toolbarWidget = selectionToolbar();
     if (toolbarWidget == nullptr) {
         return;
     }
@@ -657,6 +650,11 @@ void ScreenshotOverlayUiHost::updateShortcutHints(ScreenshotOverlayWindow* overl
                                                   const ScreenshotShortcutHintContext& context,
                                                   qreal opacity, const QRectF& selectionGlobal,
                                                   const QPoint& cursorPosition) {
+    if (!m_shortcutHints && overlay && opacity > 0.0 && m_toolbarCommands) {
+        auto* widget = new ScreenshotShortcutHintsWidget();
+        m_ownedWidgets.add(widget);
+        m_shortcutHints = widget;
+    }
     auto* hints = static_cast<ScreenshotShortcutHintsWidget*>(m_shortcutHints.data());
     if (overlay == nullptr || hints == nullptr || opacity <= 0.0) {
         hideShortcutHints();

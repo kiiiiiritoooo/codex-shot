@@ -387,16 +387,33 @@ if(APPLE)
         "CARGO_PROFILE_RELEASE_SPLIT_DEBUGINFO=packed"
         "CARGO_PROFILE_RELEASE_FAST_SPLIT_DEBUGINFO=packed")
 endif()
-snow_add_rust_executable(snow_ocr_process
-    PACKAGE snow-ocr-process
-    MANIFEST_DIR "${SNOW_SHOT_CAPTURE_CRATES_DIR}"
-    OUTPUT_NAME snow-ocr-process
-    PERFORMANCE_PROFILE
-    REPRODUCIBLE
-    TOOLCHAIN "${SNOW_SHOT_OCR_TOOLCHAIN}"
-    FEATURES ${SNOW_SHOT_OCR_PROCESS_FEATURES}
-    ENVIRONMENT ${SNOW_SHOT_OCR_PROCESS_ENVIRONMENT}
-)
+set(CODEX_SHOT_OCR_BINARY "" CACHE FILEPATH "Signed arm64 OCR worker from 1.9.3 for CLT-only builds")
+if(APPLE AND CODEX_SHOT_OCR_BINARY)
+    file(SHA256 "${CODEX_SHOT_OCR_BINARY}" _codex_ocr_hash)
+    if(NOT CMAKE_OSX_ARCHITECTURES STREQUAL "arm64" OR NOT _codex_ocr_hash STREQUAL
+       "d3519e279819e11540caceac23a482cb06fd69d13bfb06051cf785a7f84f1461")
+        message(FATAL_ERROR "Wrong Codex Shot OCR binary for this build")
+    endif()
+    add_executable(snow_ocr_process IMPORTED GLOBAL)
+    set_target_properties(snow_ocr_process PROPERTIES
+        IMPORTED_LOCATION "${CODEX_SHOT_OCR_BINARY}"
+        SNOW_RUST_MANIFEST_DIR "${SNOW_SHOT_CAPTURE_CRATES_DIR}"
+        SNOW_RUST_PACKAGE "snow-ocr-process"
+        SNOW_RUST_TOOLCHAIN "${SNOW_SHOT_OCR_TOOLCHAIN}"
+        SNOW_RUST_FEATURES "${SNOW_SHOT_OCR_PROCESS_FEATURES}"
+        SNOW_RUST_TARGET "${SNOW_RUST_TARGET}")
+else()
+    snow_add_rust_executable(snow_ocr_process
+        PACKAGE snow-ocr-process
+        MANIFEST_DIR "${SNOW_SHOT_CAPTURE_CRATES_DIR}"
+        OUTPUT_NAME snow-ocr-process
+        PERFORMANCE_PROFILE
+        REPRODUCIBLE
+        TOOLCHAIN "${SNOW_SHOT_OCR_TOOLCHAIN}"
+        FEATURES ${SNOW_SHOT_OCR_PROCESS_FEATURES}
+        ENVIRONMENT ${SNOW_SHOT_OCR_PROCESS_ENVIRONMENT}
+    )
+endif()
 
 # The MCP bridge is deliberately a small standalone process.  It only speaks
 # MCP over stdio and connects to an already running Snow Shot instance through
@@ -417,7 +434,7 @@ if(SNOW_SHOT_ENABLE_MCP)
     )
 endif()
 
-if(WIN32 OR APPLE)
+if(TARGET snow_ocr_process_build AND (WIN32 OR APPLE))
     add_dependencies(snow_ocr_process_build snow_ocr_diagnostics_bridge)
 endif()
 
@@ -870,10 +887,6 @@ target_link_libraries(snow_shot_storage PUBLIC
 )
 
 add_library(snow_shot_translation STATIC
-    include/snow_shot/app/accountsessionservice.h
-    src/app/accountsessionservice.cpp
-    include/snow_shot/storage/accountsecretstore.h
-    src/storage/accountsecretstore.cpp
     include/snow_shot/translation/freetranslation.h
     include/snow_shot/translation/translationservice.h
     include/snow_shot/translation/translationlanguages.h
@@ -895,7 +908,6 @@ add_library(snow_shot_translation STATIC
 if(WIN32)
     target_link_libraries(snow_shot_translation PRIVATE crypt32)
 elseif(APPLE)
-    target_sources(snow_shot_translation PRIVATE src/platform/macos/accountsecretstore.mm)
     target_compile_options(snow_shot_translation PRIVATE $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
     target_link_libraries(snow_shot_translation PRIVATE
         "-framework Security" "-framework Foundation" "-framework LocalAuthentication")
@@ -923,13 +935,21 @@ target_compile_definitions(snow_shot_translation PRIVATE
     SNOW_SHOT_FREE_TRANSLATION_API_BASE_URL=\"${SNOW_SHOT_FREE_TRANSLATION_API_BASE_URL}\"
 )
 
-add_library(snow_shot_cloud_settings_sync STATIC
+add_library(snow_shot_cloud_settings_sync STATIC EXCLUDE_FROM_ALL
+    include/snow_shot/app/accountsessionservice.h
+    src/app/accountsessionservice.cpp
+    include/snow_shot/storage/accountsecretstore.h
+    src/storage/accountsecretstore.cpp
     include/snow_shot/app/cloudsettingssyncservice.h
     src/app/cloudsettingslayout_p.h
     src/app/cloudsettingssyncservice.cpp
 )
 target_include_directories(snow_shot_cloud_settings_sync PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(snow_shot_cloud_settings_sync PUBLIC snow_shot_translation)
+if(APPLE)
+    target_sources(snow_shot_cloud_settings_sync PRIVATE src/platform/macos/accountsecretstore.mm)
+    target_compile_options(snow_shot_cloud_settings_sync PRIVATE $<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>)
+endif()
 
 add_library(snow_shot_window_shortcuts STATIC
     include/snow_shot/presentation/mousereleaseactioncontroller.h
@@ -1319,13 +1339,31 @@ add_library(snow_shot_cloud_upload STATIC
 target_include_directories(snow_shot_cloud_upload PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(snow_shot_cloud_upload PUBLIC snow_shot_storage Qt6::Network Qt6::Concurrent)
 
+if(APPLE)
+    # Account, payment and updater UI are not part of the standalone app.
+    list(REMOVE_ITEM SNOW_SHOT_SETTINGS_SOURCES
+        include/snow_shot/presentation/components/accountpagewidget.h
+        src/presentation/components/accountpagewidget.cpp
+        include/snow_shot/presentation/components/aboutpagewidget.h
+        src/presentation/components/aboutpagewidget.cpp)
+endif()
 add_library(snow_shot_settings STATIC ${SNOW_SHOT_SETTINGS_SOURCES}
     include/snow_shot/presentation/permissionguidecontroller.h
     include/snow_shot/presentation/components/permissionguidewidget.h
     src/presentation/services/permissionguidecontroller.cpp
     src/presentation/components/permissionguidewidget.cpp)
 if(APPLE)
-    target_sources(snow_shot_settings PRIVATE src/platform/macos/permissionguideplatform.mm)
+    target_sources(snow_shot_settings PRIVATE src/platform/macos/permissionguideplatform.mm
+        src/codex/shotsettings.h src/codex/shotsettings.cpp)
+    add_library(codex_shot_context STATIC
+        src/codex/shotcontext.h src/codex/shotcontext.cpp src/codex/maccontext.mm
+        src/codex/shotstyle.h)
+    target_link_libraries(codex_shot_context PUBLIC Qt6::Widgets "-framework AppKit"
+        "-framework ApplicationServices")
+    set_source_files_properties(src/codex/maccontext.mm src/codex/antigravitymac.mm
+        PROPERTIES COMPILE_OPTIONS "-fobjc-arc" SKIP_PRECOMPILE_HEADERS ON)
+    target_link_libraries(snow_shot_settings PUBLIC codex_shot_context)
+    snow_apply_strict_warnings(codex_shot_context)
 endif()
 target_sources(snow_shot_settings PRIVATE
     include/snow_shot/presentation/components/clouduploadsettingswidget.h
@@ -2337,8 +2375,135 @@ qt_add_executable(snow_shot
     ${PROJECT_SOURCES}
 )
 snow_shot_link_macos_window_platform(snow_shot)
+if(APPLE)
+    set(CODEX_SHOT_CLIENT_SOURCES
+        src/codex/codexclient.cpp src/codex/codexclient.h
+        src/codex/antigravity.cpp src/codex/antigravity.h src/codex/antigravitymac.mm
+        src/codex/codexcomposer.cpp src/codex/codexcomposer.h)
+    set(CODEX_SHOT_SOURCES
+        ${CODEX_SHOT_CLIENT_SOURCES}
+        src/codex/codexcapture.cpp src/codex/codexcapture.h)
+    target_sources(snow_shot PRIVATE ${CODEX_SHOT_SOURCES})
+    target_link_libraries(snow_shot PRIVATE Qt6::Concurrent sqlite3)
+    target_compile_definitions(snow_shot PRIVATE CODEX_SHOT=1)
+    option(CODEX_SHOT_BUILD_TESTS "Build focused Codex Shot tests" OFF)
+    option(CODEX_SHOT_CAPTURE_FIXTURE "Replace the app entry point with an offscreen test" OFF)
+    if(CODEX_SHOT_CAPTURE_FIXTURE)
+        set_source_files_properties(src/app/main.cpp PROPERTIES HEADER_FILE_ONLY TRUE)
+        set_property(SOURCE src/presentation/services/screenshotcontroller.cpp
+            APPEND PROPERTY COMPILE_DEFINITIONS SNOW_SHOT_CONTROLLER_LIFETIME_TESTS=1)
+        set_property(SOURCE src/codex/codexclient.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+            CODEX_SHOT_FIXTURE_MOCK="${CMAKE_CURRENT_SOURCE_DIR}/tests/codex_mock.py")
+        set_property(SOURCE src/codex/codexcapture.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+            CODEX_SHOT_CAPTURE_FIXTURE=1)
+        target_sources(snow_shot PRIVATE tests/codex_capture_workflow_tests.cpp)
+        add_test(NAME snow-shot-codex-capture COMMAND snow_shot)
+        set_tests_properties(snow-shot-codex-capture PROPERTIES LABELS unit TIMEOUT 60)
+    endif()
+    if(CODEX_SHOT_BUILD_TESTS)
+        add_executable(snow-shot-codex-tests
+            tests/codex_shot_tests.cpp
+            ${CODEX_SHOT_CLIENT_SOURCES})
+        target_include_directories(snow-shot-codex-tests PRIVATE src/codex)
+        target_link_libraries(snow-shot-codex-tests PRIVATE Qt6::Concurrent Qt6::Widgets
+            codex_shot_context sqlite3)
+        target_compile_definitions(snow-shot-codex-tests PRIVATE
+            CODEX_MOCK="${CMAKE_CURRENT_SOURCE_DIR}/tests/codex_mock.py")
+        snow_apply_strict_warnings(snow-shot-codex-tests)
+        snow_shot_import_offscreen_platform(snow-shot-codex-tests)
+        add_test(NAME snow-shot-codex-tests COMMAND snow-shot-codex-tests -platform offscreen)
+        set_tests_properties(snow-shot-codex-tests PROPERTIES LABELS unit TIMEOUT 90)
+        if(NOT SNOW_SHOT_BUILD_TESTS)
+            add_executable(snow-shot-global-shortcut-manager-tests
+                tests/global_shortcut_manager_tests.cpp)
+            target_link_libraries(snow-shot-global-shortcut-manager-tests PRIVATE
+                snow_shot_settings "${SNOW_SHOT_CARBON_FRAMEWORK}")
+            add_test(NAME snow-shot-global-shortcut-manager-tests
+                COMMAND snow-shot-global-shortcut-manager-tests)
+            set_tests_properties(snow-shot-global-shortcut-manager-tests PROPERTIES
+                LABELS "unit;macos" TIMEOUT 60)
+        endif()
+    endif()
+endif()
 if(WIN32 AND SNOW_SHOT_DISTRIBUTION_CHANNEL STREQUAL "store")
     add_dependencies(snow_shot snow_shot_explorer_command)
+endif()
+if(SNOW_SHOT_BUILD_TESTS OR (APPLE AND CODEX_SHOT_BUILD_TESTS))
+    add_executable(snow-shot-single-instance-coordinator-tests
+        tests/single_instance_coordinator_tests.cpp
+        include/snow_shot/app/singleinstancecoordinator.h
+        src/app/singleinstancecoordinator.cpp
+    )
+    target_include_directories(snow-shot-single-instance-coordinator-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    )
+    target_link_libraries(snow-shot-single-instance-coordinator-tests PRIVATE
+        snow_shot_distribution
+        Qt6::Core
+        Qt6::Network
+    )
+    add_test(NAME snow-shot-single-instance-coordinator-tests
+             COMMAND snow-shot-single-instance-coordinator-tests)
+    set_tests_properties(snow-shot-single-instance-coordinator-tests PROPERTIES
+        ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>"
+    )
+
+    add_executable(snow-shot-pdf-export-tests
+        tests/screenshot_pdf_export_tests.cpp
+        src/presentation/services/screenshotpdfexport.cpp
+        src/presentation/services/screenshotimagefileservice.cpp
+    )
+    target_include_directories(snow-shot-pdf-export-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src/image")
+    target_link_libraries(snow-shot-pdf-export-tests PRIVATE snow_shot_storage snow_shot_image_codec Qt6::Gui)
+    add_test(NAME snow-shot-pdf-export-tests COMMAND snow-shot-pdf-export-tests)
+    set_tests_properties(snow-shot-pdf-export-tests PROPERTIES
+        LABELS "unit" ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
+
+    add_executable(snow-shot-screenshot-image-file-service-tests
+        tests/screenshot_image_file_service_tests.cpp
+        include/snow_shot/presentation/screenshotimagefileservice.h
+        src/presentation/services/screenshotimagefileservice.cpp
+        src/presentation/services/screenshotpdfexport.cpp
+    )
+    target_include_directories(snow-shot-screenshot-image-file-service-tests PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/image"
+    )
+    target_link_libraries(snow-shot-screenshot-image-file-service-tests PRIVATE snow_shot_storage
+        snow_shot_image_codec
+        Qt6::Gui
+    )
+    add_test(
+        NAME snow-shot-screenshot-image-file-service-tests
+        COMMAND snow-shot-screenshot-image-file-service-tests
+    )
+    set_tests_properties(snow-shot-screenshot-image-file-service-tests PROPERTIES
+        RUN_SERIAL TRUE
+        ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>"
+    )
+
+    snow_shot_import_offscreen_platform(snow-shot-screenshot-image-file-service-tests)
+    set_tests_properties(snow-shot-screenshot-image-file-service-tests PROPERTIES
+        LABELS "unit" ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+    add_executable(snow-shot-app-permissions-tests tests/app_permissions_tests.cpp
+        src/presentation/services/screenshotclipboardservice.cpp)
+    target_link_libraries(snow-shot-app-permissions-tests PRIVATE snow_shot_settings)
+    add_test(NAME snow-shot-app-permissions-tests COMMAND snow-shot-app-permissions-tests)
+    add_test(NAME snow-shot-pinned-visibility-permission-routing-tests
+        COMMAND snow-shot-app-permissions-tests --routing-only -platform offscreen)
+    set_tests_properties(snow-shot-pinned-visibility-permission-routing-tests PROPERTIES
+        LABELS "unit" TIMEOUT 60)
+    set_tests_properties(snow-shot-app-permissions-tests PROPERTIES
+        LABELS "unit" ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}")
+    if(APPLE AND CODEX_SHOT_BUILD_TESTS)
+        set_tests_properties(snow-shot-app-permissions-tests PROPERTIES
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+    endif()
+    snow_shot_import_offscreen_platform(snow-shot-app-permissions-tests)
 endif()
 if(SNOW_SHOT_BUILD_TESTS)
     target_compile_definitions(snow_shot PRIVATE SNOW_SHOT_MCP_TEST_FIXTURE=1)
@@ -2373,7 +2538,6 @@ if(WIN32)
 endif()
 target_link_libraries(snow_shot PRIVATE
     snow_shot_icons
-    snow_shot_cloud_settings_sync
     snow_shot_export_naming
     snow_shot_collage
     snow_shot_image_split
@@ -2434,7 +2598,7 @@ qt_add_resources(snow_shot "snow_shot_app_assets"
     PREFIX "/snow-shot/app-icons"
     BASE "${CMAKE_CURRENT_SOURCE_DIR}/resources"
     FILES
-        "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-default.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/resources/codex-shot-tray.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-light.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-dark.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-snow-default.png"
@@ -3189,26 +3353,6 @@ if(SNOW_SHOT_BUILD_TESTS)
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
     snow_shot_add_translations(snow-shot-screenshot-history-page-tests)
     snow_shot_import_offscreen_platform(snow-shot-screenshot-history-page-tests)
-
-    add_executable(snow-shot-single-instance-coordinator-tests
-        tests/single_instance_coordinator_tests.cpp
-        include/snow_shot/app/singleinstancecoordinator.h
-        src/app/singleinstancecoordinator.cpp
-    )
-    target_include_directories(snow-shot-single-instance-coordinator-tests PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/include"
-    )
-    target_link_libraries(snow-shot-single-instance-coordinator-tests PRIVATE
-        snow_shot_distribution
-        Qt6::Core
-        Qt6::Network
-    )
-    add_test(NAME snow-shot-single-instance-coordinator-tests
-             COMMAND snow-shot-single-instance-coordinator-tests)
-    set_tests_properties(snow-shot-single-instance-coordinator-tests PROPERTIES
-        ENVIRONMENT_MODIFICATION
-            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>"
-    )
 
     add_test(NAME snow-shot-storage-boundary-check
         COMMAND ${CMAKE_COMMAND}
@@ -4026,18 +4170,6 @@ if(SNOW_SHOT_BUILD_TESTS)
         LABELS "unit" TIMEOUT 60 ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}")
     snow_shot_import_offscreen_platform(snow-shot-permission-guide-tests)
 
-    add_executable(snow-shot-app-permissions-tests tests/app_permissions_tests.cpp
-        src/presentation/services/screenshotclipboardservice.cpp)
-    target_link_libraries(snow-shot-app-permissions-tests PRIVATE snow_shot_settings)
-    add_test(NAME snow-shot-app-permissions-tests COMMAND snow-shot-app-permissions-tests)
-    add_test(NAME snow-shot-pinned-visibility-permission-routing-tests
-        COMMAND snow-shot-app-permissions-tests --routing-only -platform offscreen)
-    set_tests_properties(snow-shot-pinned-visibility-permission-routing-tests PROPERTIES
-        LABELS "unit" TIMEOUT 60)
-    set_tests_properties(snow-shot-app-permissions-tests PROPERTIES
-        LABELS "unit" ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}")
-    snow_shot_import_offscreen_platform(snow-shot-app-permissions-tests)
-
     if(APPLE)
         add_executable(snow-shot-macos-permission-guide-tests MACOSX_BUNDLE
             tests/macos_permission_guide_tests.mm
@@ -4192,7 +4324,7 @@ if(SNOW_SHOT_BUILD_TESTS)
         PREFIX "/snow-shot/app-icons"
         BASE "${CMAKE_CURRENT_SOURCE_DIR}/resources"
         FILES
-            "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-default.png"
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources/codex-shot-tray.png"
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-light.png"
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-dark.png"
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-snow-default.png"
@@ -6337,18 +6469,6 @@ if(SNOW_SHOT_BUILD_TESTS)
         )
     endif()
 
-    add_executable(snow-shot-pdf-export-tests
-        tests/screenshot_pdf_export_tests.cpp
-        src/presentation/services/screenshotpdfexport.cpp
-        src/presentation/services/screenshotimagefileservice.cpp
-    )
-    target_include_directories(snow-shot-pdf-export-tests PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/include" "${CMAKE_CURRENT_SOURCE_DIR}/src/image")
-    target_link_libraries(snow-shot-pdf-export-tests PRIVATE snow_shot_storage snow_shot_image_codec Qt6::Gui)
-    add_test(NAME snow-shot-pdf-export-tests COMMAND snow-shot-pdf-export-tests)
-    set_tests_properties(snow-shot-pdf-export-tests PROPERTIES
-        LABELS "unit" ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
-
     if(APPLE OR WIN32)
         add_executable(snow-shot-window-names-native-tests tests/screenshot_window_names_tests.cpp)
         target_link_libraries(snow-shot-window-names-native-tests PRIVATE snow_shot_export_naming Qt6::Widgets)
@@ -6376,30 +6496,6 @@ if(SNOW_SHOT_BUILD_TESTS)
     set_tests_properties(snow-shot-save-directory-time-variables-tests PROPERTIES
         LABELS unit RUN_SERIAL TRUE
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
-
-    add_executable(snow-shot-screenshot-image-file-service-tests
-        tests/screenshot_image_file_service_tests.cpp
-        include/snow_shot/presentation/screenshotimagefileservice.h
-        src/presentation/services/screenshotimagefileservice.cpp
-        src/presentation/services/screenshotpdfexport.cpp
-    )
-    target_include_directories(snow-shot-screenshot-image-file-service-tests PRIVATE
-        "${CMAKE_CURRENT_SOURCE_DIR}/include"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/image"
-    )
-    target_link_libraries(snow-shot-screenshot-image-file-service-tests PRIVATE snow_shot_storage
-        snow_shot_image_codec
-        Qt6::Gui
-    )
-    add_test(
-        NAME snow-shot-screenshot-image-file-service-tests
-        COMMAND snow-shot-screenshot-image-file-service-tests
-    )
-    set_tests_properties(snow-shot-screenshot-image-file-service-tests PROPERTIES
-        RUN_SERIAL TRUE
-        ENVIRONMENT_MODIFICATION
-            "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>"
-    )
 
     add_executable(snow-shot-recognition-file-export-tests
         tests/screenshot_recognition_file_export_tests.cpp
@@ -12289,7 +12385,7 @@ if(SNOW_SHOT_ENABLE_STRICT_COMPILE)
 endif()
 
 set_target_properties(snow_shot PROPERTIES
-    MACOSX_BUNDLE_GUI_IDENTIFIER com.snowshot.snow_shot
+    MACOSX_BUNDLE_GUI_IDENTIFIER local.codexshot.app
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE TRUE
@@ -13767,7 +13863,7 @@ if(SNOW_SHOT_BUILD_BENCHMARKS)
         PREFIX "/snow-shot/app-icons"
         BASE "${CMAKE_CURRENT_SOURCE_DIR}/resources"
         FILES
-            "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-default.png"
+            "${CMAKE_CURRENT_SOURCE_DIR}/resources/codex-shot-tray.png"
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-light.png"
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-dark.png"
             "${CMAKE_CURRENT_SOURCE_DIR}/resources/snow-shot-tray-snow-default.png"
@@ -14231,7 +14327,7 @@ endforeach()
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/../cmake/SnowShotMini.cmake")
 
-if(SNOW_SHOT_BUILD_TESTS)
+if(SNOW_SHOT_BUILD_TESTS OR (APPLE AND CODEX_SHOT_BUILD_TESTS))
     foreach(_schema_edition IN ITEMS full mini)
         set(_schema_suffix "")
         set(_schema_test snow-shot-configuration-schema-tests)
@@ -14304,7 +14400,7 @@ if(SNOW_SHOT_BUILD_TESTS AND WIN32)
     endforeach()
 endif()
 
-if(SNOW_SHOT_BUILD_TESTS)
+if(SNOW_SHOT_BUILD_TESTS OR (APPLE AND CODEX_SHOT_BUILD_TESTS))
     add_executable(snow-shot-memory-optimization-controller-tests
         tests/memory_optimization_controller_tests.cpp)
     target_link_libraries(snow-shot-memory-optimization-controller-tests PRIVATE
@@ -14317,6 +14413,9 @@ if(SNOW_SHOT_BUILD_TESTS)
         ENVIRONMENT "${_SNOW_SHOT_OFFSCREEN_QPA_ENVIRONMENT}"
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>")
 
+endif()
+
+if(SNOW_SHOT_BUILD_TESTS)
     foreach(_memory_settings_edition IN ITEMS full mini)
         set(_memory_settings_suffix "")
         set(_memory_settings_library snow_shot_settings)

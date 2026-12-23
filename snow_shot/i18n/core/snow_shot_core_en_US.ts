@@ -2,225 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="en_US" sourcelanguage="en_US">
     <context>
-        <name>AboutPageWidget</name>
-        <message>
-            <source>%1 / %2 MB</source>
-            <translation>%1 / %2 MB</translation>
-        </message>
-        <message>
-            <source>%1 logo</source>
-            <translation>%1 logo</translation>
-        </message>
-        <message>
-            <source>%1 · %2</source>
-            <translation>%1 · %2</translation>
-        </message>
-        <message>
-            <source>%1%</source>
-            <translation>%1%</translation>
-        </message>
-        <message>
-            <source>About %1</source>
-            <translation>About %1</translation>
-        </message>
-        <message>
-            <source>About Snow Shot</source>
-            <translation>About Snow Shot</translation>
-        </message>
-        <message>
-            <source>Automatic updates are unavailable for this copy</source>
-            <translation>Automatic updates are unavailable for this copy</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Cancel</translation>
-        </message>
-        <message>
-            <source>Cancel download</source>
-            <translation>Cancel download</translation>
-        </message>
-        <message>
-            <source>Changelog</source>
-            <translation>Changelog</translation>
-        </message>
-        <message>
-            <source>Check</source>
-            <translation>Check</translation>
-        </message>
-        <message>
-            <source>Check for updates</source>
-            <translation>Check for updates</translation>
-        </message>
-        <message>
-            <source>Checking for updates…</source>
-            <translation>Checking for updates…</translation>
-        </message>
-        <message>
-            <source>Copied</source>
-            <translation>Copied</translation>
-        </message>
-        <message>
-            <source>Copy the version number to the clipboard</source>
-            <translation>Copy the version number to the clipboard</translation>
-        </message>
-        <message>
-            <source>Copy version number</source>
-            <translation>Copy version number</translation>
-        </message>
-        <message>
-            <source>Copyright © %1 %2</source>
-            <translation>Copyright © %1 %2</translation>
-        </message>
-        <message>
-            <source>Could not open the link. Open %1 in your browser</source>
-            <translation>Could not open the link. Open %1 in your browser</translation>
-        </message>
-        <message>
-            <source>Current version: %1</source>
-            <translation>Current version: %1</translation>
-        </message>
-        <message>
-            <source>Details</source>
-            <translation>Details</translation>
-        </message>
-        <message>
-            <source>Discussion and support · group no. %1</source>
-            <translation>Discussion and support · group no. %1</translation>
-        </message>
-        <message>
-            <source>Download</source>
-            <translation>Download</translation>
-        </message>
-        <message>
-            <source>Download update</source>
-            <translation>Download update</translation>
-        </message>
-        <message>
-            <source>Downloading %1 of %2 MB</source>
-            <translation>Downloading %1 of %2 MB</translation>
-        </message>
-        <message>
-            <source>Downloading update…</source>
-            <translation>Downloading update…</translation>
-        </message>
-        <message>
-            <source>Downloading…</source>
-            <translation>Downloading…</translation>
-        </message>
-        <message>
-            <source>Feedback</source>
-            <translation>Feedback</translation>
-        </message>
-        <message>
-            <source>Free and open-source software. Distributed without any warranty</source>
-            <translation>Free and open-source software. Distributed without any warranty</translation>
-        </message>
-        <message>
-            <source>GNU General Public License v3.0 or later</source>
-            <translation>GNU General Public License v3.0 or later</translation>
-        </message>
-        <message>
-            <source>GitHub</source>
-            <translation>GitHub</translation>
-        </message>
-        <message>
-            <source>Microsoft Store</source>
-            <translation>Microsoft Store</translation>
-        </message>
-        <message>
-            <source>Official website</source>
-            <translation>Official website</translation>
-        </message>
-        <message>
-            <source>Open Microsoft Store</source>
-            <translation>Open Microsoft Store</translation>
-        </message>
-        <message>
-            <source>Preparing to restart and update…</source>
-            <translation>Preparing to restart and update…</translation>
-        </message>
-        <message>
-            <source>Preview</source>
-            <translation>Preview</translation>
-        </message>
-        <message>
-            <source>Privacy policy</source>
-            <translation>Privacy policy</translation>
-        </message>
-        <message>
-            <source>QQ group 4</source>
-            <translation>QQ group 4</translation>
-        </message>
-        <message>
-            <source>Ready to install %1</source>
-            <translation>Ready to install %1</translation>
-        </message>
-        <message>
-            <source>Restart</source>
-            <translation>Restart</translation>
-        </message>
-        <message>
-            <source>Restart and update</source>
-            <translation>Restart and update</translation>
-        </message>
-        <message>
-            <source>Snow Shot logo</source>
-            <translation>Snow Shot logo</translation>
-        </message>
-        <message>
-            <source>Software updates</source>
-            <translation>Software updates</translation>
-        </message>
-        <message>
-            <source>Unavailable</source>
-            <translation>Unavailable</translation>
-        </message>
-        <message>
-            <source>Update %1 is ready. It will install after you quit and be available on your next launch</source>
-            <translation>Update %1 is ready. It will install after you quit and be available on your next launch</translation>
-        </message>
-        <message>
-            <source>Update %1 will install when you quit</source>
-            <translation>Update %1 will install when you quit</translation>
-        </message>
-        <message>
-            <source>Update available: %1</source>
-            <translation>Update available: %1</translation>
-        </message>
-        <message>
-            <source>Update download progress</source>
-            <translation>Update download progress</translation>
-        </message>
-        <message>
-            <source>Update failed</source>
-            <translation>Update failed</translation>
-        </message>
-        <message>
-            <source>Updates are managed by Microsoft Store</source>
-            <translation>Updates are managed by Microsoft Store</translation>
-        </message>
-        <message>
-            <source>User agreement</source>
-            <translation>User agreement</translation>
-        </message>
-        <message>
-            <source>Verifying update…</source>
-            <translation>Verifying update…</translation>
-        </message>
-        <message>
-            <source>Version</source>
-            <translation>Version</translation>
-        </message>
-        <message>
-            <source>View update details</source>
-            <translation>View update details</translation>
-        </message>
-        <message>
-            <source>You are up to date</source>
-            <translation>You are up to date</translation>
-        </message>
-    </context>
-    <context>
         <name>ApplicationRestart</name>
         <message>
             <source>Another restart operation is in progress</source>
@@ -284,6 +65,241 @@
         <message>
             <source>Thinking…</source>
             <translation>Thinking…</translation>
+        </message>
+    </context>
+    <context>
+        <name>CodexShotComposer</name>
+        <message>
+            <source>AI tool · %1</source>
+            <translation>AI tool · %1</translation>
+        </message>
+        <message>
+            <source>Allow Codex Shot in Accessibility to send to Antigravity</source>
+            <translation>Allow Codex Shot in Accessibility to send to Antigravity</translation>
+        </message>
+        <message>
+            <source>Antigravity has a draft or a task in progress</source>
+            <translation>Antigravity has a draft or a task in progress</translation>
+        </message>
+        <message>
+            <source>Automatic · %1</source>
+            <translation>Automatic · %1</translation>
+        </message>
+        <message>
+            <source>Cannot connect to %1</source>
+            <translation>Cannot connect to %1</translation>
+        </message>
+        <message>
+            <source>Cannot safely restore the clipboard. Copy plain text and try again</source>
+            <translation>Cannot safely restore the clipboard. Copy plain text and try again</translation>
+        </message>
+        <message>
+            <source>Check the draft in Antigravity. Nothing was submitted</source>
+            <translation>Check the draft in Antigravity. Nothing was submitted</translation>
+        </message>
+        <message>
+            <source>Check the request in Codex</source>
+            <translation>Check the request in Codex</translation>
+        </message>
+        <message>
+            <source>Choose AI tool</source>
+            <translation>Choose AI tool</translation>
+        </message>
+        <message>
+            <source>Choose again</source>
+            <translation>Choose again</translation>
+        </message>
+        <message>
+            <source>Codex took too long to respond</source>
+            <translation>Codex took too long to respond</translation>
+        </message>
+        <message>
+            <source>Collapse input</source>
+            <translation>Collapse input</translation>
+        </message>
+        <message>
+            <source>Conversation unavailable. Choose another destination</source>
+            <translation>Conversation unavailable. Choose another destination</translation>
+        </message>
+        <message>
+            <source>Conversation · %1</source>
+            <translation>Conversation · %1</translation>
+        </message>
+        <message>
+            <source>Could not create a folder for this conversation</source>
+            <translation>Could not create a folder for this conversation</translation>
+        </message>
+        <message>
+            <source>Could not export this selection. Try again</source>
+            <translation>Could not export this selection. Try again</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>Default</translation>
+        </message>
+        <message>
+            <source>Delivery unconfirmed. Check the conversation before resending</source>
+            <translation>Delivery unconfirmed. Check the conversation before resending</translation>
+        </message>
+        <message>
+            <source>Destinations</source>
+            <translation>Destinations</translation>
+        </message>
+        <message>
+            <source>Enter to send, Shift+Enter for a new line</source>
+            <translation>Enter to send, Shift+Enter for a new line</translation>
+        </message>
+        <message>
+            <source>From %1</source>
+            <translation>From %1</translation>
+        </message>
+        <message>
+            <source>General conversation</source>
+            <translation>General conversation</translation>
+        </message>
+        <message>
+            <source>Hide source</source>
+            <translation>Hide source</translation>
+        </message>
+        <message>
+            <source>Image exceeds 20 MB. Select a smaller area</source>
+            <translation>Image exceeds 20 MB. Select a smaller area</translation>
+        </message>
+        <message>
+            <source>Install Codex or Antigravity to send screenshots</source>
+            <translation>Install Codex or Antigravity to send screenshots</translation>
+        </message>
+        <message>
+            <source>Instructions for %1</source>
+            <translation>Instructions for %1</translation>
+        </message>
+        <message>
+            <source>Loading conversations…</source>
+            <translation>Loading conversations…</translation>
+        </message>
+        <message>
+            <source>Loading projects…</source>
+            <translation>Loading projects…</translation>
+        </message>
+        <message>
+            <source>New conversation</source>
+            <translation>New conversation</translation>
+        </message>
+        <message>
+            <source>No matches</source>
+            <translation>No matches</translation>
+        </message>
+        <message>
+            <source>No previous conversations in this project</source>
+            <translation>No previous conversations in this project</translation>
+        </message>
+        <message>
+            <source>No previous conversations without a project</source>
+            <translation>No previous conversations without a project</translation>
+        </message>
+        <message>
+            <source>No project</source>
+            <translation>No project</translation>
+        </message>
+        <message>
+            <source>Open Codex</source>
+            <translation>Open Codex</translation>
+        </message>
+        <message>
+            <source>Open conversation</source>
+            <translation>Open conversation</translation>
+        </message>
+        <message>
+            <source>Open one Antigravity window with the message input visible</source>
+            <translation>Open one Antigravity window with the message input visible</translation>
+        </message>
+        <message>
+            <source>Open settings</source>
+            <translation>Open settings</translation>
+        </message>
+        <message>
+            <source>Open the Codex desktop app and check its CLI</source>
+            <translation>Open the Codex desktop app and check its CLI</translation>
+        </message>
+        <message>
+            <source>Project · %1</source>
+            <translation>Project · %1</translation>
+        </message>
+        <message>
+            <source>Queued. Open Codex to start the task</source>
+            <translation>Queued. Open Codex to start the task</translation>
+        </message>
+        <message>
+            <source>Retry</source>
+            <translation>Retry</translation>
+        </message>
+        <message>
+            <source>Screenshot source: %1</source>
+            <translation>Screenshot source: %1</translation>
+        </message>
+        <message>
+            <source>Search conversations</source>
+            <translation>Search conversations</translation>
+        </message>
+        <message>
+            <source>Search projects or folders</source>
+            <translation>Search projects or folders</translation>
+        </message>
+        <message>
+            <source>Search source apps</source>
+            <translation>Search source apps</translation>
+        </message>
+        <message>
+            <source>Select project</source>
+            <translation>Select project</translation>
+        </message>
+        <message>
+            <source>Select this project in Antigravity and try again</source>
+            <translation>Select this project in Antigravity and try again</translation>
+        </message>
+        <message>
+            <source>Send to %1</source>
+            <translation>Send to %1</translation>
+        </message>
+        <message>
+            <source>Send to %1 (Enter)</source>
+            <translation>Send to %1 (Enter)</translation>
+        </message>
+        <message>
+            <source>Sending to %1…</source>
+            <translation>Sending to %1…</translation>
+        </message>
+        <message>
+            <source>Sent to %1</source>
+            <translation>Sent to %1</translation>
+        </message>
+        <message>
+            <source>Sent to %1  ·  Open conversation</source>
+            <translation>Sent to %1  ·  Open conversation</translation>
+        </message>
+        <message>
+            <source>Show input</source>
+            <translation>Show input</translation>
+        </message>
+        <message>
+            <source>Source hidden</source>
+            <translation>Source hidden</translation>
+        </message>
+        <message>
+            <source>This project has changed. Choose it again</source>
+            <translation>This project has changed. Choose it again</translation>
+        </message>
+        <message>
+            <source>Unknown source</source>
+            <translation>Unknown source</translation>
+        </message>
+        <message>
+            <source>View draft</source>
+            <translation>View draft</translation>
+        </message>
+        <message>
+            <source>What should %1 do with this screenshot?</source>
+            <translation>What should %1 do with this screenshot?</translation>
         </message>
     </context>
     <context>
@@ -383,12 +399,12 @@
     <context>
         <name>EditionMetadata</name>
         <message>
-            <source>Snow Shot</source>
-            <translation>Snow Shot</translation>
+            <source>Codex Shot</source>
+            <translation>Codex Shot</translation>
         </message>
         <message>
-            <source>Snow Shot Mini</source>
-            <translation>Snow Shot Mini</translation>
+            <source>Codex Shot Mini</source>
+            <translation>Codex Shot Mini</translation>
         </message>
     </context>
     <context>
@@ -633,6 +649,89 @@
         </message>
     </context>
     <context>
+        <name>ShotSettingsPage</name>
+        <message>
+            <source>App permissions</source>
+            <translation>App permissions</translation>
+        </message>
+        <message>
+            <source>Capture, annotate and send a selection to your AI tool.</source>
+            <translation>Capture, annotate and send a selection to your AI tool.</translation>
+        </message>
+        <message>
+            <source>Default</source>
+            <translation>Default</translation>
+        </message>
+        <message>
+            <source>Default AI tool</source>
+            <translation>Default AI tool</translation>
+        </message>
+        <message>
+            <source>Each capture starts here. Switch tools in the capture bar for a single send.</source>
+            <translation>Each capture starts here. Switch tools in the capture bar for a single send.</translation>
+        </message>
+        <message>
+            <source>GPL-3.0-or-later · Includes third-party components under their respective licenses.</source>
+            <translation>GPL-3.0-or-later · Includes third-party components under their respective licenses.</translation>
+        </message>
+        <message>
+            <source>In use</source>
+            <translation>In use</translation>
+        </message>
+        <message>
+            <source>Include the app name and identifier with the screenshot. Change or hide them before sending.</source>
+            <translation>Include the app name and identifier with the screenshot. Change or hide them before sending.</translation>
+        </message>
+        <message>
+            <source>Include the source app</source>
+            <translation>Include the source app</translation>
+        </message>
+        <message>
+            <source>Install Codex or Antigravity. Local screenshot tools are always available.</source>
+            <translation>Install Codex or Antigravity. Local screenshot tools are always available.</translation>
+        </message>
+        <message>
+            <source>Installed</source>
+            <translation>Installed</translation>
+        </message>
+        <message>
+            <source>Keyboard shortcuts</source>
+            <translation>Keyboard shortcuts</translation>
+        </message>
+        <message>
+            <source>Licenses and credits</source>
+            <translation>Licenses and credits</translation>
+        </message>
+        <message>
+            <source>Not installed</source>
+            <translation>Not installed</translation>
+        </message>
+        <message>
+            <source>Only %1 was found. Install the other app to switch when capturing.</source>
+            <translation>Only %1 was found. Install the other app to switch when capturing.</translation>
+        </message>
+        <message>
+            <source>Open source</source>
+            <translation>Open source</translation>
+        </message>
+        <message>
+            <source>Scan again</source>
+            <translation>Scan again</translation>
+        </message>
+        <message>
+            <source>Start capture</source>
+            <translation>Start capture</translation>
+        </message>
+        <message>
+            <source>Start capture    %1</source>
+            <translation>Start capture    %1</translation>
+        </message>
+        <message>
+            <source>Version %1</source>
+            <translation>Version %1</translation>
+        </message>
+    </context>
+    <context>
         <name>SidebarWidget</name>
         <message>
             <source>Collapse navigation</source>
@@ -734,18 +833,6 @@
             <translation>No translation services are available</translation>
         </message>
         <message>
-            <source>Paid calls are paused because your account has an outstanding balance. Settle the balance in Account to continue</source>
-            <translation>Paid calls are paused because your account has an outstanding balance. Settle the balance in Account to continue</translation>
-        </message>
-        <message>
-            <source>Sign in to your Snow Shot account to use Expert Model</source>
-            <translation>Sign in to your Snow Shot account to use Expert Model</translation>
-        </message>
-        <message>
-            <source>Sign in to your Snow Shot account to use this service</source>
-            <translation>Sign in to your Snow Shot account to use this service</translation>
-        </message>
-        <message>
             <source>Table recognition failed</source>
             <translation>Table recognition failed</translation>
         </message>
@@ -814,12 +901,12 @@
             <translation>The translation response is too large</translation>
         </message>
         <message>
-            <source>This request requires payment. Check your balance in Account</source>
-            <translation>This request requires payment. Check your balance in Account</translation>
-        </message>
-        <message>
             <source>This service does not support the selected language combination</source>
             <translation>This service does not support the selected language combination</translation>
+        </message>
+        <message>
+            <source>This service is unavailable. Choose another provider in settings</source>
+            <translation>This service is unavailable. Choose another provider in settings</translation>
         </message>
         <message>
             <source>Translation failed</source>
@@ -840,26 +927,6 @@
         <message>
             <source>Translation stream ended unexpectedly</source>
             <translation>Translation stream ended unexpectedly</translation>
-        </message>
-        <message>
-            <source>Your Snow Shot session is no longer valid. Sign in again</source>
-            <translation>Your Snow Shot session is no longer valid. Sign in again</translation>
-        </message>
-        <message>
-            <source>Your available credits cannot cover this request. Purchase credits in Account</source>
-            <translation>Your available credits cannot cover this request. Purchase credits in Account</translation>
-        </message>
-        <message>
-            <source>Your credits are reserved by other calls that are still running. Wait for them to finish and try again</source>
-            <translation>Your credits are reserved by other calls that are still running. Wait for them to finish and try again</translation>
-        </message>
-        <message>
-            <source>Your credits cannot cover this Expert Model request. Purchase credits from Account to continue</source>
-            <translation>Your credits cannot cover this Expert Model request. Purchase credits from Account to continue</translation>
-        </message>
-        <message>
-            <source>Your daily free allowance is exhausted. Try again after it resets</source>
-            <translation>Your daily free allowance is exhausted. Try again after it resets</translation>
         </message>
     </context>
     <context>
@@ -911,8 +978,12 @@
             <translation>An update is ready. Open About to restart and update %1</translation>
         </message>
         <message>
-            <source>An update is ready. Open About to restart and update Snow Shot</source>
-            <translation>An update is ready. Open About to restart and update Snow Shot</translation>
+            <source>An update is ready. Open About to restart and update Codex Shot</source>
+            <translation>An update is ready. Open About to restart and update Codex Shot</translation>
+        </message>
+        <message>
+            <source>Codex Shot %1 is available. Open About for update options</source>
+            <translation>Codex Shot %1 is available. Open About for update options</translation>
         </message>
         <message>
             <source>Could not pin selected files to screen</source>
@@ -929,10 +1000,6 @@
         <message>
             <source>Restart failed</source>
             <translation>Restart failed</translation>
-        </message>
-        <message>
-            <source>Snow Shot %1 is available. Open About for update options</source>
-            <translation>Snow Shot %1 is available. Open About for update options</translation>
         </message>
         <message>
             <source>The selected file path is invalid</source>

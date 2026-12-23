@@ -1,4 +1,5 @@
 #include "snow_shot/presentation/screenshotimagefileservice.h"
+#include "snow_shot/storage/configurationschema.h"
 #include "../src/presentation/services/screenshotexportfiletransfer_p.h"
 #include "export_permissions_test_support.h"
 
@@ -85,15 +86,15 @@ void namingAndFormatSelection() {
 
     const QDateTime timestamp(QDate(2026, 8, 14), QTime(9, 7, 6), QTimeZone::UTC);
     require(ScreenshotImageFileService::suggestedBaseName(timestamp) ==
-                QStringLiteral("SnowShot_2026-08-14_09-07-06"),
+                QStringLiteral("CodexShot_2026-08-14_09-07-06"),
             "automatic screenshot names must use the documented timestamp format");
     require(ScreenshotImageFileService::suggestedBaseName(
                 QStringLiteral("Capture_{yyyyMMdd}_{HHmmss}_{zzz}"), timestamp) ==
                 QStringLiteral("Capture_20260814_090706_000"),
             "filename formats must expand arbitrary date-time patterns inside braces");
     require(ScreenshotImageFileService::suggestedBaseName(
-                QStringLiteral("SnowShot_{YYYY-MM-DD_HH-mm-ss}"), timestamp) ==
-                QStringLiteral("SnowShot_2026-08-14_09-07-06"),
+                QStringLiteral("CodexShot_{YYYY-MM-DD_HH-mm-ss}"), timestamp) ==
+                QStringLiteral("CodexShot_2026-08-14_09-07-06"),
             "documented uppercase date tokens must map to Qt date-time fields");
     require(ScreenshotImageFileService::extension(ScreenshotImageFileFormat::Jpeg) ==
                 QStringLiteral("jpg"),
@@ -769,6 +770,20 @@ void encodedFilesPublishAtomically() {
 
 int main(int argc, char** argv) {
     QGuiApplication application(argc, argv);
+    using snow_shot::storage::ConfigurationSchema;
+    const auto video = QStringLiteral("screen_recording/video_filename_format");
+    const auto image = QStringLiteral("screenshot/auto_save_filename_format");
+    const auto manual = QStringLiteral("screenshot/manual_save_filename_format");
+    const auto custom = QStringLiteral("Project_{yyyyMMdd}");
+    const auto migrated = ConfigurationSchema::migrateLegacyValues(
+        {{video, QStringLiteral("SnowShot_Video_{YYYY-MM-DD_HH-mm-ss}")},
+         {image, QStringLiteral("SnowShot_{YYYY-MM-DD_HH-mm-ss}")},
+         {manual, custom}});
+    require(migrated.value(video) == QStringLiteral("CodexShot_Video_{YYYY-MM-DD_HH-mm-ss}") &&
+                migrated.value(image) == QStringLiteral("CodexShot_{YYYY-MM-DD_HH-mm-ss}") &&
+                migrated.value(manual) == custom &&
+                ConfigurationSchema::migrateLegacyValues(migrated) == migrated,
+            "upgrade only factory names and keep user patterns");
     try {
         namingAndFormatSelection();
         tiffNamesCompressionAndAtomicStaging();

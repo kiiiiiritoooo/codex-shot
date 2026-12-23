@@ -245,9 +245,10 @@ StorageResult validateContents(const StorageDirectoryPaths& paths, const QString
             (child.isDir() && path == deviceState))
             continue;
         return StorageResult::failure(
-            message(QT_TRANSLATE_NOOP("StorageDirectoryChange",
-                                      "The default directory already contains %1. Snow Shot cannot "
-                                      "merge existing data"))
+            message(
+                QT_TRANSLATE_NOOP("StorageDirectoryChange",
+                                  "The default directory already contains %1. Codex Shot cannot "
+                                  "merge existing data"))
                 .arg(child.fileName()));
     }
     return StorageResult::ok();

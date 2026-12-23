@@ -56,8 +56,8 @@ namespace outlined_icons = adqt::icons::antd::outlined;
 
 const QHash<QString, QString>& bundledIconResources() {
     static const QHash<QString, QString> resources{
-        {QStringLiteral("default"),
-         QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-default.png")},
+        {QStringLiteral("default"), QStringLiteral(":/snow-shot/app-icons/codex-shot-tray.png")},
+#ifndef Q_OS_MACOS
         {QStringLiteral("light"), QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-light.png")},
         {QStringLiteral("dark"), QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-dark.png")},
         {QStringLiteral("snow-default"),
@@ -66,6 +66,7 @@ const QHash<QString, QString>& bundledIconResources() {
          QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-snow-light.png")},
         {QStringLiteral("snow-dark"),
          QStringLiteral(":/snow-shot/app-icons/snow-shot-tray-snow-dark.png")},
+#endif
     };
     return resources;
 }
@@ -419,8 +420,7 @@ class SystemTrayController::Impl {
         }
         q.setObjectName(QStringLiteral("systemTrayController"));
         trayIcon->setObjectName(QStringLiteral("snowShotSystemTrayIcon"));
-        trayIcon->setToolTip(app::edition::isMini ? app::edition::productName()
-                                                  : QStringLiteral("SnowShot"));
+        trayIcon->setToolTip(app::edition::productName());
 #ifdef Q_OS_MACOS
         notifications = std::make_unique<platform::macos::SystemNotificationService>(&q);
         using NotificationService = platform::macos::SystemNotificationService;
@@ -771,8 +771,7 @@ class SystemTrayController::Impl {
     }
 
     void retranslateUi() {
-        if (app::edition::isMini)
-            trayIcon->setToolTip(app::edition::productName());
+        trayIcon->setToolTip(app::edition::productName());
         for (const settings::SettingsTrayMenuGroupDefinition& group : groups) {
             for (const settings::SettingsTrayMenuOptionDefinition& option : group.options) {
                 if (QAction* action = actions.value(option.id)) {

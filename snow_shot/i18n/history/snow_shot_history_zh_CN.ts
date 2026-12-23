@@ -219,8 +219,8 @@
             <translation>%1 像素</translation>
         </message>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 自动化”中允许 Snow Shot 访问访达，然后重试</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 自动化”中允许 Codex Shot 访问访达，然后重试</translation>
         </message>
         <message>
             <source>Choose a strip that does not cross a brush mosaic or a rotated mosaic</source>
@@ -486,8 +486,8 @@
     <context>
         <name>ImageSplitWindow</name>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 自动化”中允许 Snow Shot 访问访达，然后重试</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 自动化”中允许 Codex Shot 访问访达，然后重试</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1375,8 +1375,8 @@
             <translation>将从此图像拼接中移除全部图像</translation>
         </message>
         <message>
-            <source>Allow Snow Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
-            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 自动化”中允许 Snow Shot 访问访达，然后重试</translation>
+            <source>Allow Codex Shot to access Finder in System Settings &gt; Privacy &amp; Security &gt; Automation, then try again</source>
+            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 自动化”中允许 Codex Shot 访问访达，然后重试</translation>
         </message>
         <message>
             <source>Cancel</source>
@@ -1781,7 +1781,7 @@ Files:
         </message>
         <message>
             <source>Pin to screen management</source>
-            <translation>固定到屏幕管理</translation>
+            <translation>贴图管理</translation>
         </message>
         <message>
             <source>Pinned images and text will appear here</source>

@@ -751,6 +751,10 @@
             <translation>Изображение</translation>
         </message>
         <message>
+            <source>Image analysis</source>
+            <translation>Анализ изображения</translation>
+        </message>
+        <message>
             <source>Image editing</source>
             <translation>Редактирование изображения</translation>
         </message>
@@ -1337,10 +1341,6 @@
         <message>
             <source>Smooth movement</source>
             <translation>Плавное движение</translation>
-        </message>
-        <message>
-            <source>Snow Shot visual understanding</source>
-            <translation>Визуальное понимание Snow Shot</translation>
         </message>
         <message>
             <source>Solid arrow line</source>

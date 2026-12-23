@@ -1,146 +1,108 @@
 <div align="center">
-  <a href="https://snowshot.top">
-    <img src="docs/images/readme/snow-shot-poster-en.svg" width="100%" alt="Snow Shot's main window and tools for screenshot annotation, pinning content to the screen, text recognition, and screen recording">
-  </a>
-
-  <p>
-    Snow Shot is a free, open-source screenshot and screen recording tool for Windows and macOS.
-    Take scrolling screenshots, annotate images, extract text, and pin content above other windows.
-  </p>
-
-  <p>
-    <a href="https://snowshot.top"><strong>Website</strong></a> ·
-    <a href="https://github.com/mg-chao/snow-shot/releases"><strong>Download</strong></a> ·
-    <a href="https://github.com/mg-chao/snow-shot/issues">Report an issue</a> ·
-    English · <a href="README.zh-CN.md">简体中文</a>
-  </p>
-
-  <p>
-    <a href="https://github.com/mg-chao/snow-shot/releases"><img src="https://img.shields.io/github/v/release/mg-chao/snow-shot?style=flat-square&amp;color=9254DE&amp;logo=github&amp;label=release" alt="Latest release"></a>
-    <a href="https://github.com/mg-chao/snow-shot/releases"><img src="https://img.shields.io/github/downloads/mg-chao/snow-shot/total?style=flat-square&amp;color=1677FF&amp;label=downloads" alt="Total GitHub release downloads"></a>
-    <a href="https://github.com/mg-chao/snow-shot/stargazers"><img src="https://img.shields.io/github/stars/mg-chao/snow-shot?style=flat-square&amp;color=B88718&amp;label=stars" alt="GitHub stars"></a>
-    <a href="https://github.com/mg-chao/snow-shot/commits"><img src="https://img.shields.io/github/last-commit/mg-chao/snow-shot?style=flat-square&amp;color=389E8D&amp;label=last%20commit" alt="Latest commit"></a>
-    <a href="snow_shot/COPYRIGHT"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-81B950?style=flat-square" alt="GPL-3.0-or-later license"></a>
-  </p>
+  <img src="snow_shot/resources/app-icon.svg" alt="Codex Shot 图标" width="88" height="88">
+  <h1>Codex Shot</h1>
+  <p><strong>框选屏幕，写下需求，把带标注的截图直接发到 Codex 或 Antigravity。</strong></p>
+  <p>macOS 15+ · Apple 芯片 · <a href="LICENSE">GPL-3.0-or-later</a></p>
+  <p>简体中文 · <a href="README.en.md">English</a> · <a href="CODEX-SHOT.md">使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">下载源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
 </div>
 
-## ✨ Features
+**Codex Shot 基于 [Snow Shot](https://github.com/mg-chao/snow-shot) 二次开发**，从 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 分支而来。感谢原作者 [mg-chao](https://github.com/mg-chao) 和所有上游贡献者。此项目独立维护，与 Snow Shot、OpenAI 和 Google 均无官方隶属关系。
 
-- 📸 **Capture what matters.** Select a region, capture the focused window or current monitor, set a delay, or take a scrolling screenshot.
-- ✏️ **Make your point.** Add arrows, shapes, text, numbered steps, highlights, blur, and more. Edit existing images with the same drawing tools.
-- 📌 **Keep references close.** Pin images and clipboard content above other windows, then organize and restore your pins.
-- 🔎 **Turn pixels into text.** Extract text with local OCR and read QR codes. Optional online services add translation, table recognition, and AI conversion.
-- 🎬 **Show how it works.** Record your screen, include system or microphone audio, and export video or GIF, APNG, and WebP animations.
-- 🧩 **Finish the picture.** Stitch images, split them into pieces, or sketch on a full-screen canvas.
-- 🎨 **Make it yours.** Customize shortcuts, toolbars, themes, and export preferences. Use the interface in English, Simplified Chinese, or Traditional Chinese.
-- 🔌 **Connect your workflow.** Enable MCP integration to let a compatible AI client use supported Snow Shot tools.
+![框选并标注图片后，直接在工具栏下输入需求，选择来源、工具、项目和会话](docs/codex-shot/capture.png)
 
-<a id="download"></a>
+## 从一张截图开始
 
-## 📦 Download and install
+假设你在检查界面，发现两个按钮挤在一起。按 **⌥⌘1** 框出问题，画个箭头，在选区下方输入「调整这两个按钮的间距，窄屏下也别换行」。选择对应项目，按 **回车**。图片和文字会一起进入目标会话，后续进度和授权请求在目标工具里查看。
 
-[![WinGet](https://img.shields.io/badge/WinGet-0078D4?style=flat-square)](docs/snow-shot-releases.md#winget)
-[![Scoop](https://img.shields.io/badge/Scoop-2E8B57?style=flat-square)](docs/snow-shot-releases.md#scoop)
-[![Homebrew](https://img.shields.io/badge/Homebrew-B88718?style=flat-square&logo=homebrew&logoColor=white)](docs-macos-build.md#homebrew-installation)
-
-Get Snow Shot from [GitHub Releases](https://github.com/mg-chao/snow-shot/releases).
-Choose a package for your operating system and processor.
-
-| Platform                              | Installation options |
-| ------------------------------------- | -------------------- |
-| **Windows · x64 / ARM64**             | Installer or portable ZIP. The full edition's offline installer includes the default OCR resources. |
-| **macOS 15+ · Apple Silicon / Intel** | DMG or Homebrew. Check the release for available architectures. |
+- **想随手问一句**　选择「无项目」和「新建会话」。不需要先创建目录或把截图存成文件。
+- **想接着上次的任务**　搜索项目或目录，在会话列表选择已有对话。切换项目会清除旧会话选择，保留当前截图和文字。
+- **想让 AI 知道截图来自哪里**　检查「来自」一栏。默认附带应用名称和标识符，可以改选、单次隐藏，也可以在设置中关闭。
+- **只想截图**　直接复制、保存或贴图。无需登录 Codex Shot，也无需安装任何 AI 客户端。
 
 <details>
-<summary><strong>Windows · WinGet</strong></summary>
+<summary><strong>查看截图操作示例</strong>　切换 AI、选择来源、无项目对话与续聊</summary>
 
-```powershell
-winget install --exact --id mg-chao.snow-shot --source winget
-```
+| 本次改用另一款 AI | 确认或隐藏来源 |
+| --- | --- |
+| ![在 Codex 和 Antigravity 之间切换](docs/codex-shot/capture-tools.png) | ![来源菜单](docs/codex-shot/capture-sources.png) |
+| **无项目新建** | **搜索并选择已有会话** |
+| ![无项目对话](docs/codex-shot/capture-general.png) | ![会话选择器](docs/codex-shot/capture-chats.png) |
 
-The package includes the default OCR resources. Published beta releases may also appear in the WinGet catalog.
-See [WinGet installation and updates](docs/snow-shot-releases.md#winget).
+[已选会话](docs/codex-shot/capture-existing.png) · [实际导出的标注选区](docs/codex-shot/selection.png)
+
+示例来自应用的原生离屏测试，使用合成图片、模拟来源和示例会话。发送的图片只包含导出选区和标注。
 
 </details>
 
-<details>
-<summary><strong>Windows · Scoop</strong></summary>
+## 功能一览
 
-Install the Windows x64 portable edition from the official Extras bucket.
+| 功能 | 可以做什么 |
+| --- | --- |
+| 截图 | 框选区域、截取窗口或显示器、延时截图、滚动长截图，支持调整选区 |
+| 标注与编辑 | 用箭头、形状、画笔、文字、序号、高亮和模糊突出重点，支持撤销与重做 |
+| 贴图与历史 | 把参考图固定在其他窗口上方，在贴图管理和截图历史里找回内容 |
+| 识别与图像处理 | 本地 OCR 提取文字、识别二维码、拼接或分割图片。在线翻译等可选服务需单独配置 |
+| 录屏 | 录制屏幕，按需加入系统音频、麦克风和按键或鼠标效果，导出视频或动图 |
+| 发给 AI | 自动检测客户端，设置默认工具，截图时临时切换，支持有项目或无项目、新建或续聊 |
+| 操作偏好 | 全局快捷键、工具栏和导出设置，支持简体中文、繁體中文、English、Русский |
+| 后台占用 | 按需创建工具栏和文字识别进程，空闲后释放未使用的窗口和截图缓存 |
 
-```powershell
-scoop bucket add extras
-scoop install extras/snowshot
-```
+截图、标注、录屏等能力继承自 Snow Shot。选区下的 AI 输入框、会话选择、截图来源和独立的 macOS 应用体验由本分支加入。[查看改动和许可范围](NOTICE.md)
 
-To update, quit Snow Shot and run `scoop update snowshot`. Scoop preserves your settings and history
-when you update or perform a standard uninstall.
-See [Scoop installation and updates](docs/snow-shot-releases.md#scoop).
+## 安装与第一次使用
 
-</details>
+当前 **2.0.3 发布源码**，面向 **Apple 芯片 Mac，macOS 15 及以上**。请使用下方命令构建，或下载 [包含所需子模块的源码包](https://github.com/kiiiiiritoooo/codex-shot/releases/download/v2.0.3/Codex-Shot-2.0.3-source.zip)。GitHub 自动生成的 Source code 压缩包不包含子模块内容。上游 Snow Shot 的安装包、Homebrew 和 Windows 下载渠道不包含本分支的 AI 功能。
 
-<details>
-<summary><strong>macOS · Homebrew</strong></summary>
+1. 将自行构建的 `Codex Shot.app` 放进「应用程序」并打开。按需在「系统设置 → 隐私与安全性」中授权。
+2. 在「发送到 AI」选择默认工具。只安装一款时会自动使用它。需要发送时，请先登录目标桌面客户端。
+3. 按 **⌥⌘1** 或点击「开始截图」。可在「全局快捷键」修改组合键。**回车**发送，**Shift + 回车**换行，**Esc** 返回或取消。中文输入法确认候选词不会发送。
+
+<img src="docs/codex-shot/settings.png" alt="默认 AI 工具、重新检测和附带截图来源的设置页" width="740">
+
+### 权限与数据
+
+| 权限 | 何时需要 |
+| --- | --- |
+| 屏幕与系统音频录制 | 截图或录屏 |
+| 辅助功能 | 使用 Antigravity 桌面界面发送图文 |
+| 输入监控 | 全局鼠标手势，或录屏时显示按键、点击、滚动和轨迹 |
+| 麦克风 | 录制麦克风声音 |
+
+**发送前请核对选区和目标。** 发送内容包括导出的 PNG（含标注，最大 20 MiB）、输入文字和可选的应用来源。来源不会附带窗口标题、聊天记录或文件。画面中已出现的文字仍会随图片发送。目标 AI 是否能访问原应用、消息或附件，取决于它的工具与权限。
+
+| 目标 | 发送方式与限制 |
+| --- | --- |
+| Codex | 通过本机 CLI 与桌面队列提交，不占用剪贴板。发送前复核项目和会话。需要兼容的桌面端与 CLI |
+| Antigravity | 使用 macOS 辅助功能和目标应用的粘贴菜单，会短暂使用剪贴板并尝试恢复。按 2.41.0 英文界面验证，建议只开一个主窗口 |
+
+两条路径都无需在 Codex Shot 中填写 API 密钥或启用 MCP。目标工具可能把内容发送到其在线服务并使用你的额度。若发送状态不明，请先检查目标会话，避免重复提交。[详细数据流、代理与故障处理](CODEX-SHOT.md)
+
+## 从源码构建
+
+先准备 macOS 15+ SDK、Xcode 和 Metal 工具、Rust 1.97.1、Python 3.12、CMake 4.2+、Ninja、pkg-config 和 Git。首次构建会下载依赖并构建静态 Qt 6.12.0。仅有 Command Line Tools 时请先看[构建指南](CODEX-SHOT.md#构建应用)。
 
 ```sh
-brew update
-brew install --cask mg-chao/tap/snow-shot
+git clone https://github.com/kiiiiiritoooo/codex-shot.git
+cd codex-shot
+git submodule update --init --recursive -- snow-crates/crates/simd-paddle-ocr-rs snow-draw-engine snow_draw_qt
+bash scripts/build-codex-shot.sh --capture-test
 ```
 
-To update, quit Snow Shot and run `brew upgrade --cask snow-shot`.
-
-</details>
-
-<details>
-<summary><strong>Snow Shot or Snow Shot Mini?</strong></summary>
-
-**Snow Shot** includes the full toolkit. **Snow Shot Mini** keeps capture, annotation,
-pinning, recording, and manual text recognition, with OCR models downloaded on demand.
-Mini omits QR, table, Markdown, HTML, LaTeX, translation, Extended Features, and API Configuration.
-
-Mini is available for Windows and Apple Silicon Macs. Its text-recognition toolbar
-button is hidden by default, and automatic recognition of pinned content is off.
-See [edition details](docs/snow-shot-releases.md#snow-shot-mini-paired-releases).
-
-</details>
-
-## 🚀 Get started
-
-1. **Set your shortcut.** In **Global shortcuts**, choose a capture action and assign a key combination.
-2. **Select and refine.** Capture a region, add annotations, or run text recognition.
-3. **Keep it moving.** Copy the result, save it, or pin it beside your work. Use screen recording when a still image is not enough.
-
-## 🛠 Development
-
-Snow Shot is built with **C++ / Qt and Rust**.
+上面的测试使用模拟接收端。使用完整源码包时，直接进入解压目录执行最后一行即可。首次在新构建机上准备本地签名后再生成应用。
 
 ```sh
-git clone --recurse-submodules https://github.com/mg-chao/snow-apps.git
-cd snow-apps
+python3.12 scripts/codex_shot_signing.py initialize
+bash scripts/build-codex-shot.sh
 ```
 
-The [development guide](docs/development.md) covers platform setup, build commands,
-focused validation, and the drawing, OCR and updater submodules. See also the [macOS](docs-macos-build.md)
-and [Windows ARM64](docs-windows-arm64-build.md) guides.
+脚本会打印输出目录。解压其中的 `Codex Shot.zip` 即可安装。请保留本机签名身份以便后续升级。自行生成的本地签名不含 Apple 公证。[签名和打包细节](CODEX-SHOT.md#管理签名)
 
-## 🤝 Contributing
+## 参与项目
 
-Found a bug? [Open an issue](https://github.com/mg-chao/snow-shot/issues) with your
-OS, Snow Shot version, and steps to reproduce it.
+- [报告问题或提出建议](https://github.com/kiiiiiritoooo/codex-shot/issues/new/choose) · [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)
+- [私下报告安全问题](SECURITY.md)　请勿公开上传私密截图、完整日志、令牌或聊天记录。
+- [应用源码](snow_shot/src/codex/) · [原生流程测试](snow_shot/tests/codex_capture_workflow_tests.cpp) · [路由与交互测试](snow_shot/tests/codex_shot_tests.cpp)
 
-Only bug-fix PRs are reviewed. For a new feature or enhancement, discuss it with the
-community first to agree on the next steps. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
-[AGENTS.md](AGENTS.md) before making changes.
+## 许可与致谢
 
-[![LINUX DO community](https://img.shields.io/badge/LINUX%20DO-Community-1677FF?style=flat-square)](https://linux.do)
-
-## 🙏 Acknowledgments
-
-Thanks to Bilibili for providing its free translation API, [Index Translate](https://index-translate.bilibili.com/).
-
-## 📄 License
-
-Snow Shot is licensed under [GPL-3.0-or-later](snow_shot/COPYRIGHT).
-Components and bundled dependencies retain their respective licenses; see the
-[repository license scope](LICENSE.md) and
-[third-party notices](snow_shot/THIRD_PARTY_NOTICES.md).
+本分支于 **2026 年 12 月 22–23 日**对 Snow Shot 1.9.3 进行修改。应用及新增集成按 [GNU GPL v3 或更高版本](LICENSE) 发布，不提供担保。原作者及第三方保留各自的版权与许可。详见[上游与修改声明](NOTICE.md)、[原始版权说明](snow_shot/COPYRIGHT)和[第三方声明](snow_shot/THIRD_PARTY_NOTICES.md)。

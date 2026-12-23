@@ -15,6 +15,9 @@
 #include "snow_shot/presentation/screenshotautofiltercontroller.h"
 #include "snow_shot/presentation/screenshotsourceimagecomposer.h"
 #include "snow_shot/presentation/screenshotcontroller.h"
+#ifdef CODEX_SHOT
+#include "../../codex/codexcapture.h"
+#endif
 #include "snow_shot/presentation/globalmousedragkeys.h"
 #include "snow_shot/presentation/imagesplitwindow.h"
 #include "snow_shot/presentation/screenshotexporttasks.h"
@@ -872,6 +875,9 @@ struct ScreenshotController::Impl final : public ScreenshotToolbarCommandSink,
     std::unique_ptr<ScreenshotCanvasColorSamplingSession> m_canvasColorSampling;
     ScreenshotCanvasColorSampler m_canvasColorSampler;
     std::unique_ptr<ScreenshotToolbarPresenter> m_toolbarPresenter;
+#ifdef CODEX_SHOT
+    std::unique_ptr<CodexShotCapture> m_codexShot;
+#endif
     std::unique_ptr<ScreenshotToolCommandWorkflow> m_toolCommandWorkflow;
     quint64 m_toolActivationGeneration = 0;
     quint64 m_queuedRecognitionRequestId = 0;
@@ -1561,6 +1567,10 @@ void ScreenshotController::Impl::createPresentationInfrastructure() {
         *m_overlayCoordinator, m_geometry, m_displaySession, *m_physicalCursor);
     m_toolbarPresenter = std::make_unique<ScreenshotToolbarPresenter>(*m_overlayCoordinator,
                                                                       m_geometry, m_displaySession);
+#ifdef CODEX_SHOT
+    m_codexShot =
+        std::make_unique<CodexShotCapture>(owner, *m_toolbarPresenter, [this] { cancelCapture(); });
+#endif
     m_selectorCoordinator = new ScreenshotSelectorCoordinator(
         &owner, {}, [this] { return smartSelectionModeForCurrentRequest(); },
         [this] { return m_intelligentSelection.smartSelectionMode(); });
@@ -4512,7 +4522,7 @@ void ScreenshotController::Impl::pinSelectedFilesToScreen(
         case Error::None:
             return;
         case Error::PermissionDenied:
-            message = owner.tr("Allow Snow Shot to access Finder in System Settings > Privacy & "
+            message = owner.tr("Allow Codex Shot to access Finder in System Settings > Privacy & "
                                "Security > Automation, then try again");
             break;
         case Error::Timeout:
@@ -4989,7 +4999,7 @@ std::shared_ptr<ScreenshotExportArtifact>
 ScreenshotController::Impl::nativeImageOutputArtifact(ScreenshotExportTasks& tasks) {
     if (activeScrollingViewport()) {
         const qreal scale = imageExportScale();
-        auto source = owner.mcpExportArtifact(1.0);
+        auto source = owner.selectionExportArtifact(1.0);
         if (scale == 1.0 || !source)
             return source;
         return scaledExport(ScreenshotExportSource::fromArtifact(std::move(source)), scale, tasks);
@@ -7170,6 +7180,10 @@ bool ScreenshotController::Impl::beginCapture(CaptureStartOptions options) {
         m_capturePreparing = false;
         scheduleCaptureAvailabilityUpdate();
     });
+#ifdef CODEX_SHOT
+    if (m_codexShot)
+        m_codexShot->prepare(!historyRecordId.isEmpty());
+#endif
 #ifdef Q_OS_MACOS
     if (m_mcpOptions.value(QStringLiteral("presentation")).toString() != QStringLiteral("silent"))
         m_sessionFocus->prepare(mode == ScreenshotCaptureWorkflow::StartMode::ExternalDrag);
@@ -7489,6 +7503,9 @@ void ScreenshotController::Impl::shutdown() {
     m_selectorWorkflow.reset();
     m_presentationServices.reset();
     m_colorPickerController.reset();
+#ifdef CODEX_SHOT
+    m_codexShot.reset();
+#endif
     m_toolbarPresenter.reset();
     m_selectionResizeWorkflow.reset();
     m_selectionExportUiServices.reset();
@@ -7612,6 +7629,26 @@ bool ScreenshotController::blocksMemoryTrimming(bool includeCaptureSuspension) c
            (state.m_scrollingCaptureController && state.m_scrollingCaptureController->active()) ||
            (state.m_screenRecordingController &&
             state.m_screenRecordingController->blocksMemoryTrimming());
+}
+
+void ScreenshotController::releaseIdleResources() {
+    auto& state = *m_impl;
+    // IdlePendingExport accepts a new capture but the previous export can
+    // still own its canvas. It will release that generation on completion.
+    if (blocksMemoryTrimming() ||
+        state.m_captureState.sessionState == ScreenshotSessionState::IdlePendingExport)
+        return;
+#ifdef CODEX_SHOT
+    if (state.m_codexShot)
+        state.m_codexShot->releaseIdleResources();
+#endif
+    if (state.m_selectionExportUiServices)
+        state.m_selectionExportUiServices->releaseSparePinnedWindow();
+    // Detach the canvases before their controls. The normal acquisition path
+    // provisions fresh display slots and a worker, even after a display change.
+    state.m_captureWorkflow->destroyDisplayPool();
+    state.m_overlayCoordinator->destroyUiResources();
+    state.m_captureWorkflow->shutdownCaptureWorker();
 }
 
 bool ScreenshotController::captureAcquisitionActive() const {
@@ -8713,7 +8750,8 @@ bool ScreenshotController::mcpApplyAnnotations(const QByteArray& payload, QJsonO
     emit mcpCanvasChanged();
     return true;
 }
-std::shared_ptr<ScreenshotExportArtifact> ScreenshotController::mcpExportArtifact(qreal scale) {
+std::shared_ptr<ScreenshotExportArtifact>
+ScreenshotController::selectionExportArtifact(qreal scale) {
     Q_ASSERT(QThread::currentThread() == thread());
     if (!m_impl->m_selection.hasPixelSelection() || !m_impl->ensureExportFeature())
         return {};

@@ -2,356 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en_US">
     <context>
-        <name>AccountPageWidget</name>
-        <message>
-            <source>3–32 letters, numbers, _, . or -</source>
-            <translation>3–32 个字母、数字、_、. 或 -</translation>
-        </message>
-        <message>
-            <source>8–16 characters</source>
-            <translation>8–16 个字符</translation>
-        </message>
-        <message>
-            <source>Account</source>
-            <translation>账号</translation>
-        </message>
-        <message>
-            <source>Account linked</source>
-            <translation>账号已绑定</translation>
-        </message>
-        <message>
-            <source>Account transactions</source>
-            <translation>账号明细</translation>
-        </message>
-        <message>
-            <source>Activate %1</source>
-            <translation>激活 %1</translation>
-        </message>
-        <message>
-            <source>Already have an account? Sign in</source>
-            <translation>已有账号？登录</translation>
-        </message>
-        <message>
-            <source>Available credits</source>
-            <translation>可用积分</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>取消</translation>
-        </message>
-        <message>
-            <source>Cancel payment</source>
-            <translation>取消支付</translation>
-        </message>
-        <message>
-            <source>Code valid for %1:%2 · Valid until %3</source>
-            <translation>二维码剩余有效时间 %1:%2 · 有效至 %3</translation>
-        </message>
-        <message>
-            <source>Completed</source>
-            <translation>已完成</translation>
-        </message>
-        <message>
-            <source>Confirm password</source>
-            <translation>确认密码</translation>
-        </message>
-        <message>
-            <source>Confirming payment</source>
-            <translation>正在确认支付结果</translation>
-        </message>
-        <message>
-            <source>Continue</source>
-            <translation>继续</translation>
-        </message>
-        <message>
-            <source>Create an account</source>
-            <translation>注册账号</translation>
-        </message>
-        <message>
-            <source>Create your account</source>
-            <translation>注册 Snow Shot 账号</translation>
-        </message>
-        <message>
-            <source>Credits</source>
-            <translation>积分</translation>
-        </message>
-        <message>
-            <source>Date</source>
-            <translation>日期</translation>
-        </message>
-        <message>
-            <source>Dismiss</source>
-            <translation>关闭</translation>
-        </message>
-        <message>
-            <source>Failed</source>
-            <translation>失败</translation>
-        </message>
-        <message>
-            <source>Get a new QR code</source>
-            <translation>重新获取二维码</translation>
-        </message>
-        <message>
-            <source>I have read and agree to the %1 and %2</source>
-            <translation>我已阅读并同意%1和%2</translation>
-        </message>
-        <message>
-            <source>I've paid</source>
-            <translation>我已支付</translation>
-        </message>
-        <message>
-            <source>Image code</source>
-            <translation>图形验证码</translation>
-        </message>
-        <message>
-            <source>Load more</source>
-            <translation>加载更多</translation>
-        </message>
-        <message>
-            <source>Manage and view account data</source>
-            <translation>管理、查看账号数据</translation>
-        </message>
-        <message>
-            <source>No transactions yet</source>
-            <translation>暂无账号明细</translation>
-        </message>
-        <message>
-            <source>Order ID: %1</source>
-            <translation>订单号：%1</translation>
-        </message>
-        <message>
-            <source>Outstanding balance: %1</source>
-            <translation>待偿还欠款：%1</translation>
-        </message>
-        <message>
-            <source>Paid calls are paused. Your free allowance remains available. New purchases pay this balance first</source>
-            <translation>付费调用已暂停，免费额度仍可使用。后续充值将优先抵扣欠款</translation>
-        </message>
-        <message>
-            <source>Password</source>
-            <translation>密码</translation>
-        </message>
-        <message>
-            <source>Payment confirmation continues after the code's original expiry</source>
-            <translation>二维码原有效期结束后，仍会继续确认支付结果</translation>
-        </message>
-        <message>
-            <source>Payment failed or the order was closed</source>
-            <translation>支付失败或订单已关闭</translation>
-        </message>
-        <message>
-            <source>Payment received</source>
-            <translation>已确认到账</translation>
-        </message>
-        <message>
-            <source>Payment refunded</source>
-            <translation>款项已退回</translation>
-        </message>
-        <message>
-            <source>Payment status unavailable</source>
-            <translation>暂时无法查询支付状态</translation>
-        </message>
-        <message>
-            <source>Pending</source>
-            <translation>待处理</translation>
-        </message>
-        <message>
-            <source>Previous registration orders</source>
-            <translation>以前的注册订单</translation>
-        </message>
-        <message>
-            <source>Privacy policy</source>
-            <translation>隐私政策</translation>
-        </message>
-        <message>
-            <source>Processing</source>
-            <translation>处理中</translation>
-        </message>
-        <message>
-            <source>Purchase credits</source>
-            <translation>充值积分</translation>
-        </message>
-        <message>
-            <source>Purchase credits for %1</source>
-            <translation>为 %1 充值积分</translation>
-        </message>
-        <message>
-            <source>Purchases are currently unavailable. Your account and transaction records are still available</source>
-            <translation>充值暂不可用，账号信息和明细仍可查看</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>刷新</translation>
-        </message>
-        <message>
-            <source>Refresh code</source>
-            <translation>换一张</translation>
-        </message>
-        <message>
-            <source>Refund</source>
-            <translation>退款</translation>
-        </message>
-        <message>
-            <source>Register and continue</source>
-            <translation>注册并继续</translation>
-        </message>
-        <message>
-            <source>Registration image code</source>
-            <translation>注册图形验证码</translation>
-        </message>
-        <message>
-            <source>Return to registration and generate a new code. Your previous order records are retained</source>
-            <translation>请返回注册页面生成新二维码。原订单记录仍会保留</translation>
-        </message>
-        <message>
-            <source>Scan this Mini Program code with WeChat</source>
-            <translation>请用微信扫描此小程序码</translation>
-        </message>
-        <message>
-            <source>Scan with your own WeChat account. An existing temporary account will be linked and signed in automatically using these desktop credentials. Otherwise, select a package and confirm your order. The WeChat link cannot be changed</source>
-            <translation>请使用本人的微信扫码。已有临时账号将使用在电脑端填写的用户名和密码完成绑定并自动登录；否则，请选择套餐并确认购买。微信绑定后无法更换</translation>
-        </message>
-        <message>
-            <source>Sign in</source>
-            <translation>登录</translation>
-        </message>
-        <message>
-            <source>Sign in to Snow Shot</source>
-            <translation>登录 Snow Shot</translation>
-        </message>
-        <message>
-            <source>Sign in to an existing account</source>
-            <translation>登录已有账号</translation>
-        </message>
-        <message>
-            <source>Sign out</source>
-            <translation>退出登录</translation>
-        </message>
-        <message>
-            <source>Status</source>
-            <translation>状态</translation>
-        </message>
-        <message>
-            <source>The account service is unavailable</source>
-            <translation>账号服务暂不可用</translation>
-        </message>
-        <message>
-            <source>The payment result is still being checked</source>
-            <translation>仍在核实支付结果</translation>
-        </message>
-        <message>
-            <source>This purchase code has expired</source>
-            <translation>此充值二维码已过期</translation>
-        </message>
-        <message>
-            <source>Top-up</source>
-            <translation>充值</translation>
-        </message>
-        <message>
-            <source>Top-ups, usage charges, and refunds</source>
-            <translation>查看充值、使用扣费和退款记录</translation>
-        </message>
-        <message>
-            <source>Top-ups, usage charges, and refunds appear here</source>
-            <translation>充值、消费和退款记录会显示在这里</translation>
-        </message>
-        <message>
-            <source>Total top-ups: %1</source>
-            <translation>累计充值：%1</translation>
-        </message>
-        <message>
-            <source>Transaction</source>
-            <translation>交易类型</translation>
-        </message>
-        <message>
-            <source>Usage</source>
-            <translation>消费</translation>
-        </message>
-        <message>
-            <source>User agreement</source>
-            <translation>用户协议</translation>
-        </message>
-        <message>
-            <source>Username</source>
-            <translation>用户名</translation>
-        </message>
-        <message>
-            <source>View account benefits</source>
-            <translation>查看账号权益</translation>
-        </message>
-        <message>
-            <source>View your balance in the Mini Program with the WeChat account used to pay.</source>
-            <translation>请使用付款时的微信账号，在小程序中查看余额。</translation>
-        </message>
-        <message>
-            <source>Waiting for payment</source>
-            <translation>等待支付</translation>
-        </message>
-    </context>
-    <context>
-        <name>AccountSessionService</name>
-        <message>
-            <source>Complete your first payment to activate this account</source>
-            <translation>请完成首次支付以激活此账号</translation>
-        </message>
-        <message>
-            <source>Payment has not been confirmed. We will keep checking</source>
-            <translation>尚未确认到账，将继续查询支付结果</translation>
-        </message>
-        <message>
-            <source>Purchases are currently unavailable. Please try again later</source>
-            <translation>充值暂不可用，请稍后重试</translation>
-        </message>
-        <message>
-            <source>The image code is incorrect or expired. Refresh it and try again</source>
-            <translation>图形验证码错误或已过期，请更换后重试</translation>
-        </message>
-        <message>
-            <source>The passwords do not match</source>
-            <translation>两次输入的密码不一致</translation>
-        </message>
-        <message>
-            <source>The payment result needs confirmation. Your request remains reserved</source>
-            <translation>支付结果仍需核实，您的申请将继续保留</translation>
-        </message>
-        <message>
-            <source>The username or password is incorrect</source>
-            <translation>用户名或密码错误</translation>
-        </message>
-        <message>
-            <source>This purchase code has expired. Generate a new code to continue</source>
-            <translation>此充值二维码已过期，请生成新二维码后继续</translation>
-        </message>
-        <message>
-            <source>This purchase must use the WeChat account linked to your Snow Shot account</source>
-            <translation>请使用与此 Snow Shot 账号绑定的微信账号支付</translation>
-        </message>
-        <message>
-            <source>This username is already taken or temporarily reserved</source>
-            <translation>此用户名已被使用或暂时保留</translation>
-        </message>
-        <message>
-            <source>Too many requests. Wait a moment and try again</source>
-            <translation>请求过于频繁，请稍后重试</translation>
-        </message>
-        <message>
-            <source>Unable to complete the request. Check your connection and try again</source>
-            <translation>无法完成请求，请检查网络连接后重试</translation>
-        </message>
-        <message>
-            <source>Your session has expired. Sign in again</source>
-            <translation>登录状态已过期，请重新登录</translation>
-        </message>
-    </context>
-    <context>
         <name>AdministratorLaunch</name>
         <message>
             <source> Recovery failed: %1</source>
             <translation> 恢复失败：%1</translation>
         </message>
         <message>
-            <source> Settings recovery failed. Retry before closing Snow Shot</source>
-            <translation> 设置恢复失败。请在关闭 Snow Shot 前重试</translation>
+            <source> Settings recovery failed. Retry before closing Codex Shot</source>
+            <translation> 设置恢复失败。请在关闭 Codex Shot 前重试</translation>
         </message>
         <message>
             <source>Administrator authorization was declined</source>
@@ -480,8 +138,8 @@
     <context>
         <name>AutoStartRegistration</name>
         <message>
-            <source>Enable Snow Shot in Windows Settings &gt; Apps &gt; Startup</source>
-            <translation>请在 Windows 设置 &gt; 应用 &gt; 启动中启用 Snow Shot</translation>
+            <source>Enable Codex Shot in Windows Settings &gt; Apps &gt; Startup</source>
+            <translation>请在 Windows 设置 &gt; 应用 &gt; 启动中启用 Codex Shot</translation>
         </message>
         <message>
             <source>Startup is managed by your organization</source>
@@ -490,33 +148,6 @@
         <message>
             <source>Windows startup settings are unavailable</source>
             <translation>Windows 启动设置不可用</translation>
-        </message>
-    </context>
-    <context>
-        <name>CloudSettingsSyncWidget</name>
-        <message>
-            <source>Last sync: %1</source>
-            <translation>上次同步：%1</translation>
-        </message>
-        <message>
-            <source>Not synced yet</source>
-            <translation>尚未同步</translation>
-        </message>
-        <message>
-            <source>Settings</source>
-            <translation>设置</translation>
-        </message>
-        <message>
-            <source>Sign in to sync settings</source>
-            <translation>登录以同步设置</translation>
-        </message>
-        <message>
-            <source>Sync now</source>
-            <translation>立即同步</translation>
-        </message>
-        <message>
-            <source>Sync on this device</source>
-            <translation>在此设备上同步</translation>
         </message>
     </context>
     <context>
@@ -845,8 +476,8 @@
             <translation>API 密钥不能包含换行符</translation>
         </message>
         <message>
-            <source>The model name displayed in Snow Shot</source>
-            <translation>在 Snow Shot 中显示的模型名称</translation>
+            <source>The model name displayed in Codex Shot</source>
+            <translation>在 Codex Shot 中显示的模型名称</translation>
         </message>
         <message>
             <source>This model was deleted. Close this form and create a new model</source>
@@ -1072,8 +703,8 @@
             <translation>正在更改登录时启动设置</translation>
         </message>
         <message>
-            <source>Approval required. Allow Snow Shot in System Settings &gt; General &gt; Login Items</source>
-            <translation>需要批准。请在“系统设置 &gt; 通用 &gt; 登录项”中允许 Snow Shot</translation>
+            <source>Approval required. Allow Codex Shot in System Settings &gt; General &gt; Login Items</source>
+            <translation>需要批准。请在“系统设置 &gt; 通用 &gt; 登录项”中允许 Codex Shot</translation>
         </message>
         <message>
             <source>Could not change launch at login: %1</source>
@@ -1588,8 +1219,8 @@
             <translation>将此配置添加到您的 MCP 客户端，然后重启客户端以连接。使用 MCP 时请保持 %1 运行</translation>
         </message>
         <message>
-            <source>Add this configuration to your MCP client, then restart the client to connect. Keep Snow Shot running while using MCP</source>
-            <translation>将此配置添加到 MCP 客户端，然后重启客户端以连接。使用 MCP 时请保持 Snow Shot 运行</translation>
+            <source>Add this configuration to your MCP client, then restart the client to connect. Keep Codex Shot running while using MCP</source>
+            <translation>将此配置添加到 MCP 客户端，然后重启客户端以连接。使用 MCP 时请保持 Codex Shot 运行</translation>
         </message>
         <message>
             <source>Connected clients: %1</source>
@@ -1865,10 +1496,6 @@
             <translation>辅助功能</translation>
         </message>
         <message>
-            <source>Account</source>
-            <translation>账号</translation>
-        </message>
-        <message>
             <source>Accuracy first</source>
             <translation>准确优先</translation>
         </message>
@@ -1933,8 +1560,8 @@
             <translation>所有窗口</translation>
         </message>
         <message>
-            <source>Allow MCP clients running as your OS user to control Snow Shot. Snow Shot must be running</source>
-            <translation>允许以当前系统用户身份运行的 MCP 客户端控制 Snow Shot。Snow Shot 必须保持运行</translation>
+            <source>Allow MCP clients running as your OS user to control Codex Shot. Codex Shot must be running</source>
+            <translation>允许以当前系统用户身份运行的 MCP 客户端控制 Codex Shot。Codex Shot 必须保持运行</translation>
         </message>
         <message>
             <source>Allow resizing the selection from its borders while non-move tools are active</source>
@@ -2177,8 +1804,8 @@
             <translation>自动选中新创建的元素</translation>
         </message>
         <message>
-            <source>Automatically start Snow Shot in the background when you log in to your Mac</source>
-            <translation>登录 Mac 时自动在后台启动 Snow Shot</translation>
+            <source>Automatically start Codex Shot in the background when you log in to your Mac</source>
+            <translation>登录 Mac 时自动在后台启动 Codex Shot</translation>
         </message>
         <message>
             <source>Autostart</source>
@@ -2377,8 +2004,8 @@
             <translation>子元素</translation>
         </message>
         <message>
-            <source>Choose an image for Snow Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</source>
-            <translation>为 Snow Shot 自定义托盘菜单选择图像。系统原生菜单保留系统外观。清空路径可移除此皮肤</translation>
+            <source>Choose an image for Codex Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</source>
+            <translation>为 Codex Shot 自定义托盘菜单选择图像。系统原生菜单保留系统外观。清空路径可移除此皮肤</translation>
         </message>
         <message>
             <source>Choose an image for the screenshot, pin-to-screen, full-screen canvas and screen recording toolbar rows. Clear the path to remove this skin</source>
@@ -2497,8 +2124,8 @@
             <translation>选择翻译的主要目标语言</translation>
         </message>
         <message>
-            <source>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Snow Shot</source>
-            <translation>选择界面和应用工作线程的调度级别。更改将在重启 Snow Shot 后生效</translation>
+            <source>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Codex Shot</source>
+            <translation>选择界面和应用工作线程的调度级别。更改将在重启 Codex Shot 后生效</translation>
         </message>
         <message>
             <source>Choose the server for built-in online services. Application updates are not affected</source>
@@ -2569,8 +2196,8 @@
             <translation>选择保留可编辑的截图会话、仅保留最终图像或停用新历史记录</translation>
         </message>
         <message>
-            <source>Choose which file types show Snow Shot actions in File Explorer</source>
-            <translation>选择哪些文件类型显示 Snow Shot 操作</translation>
+            <source>Choose which file types show Codex Shot actions in File Explorer</source>
+            <translation>选择哪些文件类型显示 Codex Shot 操作</translation>
         </message>
         <message>
             <source>Choose which fullscreen windows trigger automatic disabling</source>
@@ -2657,12 +2284,16 @@
             <translation>已关闭窗口数量</translation>
         </message>
         <message>
-            <source>Cloud settings sync</source>
-            <translation>云端设置同步</translation>
-        </message>
-        <message>
             <source>Cloud upload</source>
             <translation>云上传</translation>
+        </message>
+        <message>
+            <source>Codex Shot</source>
+            <translation>Codex Shot</translation>
+        </message>
+        <message>
+            <source>Codex Shot server</source>
+            <translation>Codex Shot 服务器</translation>
         </message>
         <message>
             <source>Color mode</source>
@@ -2733,8 +2364,8 @@
             <translation>使用快捷键退出截图前确认</translation>
         </message>
         <message>
-            <source>Connect AI clients to Snow Shot</source>
-            <translation>将 AI 客户端连接到 Snow Shot</translation>
+            <source>Connect AI clients to Codex Shot</source>
+            <translation>将 AI 客户端连接到 Codex Shot</translation>
         </message>
         <message>
             <source>Contain</source>
@@ -2885,6 +2516,10 @@
             <translation>自定义截图工具栏</translation>
         </message>
         <message>
+            <source>Custom services</source>
+            <translation>自定义服务</translation>
+        </message>
+        <message>
             <source>Custom translation endpoints and concurrency</source>
             <translation>自定义翻译端点和并发数</translation>
         </message>
@@ -2963,6 +2598,10 @@
         <message>
             <source>Default</source>
             <translation>默认</translation>
+        </message>
+        <message>
+            <source>Default AI tool and screenshot source</source>
+            <translation>默认 AI 工具和截图来源</translation>
         </message>
         <message>
             <source>Default formatting</source>
@@ -3713,8 +3352,8 @@
             <translation>保持选区宽高一致</translation>
         </message>
         <message>
-            <source>Keep the Snow Shot save dialog open after saving to show the result</source>
-            <translation>保存后保持 Snow Shot 保存对话框打开，以显示保存结果</translation>
+            <source>Keep the Codex Shot save dialog open after saving to show the result</source>
+            <translation>保存后保持 Codex Shot 保存对话框打开，以显示保存结果</translation>
         </message>
         <message>
             <source>Keep the recognition process running to avoid startup delays. Uses memory while idle</source>
@@ -3722,11 +3361,11 @@
         </message>
         <message>
             <source>Keyboard shortcuts</source>
-            <translation>键盘快捷键</translation>
+            <translation>快捷键</translation>
         </message>
         <message>
-            <source>Keyboard shortcuts used within Snow Shot tools</source>
-            <translation>Snow Shot 工具内使用的键盘快捷键</translation>
+            <source>Keyboard shortcuts used within Codex Shot tools</source>
+            <translation>Codex Shot 工具内使用的键盘快捷键</translation>
         </message>
         <message>
             <source>Korean V5</source>
@@ -3741,12 +3380,12 @@
             <translation>语言</translation>
         </message>
         <message>
-            <source>Language detection confidence threshold</source>
-            <translation>语言检测置信度阈值</translation>
+            <source>Language and startup</source>
+            <translation>语言与启动</translation>
         </message>
         <message>
-            <source>Language, startup and updates</source>
-            <translation>语言、启动与更新</translation>
+            <source>Language detection confidence threshold</source>
+            <translation>语言检测置信度阈值</translation>
         </message>
         <message>
             <source>Last used tool</source>
@@ -3853,8 +3492,8 @@
             <translation>主界面皮肤位置</translation>
         </message>
         <message>
-            <source>Manage macOS permissions for Snow Shot</source>
-            <translation>管理 Snow Shot 的 macOS 权限</translation>
+            <source>Manage macOS permissions for Codex Shot</source>
+            <translation>管理 Codex Shot 的 macOS 权限</translation>
         </message>
         <message>
             <source>Manual</source>
@@ -3901,10 +3540,6 @@
             <translation>中型 V6</translation>
         </message>
         <message>
-            <source>Membership, credits and transactions</source>
-            <translation>会员、余额和账号明细</translation>
-        </message>
-        <message>
             <source>Memory optimization policy</source>
             <translation>内存优化策略</translation>
         </message>
@@ -3939,6 +3574,10 @@
         <message>
             <source>Model type</source>
             <translation>模型类型</translation>
+        </message>
+        <message>
+            <source>Models and translation</source>
+            <translation>模型与翻译</translation>
         </message>
         <message>
             <source>Monitor capture</source>
@@ -4003,18 +3642,6 @@
         <message>
             <source>Move entire selection</source>
             <translation>移动整个选区</translation>
-        </message>
-        <message>
-            <source>Network &amp; connections</source>
-            <translation>网络与连接</translation>
-        </message>
-        <message>
-            <source>Network access and AI-client connections</source>
-            <translation>网络访问与 AI 客户端连接</translation>
-        </message>
-        <message>
-            <source>Network access, online providers and AI-client connections</source>
-            <translation>网络访问、在线服务与 AI 客户端连接</translation>
         </message>
         <message>
             <source>Network proxy</source>
@@ -4094,7 +3721,7 @@
         </message>
         <message>
             <source>Open at login</source>
-            <translation>登录时打开</translation>
+            <translation>开机自启</translation>
         </message>
         <message>
             <source>Open image compression for each selected image file, or an empty window if no images are selected</source>
@@ -4114,7 +3741,7 @@
         </message>
         <message>
             <source>Open pin to screen management</source>
-            <translation>打开固定到屏幕管理</translation>
+            <translation>打开贴图管理</translation>
         </message>
         <message>
             <source>Open screenshot history</source>
@@ -4134,7 +3761,7 @@
         </message>
         <message>
             <source>Open the pin to screen management page in the main window</source>
-            <translation>在主窗口打开固定到屏幕管理页面</translation>
+            <translation>在主窗口打开贴图管理</translation>
         </message>
         <message>
             <source>Open the plain-text editor first when this setting is off</source>
@@ -4151,6 +3778,10 @@
         <message>
             <source>OpenAI-compatible Chat Completions</source>
             <translation>兼容 OpenAI 的 Chat Completions</translation>
+        </message>
+        <message>
+            <source>Optional custom models and translators</source>
+            <translation>自定义模型与翻译服务</translation>
         </message>
         <message>
             <source>Optional. Record your microphone when microphone audio is enabled for recording</source>
@@ -4270,7 +3901,7 @@
         </message>
         <message>
             <source>Pin to screen management</source>
-            <translation>固定到屏幕管理</translation>
+            <translation>贴图管理</translation>
         </message>
         <message>
             <source>Pin to screen shortcut</source>
@@ -4605,8 +4236,8 @@
             <translation>重启</translation>
         </message>
         <message>
-            <source>Restart Snow Shot with administrator privileges</source>
-            <translation>以管理员权限重启 Snow Shot</translation>
+            <source>Restart Codex Shot with administrator privileges</source>
+            <translation>以管理员权限重启 Codex Shot</translation>
         </message>
         <message>
             <source>Restart app</source>
@@ -5041,6 +4672,14 @@
             <translation>选区、截图辅助线与标注工具</translation>
         </message>
         <message>
+            <source>Send screenshots to Antigravity, use global mouse gestures, select window elements, and translate selected text</source>
+            <translation>发送截图给 Antigravity，使用全局鼠标手势、选择窗口元素和翻译选中文本</translation>
+        </message>
+        <message>
+            <source>Send to AI</source>
+            <translation>发送到 AI</translation>
+        </message>
+        <message>
             <source>Sequence number</source>
             <translation>序号</translation>
         </message>
@@ -5053,8 +4692,8 @@
             <translation>设置 Ctrl+鼠标滚轮调整固定到屏幕窗口不透明度的步长</translation>
         </message>
         <message>
-            <source>Set quality for image files saved outside the Snow Shot dialog</source>
-            <translation>设置在 Snow Shot 对话框以外保存的图像文件质量</translation>
+            <source>Set quality for image files saved outside the Codex Shot dialog</source>
+            <translation>设置在 Codex Shot 对话框以外保存的图像文件质量</translation>
         </message>
         <message>
             <source>Set the border color of locked pinned screenshots</source>
@@ -5171,10 +4810,6 @@
         <message>
             <source>Shape tool</source>
             <translation>图形</translation>
-        </message>
-        <message>
-            <source>Share preferences across devices signed in to the same account</source>
-            <translation>在登录了同一账号的设备间共享偏好设置</translation>
         </message>
         <message>
             <source>Shared image export settings for screenshot and pin-to-screen windows</source>
@@ -5377,14 +5012,6 @@
             <translation>平滑</translation>
         </message>
         <message>
-            <source>Snow Shot</source>
-            <translation>Snow Shot</translation>
-        </message>
-        <message>
-            <source>Snow Shot server</source>
-            <translation>Snow Shot 服务器</translation>
-        </message>
-        <message>
             <source>Snowflake</source>
             <translation>雪花</translation>
         </message>
@@ -5453,16 +5080,16 @@
             <translation>独立翻译窗口</translation>
         </message>
         <message>
-            <source>Start Snow Shot in the background when Windows starts</source>
-            <translation>Windows 启动时在后台启动 Snow Shot</translation>
+            <source>Start Codex Shot in the background when Windows starts</source>
+            <translation>Windows 启动时在后台启动 Codex Shot</translation>
         </message>
         <message>
-            <source>Start Snow Shot in the background when you log in</source>
-            <translation>登录时在后台启动 Snow Shot</translation>
+            <source>Start Codex Shot in the background when you log in</source>
+            <translation>登录时在后台启动 Codex Shot</translation>
         </message>
         <message>
-            <source>Start Snow Shot with administrator privileges when you sign in</source>
-            <translation>登录时以管理员权限启动 Snow Shot</translation>
+            <source>Start Codex Shot with administrator privileges when you sign in</source>
+            <translation>登录时以管理员权限启动 Codex Shot</translation>
         </message>
         <message>
             <source>Start a screen recording from a confirmed selection</source>
@@ -5489,8 +5116,8 @@
             <translation>开始/暂停/继续屏幕录制</translation>
         </message>
         <message>
-            <source>Startup &amp; updates</source>
-            <translation>启动与更新</translation>
+            <source>Startup</source>
+            <translation>启动</translation>
         </message>
         <message>
             <source>Stitch images</source>
@@ -5621,10 +5248,6 @@
             <translation>主题</translation>
         </message>
         <message>
-            <source>Theme &amp; skins</source>
-            <translation>主题与皮肤</translation>
-        </message>
-        <message>
             <source>Theme configuration</source>
             <translation>主题配置</translation>
         </message>
@@ -5637,8 +5260,8 @@
             <translation>主题、主题色和应用字体</translation>
         </message>
         <message>
-            <source>Theme, font, skins and toolbar size</source>
-            <translation>主题、字体、皮肤和工具栏尺寸</translation>
+            <source>Theme, font and toolbar size</source>
+            <translation>主题、字体和工具栏大小</translation>
         </message>
         <message>
             <source>Thumbnail mode</source>
@@ -5855,10 +5478,6 @@
         <message>
             <source>Use an HTTP proxy for HTTP and HTTPS requests, for example http://127.0.0.1:7890</source>
             <translation>使用 HTTP 代理处理 HTTP 和 HTTPS 请求，例如 http://127.0.0.1:7890</translation>
-        </message>
-        <message>
-            <source>Use global mouse gestures, select individual window elements, and translate selected text</source>
-            <translation>使用全局鼠标、选择窗口内的单个元素，以及翻译选中的文本</translation>
         </message>
         <message>
             <source>Use one letter (A–Z) or digit (0–9) when the classic Windows context menu is open</source>
@@ -6340,8 +5959,8 @@ Unavailable: %2</source>
             <translation>正在迁移存储数据</translation>
         </message>
         <message>
-            <source>The default directory already contains %1. Snow Shot cannot merge existing data</source>
-            <translation>默认目录中已有 %1，Snow Shot 无法合并现有数据</translation>
+            <source>The default directory already contains %1. Codex Shot cannot merge existing data</source>
+            <translation>默认目录中已有 %1，Codex Shot 无法合并现有数据</translation>
         </message>
         <message>
             <source>The destination does not have enough writable disk space</source>
@@ -6759,59 +6378,14 @@ Unavailable: %2</source>
         </message>
     </context>
     <context>
-        <name>snow_shot::app::AccountSessionService</name>
-        <message numerus="yes">
-            <source>%1 credits</source>
-            <translation>
-            <numerusform>%1 积分</numerusform>
-        </translation>
-        </message>
-        <message>
-            <source>Confirm your password</source>
-            <translation>请确认密码</translation>
-        </message>
-        <message>
-            <source>Enter the image code</source>
-            <translation>请输入图形验证码</translation>
-        </message>
-        <message>
-            <source>Enter your password</source>
-            <translation>请输入密码</translation>
-        </message>
-        <message>
-            <source>Enter your username</source>
-            <translation>请输入用户名</translation>
-        </message>
-        <message>
-            <source>This payment is already being processed. We will keep checking its result</source>
-            <translation>这笔支付正在处理中，我们将继续查询支付结果</translation>
-        </message>
-        <message>
-            <source>Use 3–32 letters, numbers, underscores, dots, or hyphens for your username</source>
-            <translation>用户名须为 3–32 个字母、数字、下划线、点或连字符</translation>
-        </message>
-        <message>
-            <source>Use a password between 8 and 16 characters</source>
-            <translation>密码长度须为 8–16 个字符</translation>
-        </message>
-        <message>
-            <source>Your account is activated. Sign in with your username and password if automatic sign-in does not complete</source>
-            <translation>账号已激活。如果未能自动登录，请使用用户名和密码登录</translation>
-        </message>
-        <message>
-            <source>Your session could not be saved securely. Keep this app open until payment is confirmed; you may need to sign in again after restarting</source>
-            <translation>无法安全保存登录信息。请保持应用开启，直到支付结果确认；重启后可能需要重新登录</translation>
-        </message>
-    </context>
-    <context>
         <name>snow_shot::presentation::GlobalMouseManager</name>
         <message>
-            <source>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</source>
-            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 辅助功能”中允许 Snow Shot，以使用全局鼠标</translation>
+            <source>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</source>
+            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 辅助功能”中允许 Codex Shot，以使用全局鼠标</translation>
         </message>
         <message>
-            <source>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</source>
-            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 输入监控”中允许 Snow Shot，以使用全局鼠标</translation>
+            <source>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</source>
+            <translation>请在“系统设置 &gt; 隐私与安全性 &gt; 输入监控”中允许 Codex Shot，以使用全局鼠标</translation>
         </message>
         <message>
             <source>Checking global mouse permissions...</source>
@@ -6864,12 +6438,12 @@ Unavailable: %2</source>
             <translation>无法创建配置压缩包</translation>
         </message>
         <message>
-            <source>The configuration archive was created by a newer version of Snow Shot</source>
-            <translation>该配置压缩包由更新版本的 Snow Shot 创建</translation>
+            <source>The configuration archive was created by a newer version of Codex Shot</source>
+            <translation>该配置压缩包由更新版本的 Codex Shot 创建</translation>
         </message>
         <message>
-            <source>The file is not a Snow Shot configuration archive</source>
-            <translation>该文件不是 Snow Shot 配置压缩包</translation>
+            <source>The file is not a Codex Shot configuration archive</source>
+            <translation>该文件不是 Codex Shot 配置压缩包</translation>
         </message>
         <message>
             <source>The file is not a valid configuration archive</source>

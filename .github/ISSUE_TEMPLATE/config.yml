@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "私下报告安全问题 / Report a vulnerability privately"
+    url: https://github.com/kiiiiiritoooo/codex-shot/security/advisories/new
+    about: "请勿公开敏感细节 / Keep sensitive details out of public issues."
+  - name: "使用与构建指南 / User and build guide"
+    url: https://github.com/kiiiiiritoooo/codex-shot/blob/main/CODEX-SHOT.md
+    about: "权限、会话选择、代理和构建 / Permissions, routing, proxies and builds."

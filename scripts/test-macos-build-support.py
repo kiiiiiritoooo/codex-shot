@@ -448,6 +448,13 @@ class QtLicenseMetadata(unittest.TestCase):
 
 
 class MacOSBundleMetadata(unittest.TestCase):
+    def test_codex_shot_compact_allocator(self):
+        resources = ROOT / 'snow_shot/packaging/macos'
+        app = plistlib.loads((resources / 'Info.plist.in').read_bytes())
+        self.assertEqual(app.get('LSEnvironment', {}).get('MallocSpaceEfficient'), '1')
+        mini = plistlib.loads((resources / 'Info-mini.plist.in').read_bytes())
+        self.assertNotIn('MallocSpaceEfficient', mini.get('LSEnvironment', {}))
+
     def test_mini_installs_offscreen_plugin_from_the_selected_qt_target(self):
         managed_cmake = ROOT / '.tools/macos-dev/bin/cmake'
         cmake = str(managed_cmake) if managed_cmake.is_file() else shutil.which('cmake')

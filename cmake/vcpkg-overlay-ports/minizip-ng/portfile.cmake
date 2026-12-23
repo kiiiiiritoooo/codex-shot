@@ -18,6 +18,12 @@ vcpkg_check_features(
     FEATURES zlib MZ_ZLIB
 )
 
+# Keep the macOS static bundle independent from optional Homebrew codecs.
+# The manifest selects zlib, and macOS supplies native crypto and compression.
+if(VCPKG_TARGET_IS_OSX AND VCPKG_LIBRARY_LINKAGE STREQUAL "static")
+    list(APPEND FEATURE_OPTIONS -DMZ_OPENSSL=OFF -DMZ_ZSTD=OFF -DMZ_LZMA=OFF)
+endif()
+
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
     OPTIONS

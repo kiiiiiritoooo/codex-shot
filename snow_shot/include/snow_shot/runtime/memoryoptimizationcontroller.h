@@ -34,6 +34,9 @@ class MemoryOptimizationController final : public QObject {
         RuntimeActivityTracker::Clock clock = [] { return std::chrono::steady_clock::now(); };
         std::function<bool()> enabled;
         std::function<bool()> safe;
+        // GUI caches can be discarded after a short quiet period independently
+        // of the allocator's longer cooldown and footprint threshold.
+        std::function<void()> releaseIdleCaches;
         std::function<std::optional<bool>()> lowMemory;
         // Sampling is serialized across threads. The controller takes the initial sample;
         // the worker trims and takes the final sample. Worker callbacks must outlive the work.
@@ -66,6 +69,7 @@ class MemoryOptimizationController final : public QObject {
     RuntimeActivityTracker::TimePoint m_started;
     RuntimeActivityTracker::TimePoint m_policyChanged;
     std::optional<RuntimeActivityTracker::TimePoint> m_lastAttempt;
+    std::optional<std::uint64_t> m_releasedIdlePeriod;
     std::optional<std::uint64_t> m_attemptedIdlePeriod;
     std::optional<std::uint64_t> m_preparedIdlePeriod;
     std::optional<std::uint64_t> m_pendingIdlePeriod;

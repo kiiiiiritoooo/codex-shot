@@ -1,35 +1,33 @@
-# 贡献指南 / Contributing
+# 参与 Codex Shot / Contributing
+
+欢迎用中文或英文提交问题、修复、测试和文档。请先阅读[行为准则](CODE_OF_CONDUCT.md)和[上游与许可说明](NOTICE.md)。本仓库维护基于 Snow Shot 的 macOS 分支，AI 输入框、来源与会话问题请在这里反馈。
 
 ## 中文
 
-感谢你关注 Snow Apps！提交贡献前，请先阅读以下规则。
-
-### Pull Request 范围
-
-- 本项目不直接接受新增功能或功能增强的 PR，仅审查修复问题的 PR。
-- 如果你需要某项功能，请先在社区发起讨论，说明使用场景、遇到的问题和期望的行为。
-- 发起功能讨论并不意味着相关功能 PR 会被接受；请先通过讨论明确后续安排。
-
-### 提交修复 PR
-
-- 说明问题、复现步骤、预期行为，以及修复方案；如有相关 Issue，请附上链接。
-- 保持改动聚焦于所修复的问题，避免夹带新功能或无关改动。
-- 遵循 [AGENTS.md](AGENTS.md) 中的开发规范，为行为变更添加确定性、可离屏运行的测试。
-- 仅运行与改动相关的测试，并在 PR 中说明受影响的构建预设或目标，以及格式检查、静态检查和相关测试的结果。
+1. 先搜索 [Issues](https://github.com/kiiiiiritoooo/codex-shot/issues)。报告问题时写明应用和 macOS 版本、芯片、目标工具及版本、复现步骤、预期和实际行为。涉及安全或隐私泄露，请用[私密报告渠道](SECURITY.md)。
+2. 对较大的交互、权限或协议变动，建议先描述使用场景和预期行为。小修复可以直接提 PR。请用示例项目和合成图复现，删除个人路径、真实消息、凭据和会话标识。
+3. 按[构建指南](CODEX-SHOT.md#构建应用)准备工具链。从你自己的 Fork 创建分支，每个 PR 聚焦一个问题。请说明改动动机、范围、测试结果及尚未验证的环境。提交标题可用 `fix(composer): keep the draft when switching projects` 这样的格式。
+4. 遵循 [AGENTS.md](AGENTS.md) 的代码与测试规范。行为变化配套可离屏运行的确定性测试。只运行与改动相关的目标，日常测试使用模拟接收端，不要触发真实 AI 会话、网络代理变更或桌面采集。
+5. 新的界面文案以英文编写并使用 Qt 翻译接口。用 `snow_shot_update_translations` 更新四种语言，保留占位符。不同组件遵守其原有许可和版权声明，新增依赖同步更新第三方声明。
 
 ## English
 
-Thank you for your interest in Snow Apps! Please read these guidelines before contributing.
+We welcome issues, fixes, tests and documentation in English or Chinese. Read the [Code of Conduct](CODE_OF_CONDUCT.md), [licensing notice](NOTICE.md) and [repository guidelines](AGENTS.md).
 
-### Pull request scope
+- Search [existing issues](https://github.com/kiiiiiritoooo/codex-shot/issues) before filing a report. Include the app, macOS, chip and client versions, reproduction steps, expected result and observed behavior. Report security issues [privately](SECURITY.md).
+- Describe the use case before large UI, permission or protocol changes. Small fixes can go directly to a pull request. Use generated images and sample projects. Remove local paths, messages, credentials and conversation IDs from examples.
+- Follow the [build instructions](README.en.md#build-on-macos), branch from your fork and keep each pull request focused. Explain impact, checks performed and gaps in coverage.
+- Add deterministic, offscreen tests for behavior changes. Use mock destinations. Keep real AI submissions, desktop capture and proxy changes out of routine tests. Run only checks related to the change.
+- Write UI source strings in English using Qt translation APIs. Run `snow_shot_update_translations` and complete all four catalogs. Preserve component licenses and update third-party notices for new dependencies.
 
-- This project does not directly accept PRs that add or enhance features. Only fix PRs will be reviewed.
-- If you need a specific feature, first start a community discussion describing your use case, the problem, and the expected behavior.
-- Starting a feature discussion does not imply that a feature PR will be accepted; use the discussion to agree on next steps first.
+## 定向检查 / Focused checks
 
-### Submitting a fix PR
+| 改动 / Change | 命令 / Command |
+| --- | --- |
+| 选区、标注、输入栏 / Capture and composer | `bash scripts/build-codex-shot.sh --capture-test` |
+| 已构建的路由测试 / Existing routing test binary | `QT_QPA_PLATFORM=offscreen ctest --test-dir "$HOME/.cache/codex-shot/src/build/snow-shot-macos-arm64-fast" -R '^snow-shot-codex-tests$' --no-tests=error --output-on-failure` |
+| 构建签名脚本 / Build identity simulation | `python3.12 scripts/test-codex-shot-build.py BuildIdentity` |
+| 独立启动器 / Launcher | `zsh -f scripts/antigravity-launcher/test.zsh` |
+| 文档 / Documentation | `git diff --check`，检查相对链接与图片 / check relative links and images |
 
-- Describe the problem, reproduction steps, expected behavior, and proposed fix. Link any related issues.
-- Keep changes focused on the problem being fixed, without adding features or unrelated changes.
-- Follow the development guidelines in [AGENTS.md](AGENTS.md) and cover behavioral changes with deterministic tests that can run offscreen.
-- Run only the tests related to your changes. In the PR, list the affected build presets or targets and report formatting, lint, and related test results.
+请勿提交本地签名身份、构建缓存或测试中的真实截图。Keep signing identities, build caches and personal screenshots out of commits.

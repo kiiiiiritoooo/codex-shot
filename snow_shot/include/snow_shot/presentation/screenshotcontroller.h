@@ -94,6 +94,8 @@ class ScreenshotController : public QObject {
     // Final transition checks may exclude their own acquired suspension, retaining all
     // actual input, preparation, export and resource blockers.
     [[nodiscard]] bool blocksMemoryTrimming(bool includeCaptureSuspension = true) const;
+    // GUI thread only. Never retire a session still owned by an export or edit.
+    void releaseIdleResources();
     [[nodiscard]] bool beginGlobalMouseCapture(
         snow_shot::presentation::settings::SettingsGlobalMouseAction action, quint64 gestureId,
         const QPointF& position,
@@ -128,7 +130,7 @@ class ScreenshotController : public QObject {
     [[nodiscard]] bool mcpSetTool(const QString& tool, QString* error);
     [[nodiscard]] bool mcpApplyAnnotations(const QByteArray& payload, QJsonObject* result,
                                            QString* error);
-    [[nodiscard]] std::shared_ptr<ScreenshotExportArtifact> mcpExportArtifact(qreal scale);
+    [[nodiscard]] std::shared_ptr<ScreenshotExportArtifact> selectionExportArtifact(qreal scale);
     [[nodiscard]] bool mcpPinArtifact(std::shared_ptr<ScreenshotExportArtifact> artifact,
                                       std::function<void(bool)> completion);
     [[nodiscard]] ScreenRecordingController* automationRecordingController();

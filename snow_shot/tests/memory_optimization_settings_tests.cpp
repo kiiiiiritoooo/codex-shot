@@ -70,9 +70,33 @@ void policyPersistsResetsAndImports(const QString& configurationPath) {
     auto& configuration = storage::ApplicationStorage::instance().configuration();
 #if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
     settings::SettingsRuntimeSession session(settings::builtInSettingsRegistry(), backend);
+#ifdef Q_OS_MACOS
+    // The Codex Shot catalog omits the entire Application performance section.
+    // Check that hidden fields cannot be submitted by the UI. Exercise their
+    // persistence and the real scheduler via the configuration backend below.
+    const auto& registry = settings::builtInSettingsRegistry();
+    constexpr auto qos = settings::SettingsSelectBinding::ApplicationQoS;
+    require(!registry.field(kPolicyId) &&
+                !registry.field(QStringLiteral("system.application-qos")) &&
+                !session.applySelectValue(binding, QStringLiteral("disabled")) &&
+                !session.applySelectValue(qos, QStringLiteral("background")),
+            "omitted performance settings cannot be edited through the visible catalog");
+    constexpr auto resident = settings::SettingsSwitchBinding::OcrResidentProcess;
+    require(registry.field(QStringLiteral("text-recognition.resident-process")) &&
+                !session.switchValue(resident) && !backend.switchValue(resident) &&
+                session.applySwitchValue(resident, true) && backend.switchValue(resident) &&
+                session.applySwitchValue(resident, false) && !backend.switchValue(resident) &&
+                !session.hasDirtyFields(),
+            "OCR defaults to on demand and the user can opt in and back out of residency");
+    auto& performance = backend;
+    const auto policyValue = [&] { return configuration.value(kPolicyKey).toVariant(); };
+#else
+    auto& performance = session;
+    const auto policyValue = [&] { return session.state(kPolicyId).acceptedValue; };
+#endif
     require(backend.selectValue(binding) == QStringLiteral("smart_control") &&
-                session.state(kPolicyId).acceptedValue == QStringLiteral("smart_control"),
-            "the backend and settings session start with Smart Control");
+                policyValue() == QStringLiteral("smart_control"),
+            "the memory policy starts with Smart Control");
     snow_shot::runtime::RuntimeActivityTracker::TimePoint now{};
     snow_shot::runtime::RuntimeActivityTracker activity([&now] { return now; });
     snow_shot::runtime::MemoryOptimizationController::Options options;
@@ -120,10 +144,10 @@ void policyPersistsResetsAndImports(const QString& configurationPath) {
                         "policy changes notify runtime consumers on the owning thread");
             }
         });
-    require(session.applySelectValue(binding, QStringLiteral("disabled")) && policyChanges == 1 &&
-                backend.selectValue(binding) == QStringLiteral("disabled") &&
-                session.state(kPolicyId).acceptedValue == QStringLiteral("disabled") &&
-                !session.hasDirtyFields() && !controller.isScheduling(),
+    require(performance.applySelectValue(binding, QStringLiteral("disabled")) &&
+                policyChanges == 1 && backend.selectValue(binding) == QStringLiteral("disabled") &&
+                policyValue() == QStringLiteral("disabled") && !session.hasDirtyFields() &&
+                !controller.isScheduling(),
             "selecting Disabled immediately commits the policy and stops the controller scheduler");
     const quint64 revision = configuration.revision();
     require(!backend.applySelectValue(binding, QStringLiteral("unknown")) &&
@@ -136,8 +160,7 @@ void policyPersistsResetsAndImports(const QString& configurationPath) {
     require(reloaded.value(kPolicyKey) == QStringLiteral("disabled"),
             "the Disabled memory policy survives a configuration reload");
 #ifdef Q_OS_MACOS
-    require(session.applySelectValue(settings::SettingsSelectBinding::ApplicationQoS,
-                                     QStringLiteral("utility")),
+    require(backend.applySelectValue(qos, QStringLiteral("utility")),
             "prepare a non-default QoS before resetting Application performance");
     resettingPerformance = true;
 #endif
@@ -150,13 +173,12 @@ void policyPersistsResetsAndImports(const QString& configurationPath) {
     require(
         performanceReset && policyChanges == 2 &&
             configuration.value(kPolicyKey) == QStringLiteral("smart_control") &&
-            session.state(kPolicyId).acceptedValue == QStringLiteral("smart_control") &&
+            policyValue() == QStringLiteral("smart_control") &&
 #ifdef Q_OS_MACOS
             configuration.value(QStringLiteral("system/application_qos")) ==
                 storage::ConfigurationSchema::defaultValue(
                     QStringLiteral("system/application_qos")) &&
-            session.state(QStringLiteral("system.application-qos")).acceptedValue ==
-                QStringLiteral("user_interactive") &&
+            backend.selectValue(qos) == QStringLiteral("user_interactive") &&
 #else
             configuration.value(QStringLiteral("system/application_priority")) ==
                 storage::ConfigurationSchema::defaultValue(
@@ -182,8 +204,7 @@ void policyPersistsResetsAndImports(const QString& configurationPath) {
                 !controller.isScheduling(),
             "prepare the memory policy before a rejected reset");
 #ifdef Q_OS_MACOS
-    require(session.applySelectValue(settings::SettingsSelectBinding::ApplicationQoS,
-                                     QStringLiteral("background")),
+    require(backend.applySelectValue(qos, QStringLiteral("background")),
             "prepare a non-default QoS before a rejected Application performance reset");
 #endif
     const auto before = configuration.snapshot();

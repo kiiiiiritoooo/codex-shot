@@ -2,356 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru" sourcelanguage="en_US">
     <context>
-        <name>AccountPageWidget</name>
-        <message>
-            <source>3–32 letters, numbers, _, . or -</source>
-            <translation>3–32 символа: буквы, цифры, _, . и -</translation>
-        </message>
-        <message>
-            <source>8–16 characters</source>
-            <translation>8–16 символов</translation>
-        </message>
-        <message>
-            <source>Account</source>
-            <translation>Аккаунт</translation>
-        </message>
-        <message>
-            <source>Account linked</source>
-            <translation>Аккаунт привязан</translation>
-        </message>
-        <message>
-            <source>Account transactions</source>
-            <translation>Операции по аккаунту</translation>
-        </message>
-        <message>
-            <source>Activate %1</source>
-            <translation>Активировать %1</translation>
-        </message>
-        <message>
-            <source>Already have an account? Sign in</source>
-            <translation>Уже есть аккаунт? Войти</translation>
-        </message>
-        <message>
-            <source>Available credits</source>
-            <translation>Доступные кредиты</translation>
-        </message>
-        <message>
-            <source>Cancel</source>
-            <translation>Отмена</translation>
-        </message>
-        <message>
-            <source>Cancel payment</source>
-            <translation>Отменить оплату</translation>
-        </message>
-        <message>
-            <source>Code valid for %1:%2 · Valid until %3</source>
-            <translation>Код действует ещё %1:%2 · до %3</translation>
-        </message>
-        <message>
-            <source>Completed</source>
-            <translation>Готово</translation>
-        </message>
-        <message>
-            <source>Confirm password</source>
-            <translation>Подтвердите пароль</translation>
-        </message>
-        <message>
-            <source>Confirming payment</source>
-            <translation>Подтверждение оплаты</translation>
-        </message>
-        <message>
-            <source>Continue</source>
-            <translation>Продолжить</translation>
-        </message>
-        <message>
-            <source>Create an account</source>
-            <translation>Создать аккаунт</translation>
-        </message>
-        <message>
-            <source>Create your account</source>
-            <translation>Создайте аккаунт</translation>
-        </message>
-        <message>
-            <source>Credits</source>
-            <translation>Кредиты</translation>
-        </message>
-        <message>
-            <source>Date</source>
-            <translation>Дата</translation>
-        </message>
-        <message>
-            <source>Dismiss</source>
-            <translation>Закрыть</translation>
-        </message>
-        <message>
-            <source>Failed</source>
-            <translation>Ошибка</translation>
-        </message>
-        <message>
-            <source>Get a new QR code</source>
-            <translation>Получить новый QR-код</translation>
-        </message>
-        <message>
-            <source>I have read and agree to the %1 and %2</source>
-            <translation>Я прочитал(а) и принимаю документы «%1» и «%2»</translation>
-        </message>
-        <message>
-            <source>I've paid</source>
-            <translation>Я оплатил</translation>
-        </message>
-        <message>
-            <source>Image code</source>
-            <translation>Код с картинки</translation>
-        </message>
-        <message>
-            <source>Load more</source>
-            <translation>Загрузить ещё</translation>
-        </message>
-        <message>
-            <source>Manage and view account data</source>
-            <translation>Управление данными аккаунта и их просмотр</translation>
-        </message>
-        <message>
-            <source>No transactions yet</source>
-            <translation>Операций пока нет</translation>
-        </message>
-        <message>
-            <source>Order ID: %1</source>
-            <translation>Номер заказа: %1</translation>
-        </message>
-        <message>
-            <source>Outstanding balance: %1</source>
-            <translation>Задолженность: %1</translation>
-        </message>
-        <message>
-            <source>Paid calls are paused. Your free allowance remains available. New purchases pay this balance first</source>
-            <translation>Платные вызовы приостановлены, бесплатный лимит по-прежнему доступен. Новые пополнения сначала пойдут на погашение задолженности</translation>
-        </message>
-        <message>
-            <source>Password</source>
-            <translation>Пароль</translation>
-        </message>
-        <message>
-            <source>Payment confirmation continues after the code's original expiry</source>
-            <translation>Подтверждение оплаты продолжится и после истечения срока действия кода</translation>
-        </message>
-        <message>
-            <source>Payment failed or the order was closed</source>
-            <translation>Оплата не прошла или заказ закрыт</translation>
-        </message>
-        <message>
-            <source>Payment received</source>
-            <translation>Оплата получена</translation>
-        </message>
-        <message>
-            <source>Payment refunded</source>
-            <translation>Средства возвращены</translation>
-        </message>
-        <message>
-            <source>Payment status unavailable</source>
-            <translation>Статус оплаты временно недоступен</translation>
-        </message>
-        <message>
-            <source>Pending</source>
-            <translation>Ожидает</translation>
-        </message>
-        <message>
-            <source>Previous registration orders</source>
-            <translation>Предыдущие заказы на регистрацию</translation>
-        </message>
-        <message>
-            <source>Privacy policy</source>
-            <translation>Политика конфиденциальности</translation>
-        </message>
-        <message>
-            <source>Processing</source>
-            <translation>Обработка</translation>
-        </message>
-        <message>
-            <source>Purchase credits</source>
-            <translation>Пополнить кредиты</translation>
-        </message>
-        <message>
-            <source>Purchase credits for %1</source>
-            <translation>Пополнить кредиты для %1</translation>
-        </message>
-        <message>
-            <source>Purchases are currently unavailable. Your account and transaction records are still available</source>
-            <translation>Пополнение временно недоступно. Данные аккаунта и история операций по-прежнему доступны</translation>
-        </message>
-        <message>
-            <source>Refresh</source>
-            <translation>Обновить</translation>
-        </message>
-        <message>
-            <source>Refresh code</source>
-            <translation>Другой код</translation>
-        </message>
-        <message>
-            <source>Refund</source>
-            <translation>Возврат</translation>
-        </message>
-        <message>
-            <source>Register and continue</source>
-            <translation>Зарегистрироваться и продолжить</translation>
-        </message>
-        <message>
-            <source>Registration image code</source>
-            <translation>Код с картинки при регистрации</translation>
-        </message>
-        <message>
-            <source>Return to registration and generate a new code. Your previous order records are retained</source>
-            <translation>Вернитесь к регистрации и создайте новый код. Записи о предыдущих заказах сохранятся</translation>
-        </message>
-        <message>
-            <source>Scan this Mini Program code with WeChat</source>
-            <translation>Отсканируйте этот код мини-программы в WeChat</translation>
-        </message>
-        <message>
-            <source>Scan with your own WeChat account. An existing temporary account will be linked and signed in automatically using these desktop credentials. Otherwise, select a package and confirm your order. The WeChat link cannot be changed</source>
-            <translation>Отсканируйте код своим аккаунтом WeChat. Если у вас уже есть временный аккаунт, он будет привязан с помощью имени пользователя и пароля, введённых на компьютере, после чего вы автоматически войдёте в Snow Shot. Если временного аккаунта нет, выберите пакет и подтвердите покупку. Привязку WeChat изменить нельзя</translation>
-        </message>
-        <message>
-            <source>Sign in</source>
-            <translation>Войти</translation>
-        </message>
-        <message>
-            <source>Sign in to Snow Shot</source>
-            <translation>Войти в Snow Shot</translation>
-        </message>
-        <message>
-            <source>Sign in to an existing account</source>
-            <translation>Войти в существующий аккаунт</translation>
-        </message>
-        <message>
-            <source>Sign out</source>
-            <translation>Выйти</translation>
-        </message>
-        <message>
-            <source>Status</source>
-            <translation>Статус</translation>
-        </message>
-        <message>
-            <source>The account service is unavailable</source>
-            <translation>Сервис аккаунтов недоступен</translation>
-        </message>
-        <message>
-            <source>The payment result is still being checked</source>
-            <translation>Результат оплаты всё ещё проверяется</translation>
-        </message>
-        <message>
-            <source>This purchase code has expired</source>
-            <translation>Срок действия кода пополнения истёк</translation>
-        </message>
-        <message>
-            <source>Top-up</source>
-            <translation>Пополнение</translation>
-        </message>
-        <message>
-            <source>Top-ups, usage charges, and refunds</source>
-            <translation>Пополнения, списания за использование и возвраты</translation>
-        </message>
-        <message>
-            <source>Top-ups, usage charges, and refunds appear here</source>
-            <translation>Здесь будут отображаться пополнения, списания и возвраты</translation>
-        </message>
-        <message>
-            <source>Total top-ups: %1</source>
-            <translation>Всего пополнено: %1</translation>
-        </message>
-        <message>
-            <source>Transaction</source>
-            <translation>Тип операции</translation>
-        </message>
-        <message>
-            <source>Usage</source>
-            <translation>Списание</translation>
-        </message>
-        <message>
-            <source>User agreement</source>
-            <translation>Пользовательское соглашение</translation>
-        </message>
-        <message>
-            <source>Username</source>
-            <translation>Имя пользователя</translation>
-        </message>
-        <message>
-            <source>View account benefits</source>
-            <translation>Посмотреть преимущества аккаунта</translation>
-        </message>
-        <message>
-            <source>View your balance in the Mini Program with the WeChat account used to pay.</source>
-            <translation>Проверьте баланс в мини-программе с тем аккаунтом WeChat, с которого была произведена оплата.</translation>
-        </message>
-        <message>
-            <source>Waiting for payment</source>
-            <translation>Ожидание оплаты</translation>
-        </message>
-    </context>
-    <context>
-        <name>AccountSessionService</name>
-        <message>
-            <source>Complete your first payment to activate this account</source>
-            <translation>Чтобы активировать аккаунт, внесите первый платёж</translation>
-        </message>
-        <message>
-            <source>Payment has not been confirmed. We will keep checking</source>
-            <translation>Оплата ещё не подтверждена. Мы продолжим проверять</translation>
-        </message>
-        <message>
-            <source>Purchases are currently unavailable. Please try again later</source>
-            <translation>Пополнение временно недоступно. Повторите попытку позже</translation>
-        </message>
-        <message>
-            <source>The image code is incorrect or expired. Refresh it and try again</source>
-            <translation>Код с картинки неверен или устарел. Смените его и повторите попытку</translation>
-        </message>
-        <message>
-            <source>The passwords do not match</source>
-            <translation>Пароли не совпадают</translation>
-        </message>
-        <message>
-            <source>The payment result needs confirmation. Your request remains reserved</source>
-            <translation>Результат оплаты требует подтверждения. Ваша заявка сохранена</translation>
-        </message>
-        <message>
-            <source>The username or password is incorrect</source>
-            <translation>Неверное имя пользователя или пароль</translation>
-        </message>
-        <message>
-            <source>This purchase code has expired. Generate a new code to continue</source>
-            <translation>Срок действия кода пополнения истёк. Создайте новый код, чтобы продолжить</translation>
-        </message>
-        <message>
-            <source>This purchase must use the WeChat account linked to your Snow Shot account</source>
-            <translation>Для этой оплаты нужен аккаунт WeChat, привязанный к вашему аккаунту Snow Shot</translation>
-        </message>
-        <message>
-            <source>This username is already taken or temporarily reserved</source>
-            <translation>Это имя пользователя уже занято или временно зарезервировано</translation>
-        </message>
-        <message>
-            <source>Too many requests. Wait a moment and try again</source>
-            <translation>Слишком много запросов. Подождите немного и повторите попытку</translation>
-        </message>
-        <message>
-            <source>Unable to complete the request. Check your connection and try again</source>
-            <translation>Не удалось выполнить запрос. Проверьте подключение и повторите попытку</translation>
-        </message>
-        <message>
-            <source>Your session has expired. Sign in again</source>
-            <translation>Сеанс истёк. Войдите снова</translation>
-        </message>
-    </context>
-    <context>
         <name>AdministratorLaunch</name>
         <message>
             <source> Recovery failed: %1</source>
             <translation> Восстановление не удалось: %1</translation>
         </message>
         <message>
-            <source> Settings recovery failed. Retry before closing Snow Shot</source>
-            <translation> Не удалось восстановить настройки. Повторите попытку до закрытия Snow Shot</translation>
+            <source> Settings recovery failed. Retry before closing Codex Shot</source>
+            <translation> Не удалось восстановить настройки. Повторите попытку до закрытия Codex Shot</translation>
         </message>
         <message>
             <source>Administrator authorization was declined</source>
@@ -480,8 +138,8 @@
     <context>
         <name>AutoStartRegistration</name>
         <message>
-            <source>Enable Snow Shot in Windows Settings &gt; Apps &gt; Startup</source>
-            <translation>Включите Snow Shot в разделе «Параметры Windows &gt; Приложения &gt; Автозапуск»</translation>
+            <source>Enable Codex Shot in Windows Settings &gt; Apps &gt; Startup</source>
+            <translation>Включите Codex Shot в разделе «Параметры Windows &gt; Приложения &gt; Автозапуск»</translation>
         </message>
         <message>
             <source>Startup is managed by your organization</source>
@@ -490,33 +148,6 @@
         <message>
             <source>Windows startup settings are unavailable</source>
             <translation>Параметры автозапуска Windows недоступны</translation>
-        </message>
-    </context>
-    <context>
-        <name>CloudSettingsSyncWidget</name>
-        <message>
-            <source>Last sync: %1</source>
-            <translation>Последняя синхронизация: %1</translation>
-        </message>
-        <message>
-            <source>Not synced yet</source>
-            <translation>Синхронизация ещё не выполнялась</translation>
-        </message>
-        <message>
-            <source>Settings</source>
-            <translation>Настройки</translation>
-        </message>
-        <message>
-            <source>Sign in to sync settings</source>
-            <translation>Войдите в аккаунт, чтобы синхронизировать настройки</translation>
-        </message>
-        <message>
-            <source>Sync now</source>
-            <translation>Синхронизировать сейчас</translation>
-        </message>
-        <message>
-            <source>Sync on this device</source>
-            <translation>Синхронизация на этом устройстве</translation>
         </message>
     </context>
     <context>
@@ -845,8 +476,8 @@
             <translation>Ключ API не должен содержать переносов строк</translation>
         </message>
         <message>
-            <source>The model name displayed in Snow Shot</source>
-            <translation>Название модели, отображаемое в Snow Shot</translation>
+            <source>The model name displayed in Codex Shot</source>
+            <translation>Название модели, отображаемое в Codex Shot</translation>
         </message>
         <message>
             <source>This model was deleted. Close this form and create a new model</source>
@@ -1072,8 +703,8 @@
             <translation>Изменение автозапуска при входе уже выполняется</translation>
         </message>
         <message>
-            <source>Approval required. Allow Snow Shot in System Settings &gt; General &gt; Login Items</source>
-            <translation>Требуется одобрение. Разрешите Snow Shot в разделе «Системные настройки &gt; Основные &gt; Объекты входа и расширения»</translation>
+            <source>Approval required. Allow Codex Shot in System Settings &gt; General &gt; Login Items</source>
+            <translation>Требуется одобрение. Разрешите Codex Shot в разделе «Системные настройки &gt; Основные &gt; Объекты входа и расширения»</translation>
         </message>
         <message>
             <source>Could not change launch at login: %1</source>
@@ -1588,8 +1219,8 @@
             <translation>Добавьте эту конфигурацию в свой клиент MCP и перезапустите его для подключения. Не закрывайте %1 во время работы с MCP</translation>
         </message>
         <message>
-            <source>Add this configuration to your MCP client, then restart the client to connect. Keep Snow Shot running while using MCP</source>
-            <translation>Добавьте эту конфигурацию в клиент MCP и перезапустите его для подключения. Не закрывайте Snow Shot во время работы с MCP</translation>
+            <source>Add this configuration to your MCP client, then restart the client to connect. Keep Codex Shot running while using MCP</source>
+            <translation>Добавьте эту конфигурацию в клиент MCP и перезапустите его для подключения. Не закрывайте Codex Shot во время работы с MCP</translation>
         </message>
         <message>
             <source>Connected clients: %1</source>
@@ -1865,10 +1496,6 @@
             <translation>Универсальный доступ</translation>
         </message>
         <message>
-            <source>Account</source>
-            <translation>Аккаунт</translation>
-        </message>
-        <message>
             <source>Accuracy first</source>
             <translation>Сначала точность</translation>
         </message>
@@ -1933,8 +1560,8 @@
             <translation>Все окна</translation>
         </message>
         <message>
-            <source>Allow MCP clients running as your OS user to control Snow Shot. Snow Shot must be running</source>
-            <translation>Разрешить MCP-клиентам, работающим под вашей учётной записью ОС, управлять Snow Shot. Snow Shot должен быть запущен.</translation>
+            <source>Allow MCP clients running as your OS user to control Codex Shot. Codex Shot must be running</source>
+            <translation>Разрешить MCP-клиентам, работающим под вашей учётной записью ОС, управлять Codex Shot. Codex Shot должен быть запущен.</translation>
         </message>
         <message>
             <source>Allow resizing the selection from its borders while non-move tools are active</source>
@@ -2010,7 +1637,7 @@
         </message>
         <message>
             <source>App permissions</source>
-            <translation>Разрешения приложения</translation>
+            <translation>Разрешения</translation>
         </message>
         <message>
             <source>App-wide storage usage breakdown, location, mode, and latest errors</source>
@@ -2177,8 +1804,8 @@
             <translation>Автоматически выбирать только что созданные элементы</translation>
         </message>
         <message>
-            <source>Automatically start Snow Shot in the background when you log in to your Mac</source>
-            <translation>Автоматически запускать Snow Shot в фоновом режиме при входе в систему на Mac</translation>
+            <source>Automatically start Codex Shot in the background when you log in to your Mac</source>
+            <translation>Автоматически запускать Codex Shot в фоновом режиме при входе в систему на Mac</translation>
         </message>
         <message>
             <source>Autostart</source>
@@ -2377,8 +2004,8 @@
             <translation>Дочерние элементы</translation>
         </message>
         <message>
-            <source>Choose an image for Snow Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</source>
-            <translation>Выберите изображение для пользовательского меню Snow Shot в системном трее. Системные меню сохраняют свой вид. Очистите путь, чтобы убрать это оформление.</translation>
+            <source>Choose an image for Codex Shot's custom tray menu. Native system menus keep their system appearance. Clear the path to remove this skin</source>
+            <translation>Выберите изображение для пользовательского меню Codex Shot в системном трее. Системные меню сохраняют свой вид. Очистите путь, чтобы убрать это оформление.</translation>
         </message>
         <message>
             <source>Choose an image for the screenshot, pin-to-screen, full-screen canvas and screen recording toolbar rows. Clear the path to remove this skin</source>
@@ -2497,8 +2124,8 @@
             <translation>Выберите основной целевой язык перевода</translation>
         </message>
         <message>
-            <source>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Snow Shot</source>
-            <translation>Выберите уровень планирования для интерфейса и рабочих потоков приложения. Изменения вступят в силу после перезапуска Snow Shot.</translation>
+            <source>Choose the scheduling level for the interface and application workers. Changes take effect after restarting Codex Shot</source>
+            <translation>Выберите уровень планирования для интерфейса и рабочих потоков приложения. Изменения вступят в силу после перезапуска Codex Shot.</translation>
         </message>
         <message>
             <source>Choose the server for built-in online services. Application updates are not affected</source>
@@ -2569,8 +2196,8 @@
             <translation>Выберите, сохранять ли редактируемые сеансы скриншотов, только итоговые изображения или не вести новую историю</translation>
         </message>
         <message>
-            <source>Choose which file types show Snow Shot actions in File Explorer</source>
-            <translation>Выберите типы файлов, для которых Проводник показывает действия Snow Shot</translation>
+            <source>Choose which file types show Codex Shot actions in File Explorer</source>
+            <translation>Выберите типы файлов, для которых Проводник показывает действия Codex Shot</translation>
         </message>
         <message>
             <source>Choose which fullscreen windows trigger automatic disabling</source>
@@ -2657,12 +2284,16 @@
             <translation>Число закрытых окон</translation>
         </message>
         <message>
-            <source>Cloud settings sync</source>
-            <translation>Синхронизация настроек через облако</translation>
-        </message>
-        <message>
             <source>Cloud upload</source>
             <translation>Загрузка в облако</translation>
+        </message>
+        <message>
+            <source>Codex Shot</source>
+            <translation>Codex Shot</translation>
+        </message>
+        <message>
+            <source>Codex Shot server</source>
+            <translation>Сервер Codex Shot</translation>
         </message>
         <message>
             <source>Color mode</source>
@@ -2733,8 +2364,8 @@
             <translation>Подтверждать перед выходом из скриншота по горячей клавише</translation>
         </message>
         <message>
-            <source>Connect AI clients to Snow Shot</source>
-            <translation>Подключить AI-клиенты к Snow Shot</translation>
+            <source>Connect AI clients to Codex Shot</source>
+            <translation>Подключить AI-клиенты к Codex Shot</translation>
         </message>
         <message>
             <source>Contain</source>
@@ -2885,6 +2516,10 @@
             <translation>Пользовательская панель скриншота</translation>
         </message>
         <message>
+            <source>Custom services</source>
+            <translation>Свои сервисы</translation>
+        </message>
+        <message>
             <source>Custom translation endpoints and concurrency</source>
             <translation>Пользовательские эндпоинты перевода и параллелизм</translation>
         </message>
@@ -2963,6 +2598,10 @@
         <message>
             <source>Default</source>
             <translation>По умолчанию</translation>
+        </message>
+        <message>
+            <source>Default AI tool and screenshot source</source>
+            <translation>ИИ по умолчанию и источник снимка</translation>
         </message>
         <message>
             <source>Default formatting</source>
@@ -3713,8 +3352,8 @@
             <translation>Сохранять ширину и высоту выделения одинаковыми</translation>
         </message>
         <message>
-            <source>Keep the Snow Shot save dialog open after saving to show the result</source>
-            <translation>Оставлять диалог сохранения Snow Shot открытым после сохранения, чтобы показать результат</translation>
+            <source>Keep the Codex Shot save dialog open after saving to show the result</source>
+            <translation>Оставлять диалог сохранения Codex Shot открытым после сохранения, чтобы показать результат</translation>
         </message>
         <message>
             <source>Keep the recognition process running to avoid startup delays. Uses memory while idle</source>
@@ -3722,11 +3361,11 @@
         </message>
         <message>
             <source>Keyboard shortcuts</source>
-            <translation>Сочетания клавиш</translation>
+            <translation>Горячие клавиши</translation>
         </message>
         <message>
-            <source>Keyboard shortcuts used within Snow Shot tools</source>
-            <translation>Сочетания клавиш, используемые в инструментах Snow Shot</translation>
+            <source>Keyboard shortcuts used within Codex Shot tools</source>
+            <translation>Сочетания клавиш, используемые в инструментах Codex Shot</translation>
         </message>
         <message>
             <source>Korean V5</source>
@@ -3741,12 +3380,12 @@
             <translation>Язык</translation>
         </message>
         <message>
-            <source>Language detection confidence threshold</source>
-            <translation>Порог достоверности определения языка</translation>
+            <source>Language and startup</source>
+            <translation>Язык и запуск</translation>
         </message>
         <message>
-            <source>Language, startup and updates</source>
-            <translation>Язык, запуск и обновления</translation>
+            <source>Language detection confidence threshold</source>
+            <translation>Порог достоверности определения языка</translation>
         </message>
         <message>
             <source>Last used tool</source>
@@ -3853,8 +3492,8 @@
             <translation>Положение оформления главного интерфейса</translation>
         </message>
         <message>
-            <source>Manage macOS permissions for Snow Shot</source>
-            <translation>Управление разрешениями macOS для Snow Shot</translation>
+            <source>Manage macOS permissions for Codex Shot</source>
+            <translation>Управление разрешениями macOS для Codex Shot</translation>
         </message>
         <message>
             <source>Manual</source>
@@ -3901,10 +3540,6 @@
             <translation>Средняя V6</translation>
         </message>
         <message>
-            <source>Membership, credits and transactions</source>
-            <translation>Подписка, баланс и операции по счёту</translation>
-        </message>
-        <message>
             <source>Memory optimization policy</source>
             <translation>Политика оптимизации памяти</translation>
         </message>
@@ -3939,6 +3574,10 @@
         <message>
             <source>Model type</source>
             <translation>Тип модели</translation>
+        </message>
+        <message>
+            <source>Models and translation</source>
+            <translation>Модели и перевод</translation>
         </message>
         <message>
             <source>Monitor capture</source>
@@ -4003,18 +3642,6 @@
         <message>
             <source>Move entire selection</source>
             <translation>Переместить всё выделение</translation>
-        </message>
-        <message>
-            <source>Network &amp; connections</source>
-            <translation>Сеть и подключения</translation>
-        </message>
-        <message>
-            <source>Network access and AI-client connections</source>
-            <translation>Сетевой доступ и подключения AI-клиентов</translation>
-        </message>
-        <message>
-            <source>Network access, online providers and AI-client connections</source>
-            <translation>Сетевой доступ, онлайн-сервисы и подключения AI-клиентов</translation>
         </message>
         <message>
             <source>Network proxy</source>
@@ -4094,7 +3721,7 @@
         </message>
         <message>
             <source>Open at login</source>
-            <translation>Открывать при входе</translation>
+            <translation>Запуск при входе</translation>
         </message>
         <message>
             <source>Open image compression for each selected image file, or an empty window if no images are selected</source>
@@ -4114,7 +3741,7 @@
         </message>
         <message>
             <source>Open pin to screen management</source>
-            <translation>Открыть управление закреплёнными окнами</translation>
+            <translation>Открыть закреплённые снимки</translation>
         </message>
         <message>
             <source>Open screenshot history</source>
@@ -4134,7 +3761,7 @@
         </message>
         <message>
             <source>Open the pin to screen management page in the main window</source>
-            <translation>Открыть страницу управления закреплёнными окнами в главном окне</translation>
+            <translation>Открыть закреплённые снимки в главном окне</translation>
         </message>
         <message>
             <source>Open the plain-text editor first when this setting is off</source>
@@ -4151,6 +3778,10 @@
         <message>
             <source>OpenAI-compatible Chat Completions</source>
             <translation>Chat Completions, совместимый с OpenAI</translation>
+        </message>
+        <message>
+            <source>Optional custom models and translators</source>
+            <translation>Дополнительные модели и переводчики</translation>
         </message>
         <message>
             <source>Optional. Record your microphone when microphone audio is enabled for recording</source>
@@ -4270,7 +3901,7 @@
         </message>
         <message>
             <source>Pin to screen management</source>
-            <translation>Управление закреплёнными окнами</translation>
+            <translation>Закреплённые снимки</translation>
         </message>
         <message>
             <source>Pin to screen shortcut</source>
@@ -4605,8 +4236,8 @@
             <translation>Перезапустить</translation>
         </message>
         <message>
-            <source>Restart Snow Shot with administrator privileges</source>
-            <translation>Перезапустить Snow Shot с правами администратора</translation>
+            <source>Restart Codex Shot with administrator privileges</source>
+            <translation>Перезапустить Codex Shot с правами администратора</translation>
         </message>
         <message>
             <source>Restart app</source>
@@ -5041,6 +4672,14 @@
             <translation>Выделение, направляющие захвата и инструменты разметок</translation>
         </message>
         <message>
+            <source>Send screenshots to Antigravity, use global mouse gestures, select window elements, and translate selected text</source>
+            <translation>Отправка снимков в Antigravity, жесты мыши, выбор элементов окна и перевод выделенного текста</translation>
+        </message>
+        <message>
+            <source>Send to AI</source>
+            <translation>Отправка в ИИ</translation>
+        </message>
+        <message>
             <source>Sequence number</source>
             <translation>Нумерация</translation>
         </message>
@@ -5053,8 +4692,8 @@
             <translation>Настроить шаг изменения непрозрачности закреплённого окна при Ctrl+колесе мыши</translation>
         </message>
         <message>
-            <source>Set quality for image files saved outside the Snow Shot dialog</source>
-            <translation>Задать качество для файлов изображений, сохраняемых вне диалога Snow Shot</translation>
+            <source>Set quality for image files saved outside the Codex Shot dialog</source>
+            <translation>Задать качество для файлов изображений, сохраняемых вне диалога Codex Shot</translation>
         </message>
         <message>
             <source>Set the border color of locked pinned screenshots</source>
@@ -5171,10 +4810,6 @@
         <message>
             <source>Shape tool</source>
             <translation>Инструмент фигур</translation>
-        </message>
-        <message>
-            <source>Share preferences across devices signed in to the same account</source>
-            <translation>Синхронизируйте настройки между устройствами, на которых выполнен вход в один аккаунт</translation>
         </message>
         <message>
             <source>Shared image export settings for screenshot and pin-to-screen windows</source>
@@ -5377,14 +5012,6 @@
             <translation>Плавное</translation>
         </message>
         <message>
-            <source>Snow Shot</source>
-            <translation>Snow Shot</translation>
-        </message>
-        <message>
-            <source>Snow Shot server</source>
-            <translation>Сервер Snow Shot</translation>
-        </message>
-        <message>
             <source>Snowflake</source>
             <translation>Снежинка</translation>
         </message>
@@ -5453,16 +5080,16 @@
             <translation>Отдельное окно перевода</translation>
         </message>
         <message>
-            <source>Start Snow Shot in the background when Windows starts</source>
-            <translation>Запускать Snow Shot в фоне при старте Windows</translation>
+            <source>Start Codex Shot in the background when Windows starts</source>
+            <translation>Запускать Codex Shot в фоне при старте Windows</translation>
         </message>
         <message>
-            <source>Start Snow Shot in the background when you log in</source>
-            <translation>Запускать Snow Shot в фоне при входе в систему</translation>
+            <source>Start Codex Shot in the background when you log in</source>
+            <translation>Запускать Codex Shot в фоне при входе в систему</translation>
         </message>
         <message>
-            <source>Start Snow Shot with administrator privileges when you sign in</source>
-            <translation>Запускать Snow Shot с правами администратора при входе в систему</translation>
+            <source>Start Codex Shot with administrator privileges when you sign in</source>
+            <translation>Запускать Codex Shot с правами администратора при входе в систему</translation>
         </message>
         <message>
             <source>Start a screen recording from a confirmed selection</source>
@@ -5489,8 +5116,8 @@
             <translation>Начать/приостановить/продолжить запись</translation>
         </message>
         <message>
-            <source>Startup &amp; updates</source>
-            <translation>Запуск и обновления</translation>
+            <source>Startup</source>
+            <translation>Запуск</translation>
         </message>
         <message>
             <source>Stitch images</source>
@@ -5621,10 +5248,6 @@
             <translation>Тема</translation>
         </message>
         <message>
-            <source>Theme &amp; skins</source>
-            <translation>Тема и оформления</translation>
-        </message>
-        <message>
             <source>Theme configuration</source>
             <translation>Конфигурация темы</translation>
         </message>
@@ -5637,8 +5260,8 @@
             <translation>Тема, акцентный цвет и шрифт приложения</translation>
         </message>
         <message>
-            <source>Theme, font, skins and toolbar size</source>
-            <translation>Тема, шрифт, оформления и размер панели инструментов</translation>
+            <source>Theme, font and toolbar size</source>
+            <translation>Тема, шрифт и размер панели</translation>
         </message>
         <message>
             <source>Thumbnail mode</source>
@@ -5855,10 +5478,6 @@
         <message>
             <source>Use an HTTP proxy for HTTP and HTTPS requests, for example http://127.0.0.1:7890</source>
             <translation>Использовать HTTP-прокси для запросов HTTP и HTTPS, например http://127.0.0.1:7890</translation>
-        </message>
-        <message>
-            <source>Use global mouse gestures, select individual window elements, and translate selected text</source>
-            <translation>Использовать глобальные жесты мышью, выбирать отдельные элементы окна и переводить выделенный текст</translation>
         </message>
         <message>
             <source>Use one letter (A–Z) or digit (0–9) when the classic Windows context menu is open</source>
@@ -6340,8 +5959,8 @@ Unavailable: %2</source>
             <translation>Выполняется миграция хранилища</translation>
         </message>
         <message>
-            <source>The default directory already contains %1. Snow Shot cannot merge existing data</source>
-            <translation>В каталоге по умолчанию уже есть %1. Snow Shot не может объединить существующие данные</translation>
+            <source>The default directory already contains %1. Codex Shot cannot merge existing data</source>
+            <translation>В каталоге по умолчанию уже есть %1. Codex Shot не может объединить существующие данные</translation>
         </message>
         <message>
             <source>The destination does not have enough writable disk space</source>
@@ -6759,61 +6378,14 @@ Unavailable: %2</source>
         </message>
     </context>
     <context>
-        <name>snow_shot::app::AccountSessionService</name>
-        <message numerus="yes">
-            <source>%1 credits</source>
-            <translation>
-            <numerusform>%1 кредит</numerusform>
-            <numerusform>%1 кредита</numerusform>
-            <numerusform>%1 кредитов</numerusform>
-        </translation>
-        </message>
-        <message>
-            <source>Confirm your password</source>
-            <translation>Подтвердите пароль</translation>
-        </message>
-        <message>
-            <source>Enter the image code</source>
-            <translation>Введите код с картинки</translation>
-        </message>
-        <message>
-            <source>Enter your password</source>
-            <translation>Введите пароль</translation>
-        </message>
-        <message>
-            <source>Enter your username</source>
-            <translation>Введите имя пользователя</translation>
-        </message>
-        <message>
-            <source>This payment is already being processed. We will keep checking its result</source>
-            <translation>Этот платёж уже обрабатывается. Мы продолжим проверять его результат</translation>
-        </message>
-        <message>
-            <source>Use 3–32 letters, numbers, underscores, dots, or hyphens for your username</source>
-            <translation>Имя пользователя — от 3 до 32 букв, цифр, знаков подчёркивания, точек или дефисов</translation>
-        </message>
-        <message>
-            <source>Use a password between 8 and 16 characters</source>
-            <translation>Пароль должен содержать от 8 до 16 символов</translation>
-        </message>
-        <message>
-            <source>Your account is activated. Sign in with your username and password if automatic sign-in does not complete</source>
-            <translation>Аккаунт активирован. Если автоматический вход не выполнится, войдите с именем пользователя и паролем</translation>
-        </message>
-        <message>
-            <source>Your session could not be saved securely. Keep this app open until payment is confirmed; you may need to sign in again after restarting</source>
-            <translation>Не удалось безопасно сохранить сеанс. Не закрывайте приложение до подтверждения платежа; после перезапуска может потребоваться повторный вход</translation>
-        </message>
-    </context>
-    <context>
         <name>snow_shot::presentation::GlobalMouseManager</name>
         <message>
-            <source>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</source>
-            <translation>Разрешите Snow Shot в «Системные настройки &gt; Конфиденциальность и безопасность &gt; Универсальный доступ», чтобы использовать глобальные жесты мышью</translation>
+            <source>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Accessibility to use global mouse gestures</source>
+            <translation>Разрешите Codex Shot в «Системные настройки &gt; Конфиденциальность и безопасность &gt; Универсальный доступ», чтобы использовать глобальные жесты мышью</translation>
         </message>
         <message>
-            <source>Allow Snow Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</source>
-            <translation>Разрешите Snow Shot в «Системные настройки &gt; Конфиденциальность и безопасность &gt; Мониторинг ввода», чтобы использовать глобальные жесты мышью</translation>
+            <source>Allow Codex Shot in System Settings &gt; Privacy &amp; Security &gt; Input Monitoring to use global mouse gestures</source>
+            <translation>Разрешите Codex Shot в «Системные настройки &gt; Конфиденциальность и безопасность &gt; Мониторинг ввода», чтобы использовать глобальные жесты мышью</translation>
         </message>
         <message>
             <source>Checking global mouse permissions...</source>
@@ -6866,12 +6438,12 @@ Unavailable: %2</source>
             <translation>Не удалось создать архив конфигурации</translation>
         </message>
         <message>
-            <source>The configuration archive was created by a newer version of Snow Shot</source>
-            <translation>Архив конфигурации создан более новой версией Snow Shot</translation>
+            <source>The configuration archive was created by a newer version of Codex Shot</source>
+            <translation>Архив конфигурации создан более новой версией Codex Shot</translation>
         </message>
         <message>
-            <source>The file is not a Snow Shot configuration archive</source>
-            <translation>Файл не является архивом конфигурации Snow Shot</translation>
+            <source>The file is not a Codex Shot configuration archive</source>
+            <translation>Файл не является архивом конфигурации Codex Shot</translation>
         </message>
         <message>
             <source>The file is not a valid configuration archive</source>
