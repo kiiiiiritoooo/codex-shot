@@ -2,12 +2,13 @@
 param(
     [Parameter(Mandatory = $true)][string]$Destination,
     [Parameter(Mandatory = $true)][string]$AllowedRoot,
-    [Parameter(Mandatory = $true)][string]$VcpkgPrefix,
+    [string]$VcpkgPrefix,
+    [switch]$RustOnly,
     [string]$QtPrefix,
     [switch]$StandaloneMedia,
     [Parameter(Mandatory = $true)][string[]]$CargoManifest,
     [hashtable]$CargoOptions = @{},
-    [Parameter(Mandatory = $true)][string]$AntDesignNotice,
+    [string]$AntDesignNotice,
     [Parameter(Mandatory = $true)][string]$FallbackLicenseDirectory,
     [string]$CargoTarget = "x86_64-pc-windows-msvc"
 )
@@ -55,13 +56,18 @@ if (-not $destinationPath.StartsWith(
     throw "The license bundle destination must be below the allowed output root '$allowedRootPath': $destinationPath"
 }
 
-$vcpkgPrefixPath = Resolve-ExistingPath -Path $VcpkgPrefix -Description "vcpkg package prefix"
-$qtPrefixPath = if (-not $StandaloneMedia) { Resolve-ExistingPath -Path $QtPrefix -Description "static Qt prefix" } else { $null }
+if ($RustOnly -and $StandaloneMedia) { throw "Choose either -RustOnly or -StandaloneMedia." }
+if (-not $RustOnly) {
+    $vcpkgPrefixPath = Resolve-ExistingPath -Path $VcpkgPrefix -Description "vcpkg package prefix"
+}
+$qtPrefixPath = if (-not $StandaloneMedia -and -not $RustOnly) { Resolve-ExistingPath -Path $QtPrefix -Description "static Qt prefix" } else { $null }
 $cargoManifestPaths = @($CargoManifest | ForEach-Object {
     Resolve-ExistingPath -Path $_ -Description "Cargo manifest" -PathType Leaf
 })
-$antDesignNoticePath = Resolve-ExistingPath -Path $AntDesignNotice `
-    -Description "Ant Design third-party notice" -PathType Leaf
+if (-not $RustOnly) {
+    $antDesignNoticePath = Resolve-ExistingPath -Path $AntDesignNotice `
+        -Description "Ant Design third-party notice" -PathType Leaf
+}
 $fallbackLicenseDirectoryPath = Resolve-ExistingPath -Path $FallbackLicenseDirectory `
     -Description "canonical fallback license directory"
 
@@ -113,25 +119,27 @@ function Copy-LicenseNotice {
     })
 }
 
-$vcpkgShare = Join-Path $vcpkgPrefixPath "share"
-$vcpkgCopyrights = @(Get-ChildItem -LiteralPath $vcpkgShare -Directory |
-    ForEach-Object {
-        $copyright = Join-Path $_.FullName "copyright"
-        if (Test-Path -LiteralPath $copyright -PathType Leaf) {
-            Get-Item -LiteralPath $copyright
-        }
-    } | Sort-Object DirectoryName)
-if ($vcpkgCopyrights.Count -eq 0) {
-    throw "The vcpkg prefix contains no package copyright files: $vcpkgShare"
+$vcpkgCopyrights = @()
+if (-not $RustOnly) {
+    $vcpkgShare = Join-Path $vcpkgPrefixPath "share"
+    $vcpkgCopyrights = @(Get-ChildItem -LiteralPath $vcpkgShare -Directory |
+        ForEach-Object {
+            $copyright = Join-Path $_.FullName "copyright"
+            if (Test-Path -LiteralPath $copyright -PathType Leaf) {
+                Get-Item -LiteralPath $copyright
+            }
+        } | Sort-Object DirectoryName)
+    if ($vcpkgCopyrights.Count -eq 0) {
+        throw "The vcpkg prefix contains no package copyright files: $vcpkgShare"
+    }
+    foreach ($copyright in $vcpkgCopyrights) {
+        Copy-LicenseNotice -Category "vcpkg" -Package $copyright.Directory.Name `
+            -DeclaredLicense "See collected package copyright" -Source $copyright.FullName `
+            -RelativeName "copyright.txt"
+    }
 }
-foreach ($copyright in $vcpkgCopyrights) {
-    Copy-LicenseNotice -Category "vcpkg" -Package $copyright.Directory.Name `
-        -DeclaredLicense "See collected package copyright" -Source $copyright.FullName `
-        -RelativeName "copyright.txt"
-}
-
 $qtLicenseFiles = @()
-if (-not $StandaloneMedia) {
+if (-not $StandaloneMedia -and -not $RustOnly) {
 $qtLicenseRoot = Join-Path $qtPrefixPath "share\snow-apps\qt-licenses"
 if (-not (Test-Path -LiteralPath $qtLicenseRoot -PathType Container)) {
     throw "The audited static Qt kit has no installed license bundle: $qtLicenseRoot. Rebuild it with scripts/build-static-qt.ps1."
@@ -268,14 +276,15 @@ if ($missingCargoNotices.Count -gt 0) {
     throw "Resolved Rust packages are missing distributable license files: $($missingCargoNotices -join '; ')"
 }
 
-Copy-LicenseNotice -Category "project-notices" -Package "ant-design-icons" `
-    -DeclaredLicense "MIT" -Source $antDesignNoticePath -RelativeName "THIRD_PARTY_NOTICES.md"
-Copy-LicenseNotice -Category "project-notices" -Package "snow-shot-attributions" `
-    -DeclaredLicense "MIT" `
-    -Source (Join-Path $PSScriptRoot "../snow_shot/THIRD_PARTY_NOTICES.md") `
-    -RelativeName "THIRD_PARTY_NOTICES.md"
-
-if (-not $StandaloneMedia) {
+if (-not $RustOnly) {
+    Copy-LicenseNotice -Category "project-notices" -Package "ant-design-icons" `
+        -DeclaredLicense "MIT" -Source $antDesignNoticePath -RelativeName "THIRD_PARTY_NOTICES.md"
+    Copy-LicenseNotice -Category "project-notices" -Package "snow-shot-attributions" `
+        -DeclaredLicense "MIT" `
+        -Source (Join-Path $PSScriptRoot "../snow_shot/THIRD_PARTY_NOTICES.md") `
+        -RelativeName "THIRD_PARTY_NOTICES.md"
+}
+if (-not $StandaloneMedia -and -not $RustOnly) {
     if ($CargoTarget.EndsWith('-apple-darwin', [StringComparison]::Ordinal)) {
         foreach ($notice in @('LICENSE', 'SOURCE.md')) {
             Copy-LicenseNotice -Category 'source' -Package 'sparkle-2.10.1' `
@@ -313,9 +322,15 @@ if (-not $StandaloneMedia) {
 
 $sortedRecords = @($records | Sort-Object Category, Package, Notice)
 $indexLines = [System.Collections.Generic.List[string]]::new()
+if ($RustOnly) {
+    $indexLines.Add("# Codex Shot for Windows · Third-party licenses")
+    $indexLines.Add("")
+    $indexLines.Add("This index covers the locked Rust dependency graph for $CargoTarget, including build dependencies.")
+} else {
 $indexLines.Add($(if ($StandaloneMedia) { "# Snow Media Third-Party License Index" } else { "# Snow Shot Third-Party License Index" }))
 $indexLines.Add("")
 $indexLines.Add("This bundle was generated from the release build's resolved, non-development Rust dependency graph, installed vcpkg prefix, audited static Qt kit, and repository attribution notices.")
+}
 $indexLines.Add("")
 $indexLines.Add("| Source | Package | Declared license | Notice file |")
 $indexLines.Add("| --- | --- | --- | --- |")
@@ -342,4 +357,4 @@ $indexLines | Set-Content -LiteralPath (Join-Path $destinationPath "INDEX.md") -
     -LiteralPath (Join-Path $destinationPath "manifest.json") -Encoding utf8
 
 Write-Output "Third-party license bundle: $destinationPath"
-Write-Output "Collected $($sortedRecords.Count) notices for $($externalCargoPackages.Count) Rust packages and $($vcpkgCopyrights.Count) vcpkg packages$(if (-not $StandaloneMedia) { ", plus Qt" })."
+Write-Output "Collected $($sortedRecords.Count) notices for $($externalCargoPackages.Count) Rust packages and $($vcpkgCopyrights.Count) vcpkg packages$(if (-not $StandaloneMedia -and -not $RustOnly) { ", plus Qt" })."

@@ -1,5 +1,8 @@
 # Third-Party Notices
 
+The [Codex Shot Windows Rust target](../windows/THIRD_PARTY_NOTICES.md) has
+its own dependency notices and does not link this Qt component.
+
 ## Ant Design Icons
 
 The built-in Ant Design icon pack contains synchronized SVG artwork from

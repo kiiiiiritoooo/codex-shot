@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+1 ICON "app.ico"
+1 24 "app.manifest"
+
+1 VERSIONINFO
+FILEVERSION 2,1,0,1
+PRODUCTVERSION 2,1,0,1
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x2L
+FILEOS 0x40004L
+FILETYPE 0x1L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Codex Shot\0"
+      VALUE "FileVersion", "2.1.0-beta.1\0"
+      VALUE "OriginalFilename", "Codex Shot.exe\0"
+      VALUE "ProductName", "Codex Shot\0"
+      VALUE "ProductVersion", "2.1.0-beta.1\0"
+      VALUE "LegalCopyright", "Codex Shot contributors. Based on Snow Shot by mg-chao and contributors. GPL-3.0-or-later.\0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

@@ -1,0 +1,100 @@
+Capture	截图	截圖	Снимок
+Capture a region	开始截图	開始截圖	Снимок области
+Drag to select · Click a window · Esc to cancel	拖动框选 · 点选窗口 · Esc 取消	拖曳框選 · 點選視窗 · Esc 取消	Выделите область или щёлкните окно · Esc для отмены
+Screenshot and annotation	截图与标注	截圖與標註	Снимки и пометки
+Send to AI	发送到 AI	傳送到 AI	Отправка ИИ
+Choose the default tool. You can switch on each capture.	选择默认工具，每次截图时仍可切换。	選擇預設工具，每次截圖時仍可切換。	Выберите основной инструмент. Его можно менять при каждом снимке.
+Available	已检测到	已偵測到	Доступно
+Not detected	未检测到	未偵測到	Не найдено
+Find apps	重新检测	重新偵測	Обновить
+Locate CLI	选择 CLI	選擇 CLI	Путь к CLI
+Locate app	选择程序	選擇程式	Выбрать
+Default	默认	預設	Основной
+Preferences	使用偏好	使用偏好	Настройки
+Shortcut	截图快捷键	截圖快速鍵	Клавиши
+Delay	截图延时	截圖延遲	Задержка
+Language	界面语言	介面語言	Язык
+System	跟随系统	跟隨系統	Система
+None	无	無	Нет
+Start in tray	启动时最小化到托盘	啟動時縮小至系統匣	Запускать в трее
+Include source app	附带来源应用	附加來源應用程式	Указать источник
+Keep local copies	在本机保留截图	在本機保留截圖	Сохранять снимки
+Local folder	截图文件夹	截圖資料夾	Папка снимков
+Based on Snow Shot	基于 Snow Shot 二次开发	基於 Snow Shot 二次開發	На базе Snow Shot
+Quit	退出	結束	Выход
+Settings	设置	設定	Настройки
+Choose	选择	選擇	Выбрать
+New chat	新建会话	新增對話	Новый чат
+No project	无项目	無專案	Без проекта
+Project	项目	專案	Проект
+Chat	会话	對話	Чат
+From	来自	來自	Из
+Hide source	隐藏来源	隱藏來源	Скрыть источник
+Automatic	自动识别	自動辨識	Авто
+Source app	截图来源	截圖來源	Источник снимка
+Unknown	未识别	未辨識	Не определено
+Send	发送	傳送	Отправить
+Send with Enter	回车发送	Enter 傳送	Enter для отправки
+New line	换行	換行	Новая строка
+Search	搜索	搜尋	Поиск
+No matches	无匹配项	無符合項目	Ничего не найдено
+More	更多	更多	Ещё
+Move / resize	移动或调整选区	移動或調整選區	Переместить / изменить размер
+Rectangle	矩形	矩形	Прямоугольник
+Ellipse	椭圆	橢圓	Эллипс
+Arrow	箭头	箭頭	Стрелка
+Pen	画笔	畫筆	Кисть
+Highlight	高亮	醒目標示	Выделение
+Mosaic	马赛克	馬賽克	Мозаика
+Number	序号	序號	Номер
+Text	文字	文字	Текст
+Color	颜色	色彩	Цвет
+Width	线宽	線寬	Толщина
+Undo	撤销	復原	Отменить
+Redo	重做	重做	Повторить
+Copy	复制	複製	Копировать
+Save	保存	儲存	Сохранить
+Pin	贴图	釘選	Закрепить
+Cancel	取消	取消	Отмена
+Full screen	全部屏幕	所有螢幕	Весь экран
+This monitor	当前显示器	目前顯示器	Текущий экран
+Read text locally	本地识别文字	本機辨識文字	Распознать текст
+Read QR code	识别二维码	辨識 QR 碼	Прочитать QR-код
+Scrolling capture	滚动长截图	捲動長截圖	Длинный снимок
+Record GIF	录制 GIF	錄製 GIF	Записать GIF
+Scroll slowly, then press the capture shortcut to finish.	请缓慢滚动，再按截图快捷键完成拼接。	請緩慢捲動，再按截圖快速鍵完成拼接。	Медленно прокручивайте. Завершите клавишами снимка.
+Recording GIF. Press the capture shortcut again to stop.	正在录制 GIF，再按一次截图快捷键停止。	正在錄製 GIF，再按一次截圖快速鍵停止。	Запись GIF. Нажмите сочетание ещё раз для остановки.
+Stop	停止	停止	Остановить
+Working…	处理中…	處理中…	Обработка…
+Sending…	发送中…	傳送中…	Отправка…
+Loading…	加载中…	載入中…	Загрузка…
+Queued in Codex	已加入 Codex 会话队列	已加入 Codex 對話佇列	В очереди Codex
+Sent to Antigravity	已发送到 Antigravity	已傳送至 Antigravity	Отправлено в Antigravity
+Copied	已复制到剪贴板	已複製至剪貼簿	Скопировано
+Saved	已保存到本机	已儲存至本機	Сохранено
+Copied text	已复制识别结果	已複製辨識結果	Текст скопирован
+Select a region and type a request first.	请先框选屏幕并输入需求。	請先框選螢幕並輸入需求。	Сначала выделите область и введите запрос.
+The image exceeds the size limit. Select a smaller region.	图片超过限制，请缩小选区。	圖片超過限制，請縮小選區。	Слишком большой снимок. Уменьшите область.
+Could not read or write the selected file.	无法读写所选文件。	無法讀寫所選檔案。	Не удалось прочитать или записать файл.
+Capture failed. Check the display and try again.	截图失败，请检查显示器后重试。	截圖失敗，請檢查顯示器後重試。	Ошибка снимка. Проверьте дисплей.
+Select an installed AI client in Settings.	请在设置中选择已安装的 AI 工具。	請在設定中選擇已安裝的 AI 工具。	Укажите установленный клиент в настройках.
+Check the Codex CLI version and login.	请检查 Codex CLI 版本和登录状态。	請檢查 Codex CLI 版本與登入狀態。	Проверьте версию CLI и вход в Codex.
+No response from the desktop client.	目标客户端未响应。	目標用戶端沒有回應。	Клиент не отвечает.
+Codex declined the request. Check the client version and account.	Codex 拒绝了请求，请检查版本与账号。	Codex 拒絕了要求，請檢查版本與帳號。	Codex отклонил запрос. Проверьте версию и аккаунт.
+Project changed or ambiguous. Select it again.	项目已变化或重名，请重新选择。	專案有變動或重名，請重新選擇。	Проект изменился или неоднозначен. Выберите снова.
+Chat changed or cannot be verified. Check the desktop app.	会话有变化或无法核实，请检查目标客户端。	對話有變動或無法核實，請檢查目標用戶端。	Не удалось проверить чат. Проверьте клиент.
+Delivery uncertain. Check the chat before sending again.	发送结果未确认，请先核对会话，避免重复发送。	傳送結果未確認，請先核對對話，避免重複傳送。	Проверьте чат перед повторной отправкой.
+Queued. Open Codex to continue. Do not send again.	已入队，请打开 Codex 继续，不要重复发送。	已加入佇列，請開啟 Codex 繼續，請勿重複傳送。	В очереди. Откройте Codex. Не отправляйте повторно.
+Finish the current task or draft in Antigravity first.	请先处理反重力中的任务或草稿。	請先處理反重力中的工作或草稿。	Сначала завершите задачу или черновик в Antigravity.
+Draft may be staged. Review it in Antigravity.	反重力中可能已有草稿，请前往核对。	反重力中可能已有草稿，請前往核對。	Проверьте черновик в Antigravity.
+Clipboard busy or cannot be restored safely.	剪贴板正忙或无法安全恢复。	剪貼簿忙碌或無法安全還原。	Не удалось сохранить буфер обмена.
+This feature is unavailable. Check the app and system settings.	功能暂不可用，请检查客户端和系统设置。	功能暫時無法使用，請檢查用戶端與系統設定。	Функция недоступна. Проверьте клиент и настройки.
+No readable text or code found.	没有识别到文字或二维码。	沒有辨識到文字或 QR 碼。	Текст или QR-код не найден.
+The selection is empty.	选区为空。	選區是空的。	Пустая область.
+Capture limit reached.	已达到截图上限。	已達截圖上限。	Достигнут предел снимка.
+Shortcut in use. Pick another combination.	快捷键被占用，请换一个组合。	快速鍵已被使用，請更換組合。	Сочетание занято. Выберите другое.
+Send as a new chat without a project	无项目新建会话	無專案新增對話	Создать чат без проекта
+Select a chat or start a new one	选择会话或开始新对话	選擇對話或開始新對話	Выберите чат или начните новый
+Type a request below the selection	在选区下输入需求	在選區下輸入需求	Введите запрос под снимком
+Click the tray icon to capture again.	点击托盘图标可再次截图。	按一下系統匣圖示可再次截圖。	Нажмите значок в трее для снимка.
+CLI only	仅检测到 CLI	僅偵測到 CLI	Только CLI

@@ -1,0 +1,429 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+use super::*;
+use crate::desktop::editor::scale;
+use std::mem::size_of;
+use windows_sys::Win32::UI::{
+    Controls::{EM_SETCUEBANNER, EM_SETLIMITTEXT},
+    HiDpi::*,
+    Input::Ime::*,
+    Shell::*,
+};
+
+pub const TRAY: u32 = WM_APP + 1;
+pub const EVENT: u32 = WM_APP + 2;
+pub const OPEN: u32 = WM_APP + 3;
+pub const START: u32 = WM_APP + 4;
+pub const REFRESH: u32 = WM_APP + 5;
+pub const IME_STATE: u32 = WM_APP + 6;
+pub const TRAY_ID: u32 = 1;
+pub const HOTKEY: i32 = 0x5231;
+pub const CLASS: &str = "CodexShot.Native.Rust";
+const HOME_STYLE: u32 = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN;
+const POPUP_STYLE: u32 = WS_POPUP | WS_CLIPCHILDREN;
+
+pub fn point(lp: LPARAM) -> Point {
+    pt(lp as i16 as i32, (lp >> 16) as i16 as i32)
+}
+pub fn pressed(key: VIRTUAL_KEY) -> bool {
+    unsafe { GetKeyState(key as i32) < 0 }
+}
+pub fn composing(hwnd: HWND) -> bool {
+    unsafe {
+        let ctx = ImmGetContext(hwnd);
+        if ctx.is_null() {
+            return false;
+        }
+        let active = ImmGetCompositionStringW(ctx, GCS_COMPSTR, null_mut(), 0) > 0;
+        ImmReleaseContext(hwnd, ctx);
+        active
+    }
+}
+pub fn layout_scale(work: Rect, p: Point, width: i32, height: i32) -> i32 {
+    let mut x = 96;
+    let mut y = 96;
+    unsafe {
+        let m = MonitorFromPoint(POINT { x: p.x, y: p.y }, MONITOR_DEFAULTTONEAREST);
+        let _ = GetDpiForMonitor(m, MDT_EFFECTIVE_DPI, &mut x, &mut y);
+    }
+    (x as i32)
+        .min((work.w - 12) * 96 / width)
+        .min((work.h - 12) * 96 / height)
+        .clamp(48, 384)
+}
+pub fn center(h: HWND, p: Point) -> i32 {
+    let work = platform::monitor(p);
+    let dpi = layout_scale(work, p, paint::WIDTH + 25, paint::HEIGHT + 58);
+    let mut area = gdi::native(rect(
+        0,
+        0,
+        scale(dpi, paint::WIDTH),
+        scale(dpi, paint::HEIGHT),
+    ));
+    unsafe {
+        AdjustWindowRectExForDpi(
+            &mut area,
+            HOME_STYLE,
+            0,
+            WS_EX_APPWINDOW,
+            GetDpiForWindow(h).max(96),
+        );
+        let w = area.right - area.left;
+        let height = area.bottom - area.top;
+        SetWindowPos(
+            h,
+            HWND_TOP,
+            work.x + (work.w - w) / 2,
+            work.y + (work.h - height) / 2,
+            w,
+            height,
+            SWP_NOACTIVATE,
+        );
+    }
+    dpi
+}
+pub fn set_pos(h: HWND, r: Rect, show: bool) {
+    let flags = if show { SWP_SHOWWINDOW } else { SWP_NOACTIVATE };
+    unsafe {
+        SetWindowPos(h, HWND_TOPMOST, r.x, r.y, r.w, r.h, flags);
+    }
+}
+pub fn client(h: HWND) -> Rect {
+    let mut r = RECT::default();
+    unsafe {
+        GetClientRect(h, &mut r);
+    }
+    rect(r.left, r.top, r.right - r.left, r.bottom - r.top)
+}
+pub fn refresh(hwnd: HWND) {
+    unsafe {
+        InvalidateRect(hwnd, null(), 0);
+    }
+}
+pub fn show(h: HWND) {
+    unsafe {
+        ShowWindow(h, SW_SHOW);
+        SetForegroundWindow(h);
+    }
+}
+pub fn hide(h: HWND) {
+    unsafe {
+        ShowWindow(h, SW_HIDE);
+    }
+}
+pub fn send_message(h: HWND, id: u32) {
+    unsafe {
+        PostMessageW(h, id, 0, 0);
+    }
+}
+
+pub fn create(popup: bool, title: &str) -> Result<HWND> {
+    let ex = if popup {
+        WS_EX_TOOLWINDOW | WS_EX_TOPMOST
+    } else {
+        WS_EX_APPWINDOW
+    };
+    let style = if popup { POPUP_STYLE } else { HOME_STYLE };
+    let h = unsafe {
+        CreateWindowExW(
+            ex,
+            wide(CLASS).as_ptr(),
+            wide(title).as_ptr(),
+            style,
+            CW_USEDEFAULT,
+            CW_USEDEFAULT,
+            760,
+            620,
+            null_mut(),
+            null_mut(),
+            windows_sys::Win32::System::LibraryLoader::GetModuleHandleW(null()),
+            null(),
+        )
+    };
+    if h.is_null() {
+        Err(Problem::Unavailable)
+    } else {
+        Ok(h)
+    }
+}
+
+pub fn bind(main: HWND, choice: u8) -> bool {
+    let (modifiers, k) = match choice {
+        1 => (MOD_CONTROL | MOD_SHIFT, VK_1),
+        2 => (MOD_ALT | MOD_SHIFT, VK_S),
+        3 => (MOD_CONTROL | MOD_ALT, VK_A),
+        _ => (MOD_CONTROL | MOD_ALT, VK_1),
+    };
+    unsafe { RegisterHotKey(main, HOTKEY, modifiers | MOD_NOREPEAT, k as u32) != 0 }
+}
+
+pub struct Controls {
+    pub input: HWND,
+    pub search: HWND,
+    pub label: HWND,
+    font: HFONT,
+    dpi: i32,
+}
+impl Drop for Controls {
+    fn drop(&mut self) {
+        unsafe {
+            for h in [self.input, self.search, self.label] {
+                if IsWindow(h) != 0 {
+                    DestroyWindow(h);
+                }
+            }
+            if !self.font.is_null() {
+                DeleteObject(self.font);
+            }
+        }
+    }
+}
+
+pub fn edit_text(h: HWND) -> String {
+    unsafe {
+        let mut v = vec![0; GetWindowTextLengthW(h).max(0) as usize + 1];
+        GetWindowTextW(h, v.as_mut_ptr(), v.len() as i32);
+        string(&v)
+    }
+}
+pub fn clear(h: HWND) {
+    unsafe {
+        SetWindowTextW(h, wide("").as_ptr());
+    }
+}
+// IME composition notifications are often sent directly to the EDIT control,
+// bypassing the GetMessage loop. Keep the native IME in charge of those keys.
+unsafe extern "system" fn edit_proc(
+    h: HWND,
+    msg: u32,
+    wp: WPARAM,
+    lp: LPARAM,
+    id: usize,
+    _: usize,
+) -> LRESULT {
+    unsafe {
+        match msg {
+            WM_IME_STARTCOMPOSITION | WM_IME_ENDCOMPOSITION => {
+                SendMessageW(
+                    GetParent(h),
+                    IME_STATE,
+                    usize::from(msg == WM_IME_STARTCOMPOSITION),
+                    h as LPARAM,
+                );
+            }
+            WM_NCDESTROY => {
+                RemoveWindowSubclass(h, Some(edit_proc), id);
+            }
+            _ => {}
+        }
+        DefSubclassProc(h, msg, wp, lp)
+    }
+}
+impl Controls {
+    pub fn create(overlay: HWND) -> Result<Self> {
+        let edit = |multi: bool, id: usize| {
+            let es = if multi {
+                ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL
+            } else {
+                ES_AUTOHSCROLL
+            };
+            unsafe {
+                CreateWindowExW(
+                    0,
+                    wide("EDIT").as_ptr(),
+                    null(),
+                    WS_CHILD | WS_TABSTOP | es as u32,
+                    0,
+                    0,
+                    0,
+                    0,
+                    overlay,
+                    id as HMENU,
+                    windows_sys::Win32::System::LibraryLoader::GetModuleHandleW(null()),
+                    null(),
+                )
+            }
+        };
+        let c = Self {
+            input: edit(true, 10),
+            search: edit(false, 11),
+            label: edit(true, 12),
+            font: null_mut(),
+            dpi: 0,
+        };
+        for h in [c.input, c.search, c.label] {
+            if h.is_null() || unsafe { SetWindowSubclass(h, Some(edit_proc), 1, 0) } == 0 {
+                return Err(Problem::Unavailable);
+            }
+            unsafe {
+                SendMessageW(
+                    h,
+                    EM_SETLIMITTEXT,
+                    if h == c.input { 32000 } else { 512 },
+                    0,
+                );
+            }
+        }
+        Ok(c)
+    }
+    pub fn reset(&self) {
+        for h in [self.input, self.search, self.label] {
+            hide(h);
+            clear(h)
+        }
+    }
+    pub fn arrange(&mut self, e: &editor::Editor, focus: bool) {
+        if self.dpi != e.scale {
+            let old = self.font;
+            self.font = gdi::font(scale(e.scale, 16), 400);
+            self.dpi = e.scale;
+            unsafe {
+                for h in [self.input, self.search, self.label] {
+                    SendMessageW(h, WM_SETFONT, self.font as usize, 1);
+                }
+                if !old.is_null() {
+                    DeleteObject(old);
+                }
+            }
+        }
+        let set = |h: HWND, r: Option<Rect>| {
+            if let Some(r) = r {
+                unsafe {
+                    SetWindowPos(
+                        h,
+                        HWND_TOP,
+                        r.x,
+                        r.y,
+                        r.w,
+                        r.h,
+                        SWP_NOACTIVATE | SWP_SHOWWINDOW,
+                    );
+                }
+            } else {
+                hide(h)
+            }
+        };
+        let typing = e.active()
+            && !e.collapsed
+            && !e.busy
+            && e.label_at.is_none()
+            && e.picker_box()
+                .is_none_or(|p| p.clip(e.prompt()).area() == 0);
+        let label = e.label_box();
+        let filter = e.search_box();
+        set(self.input, typing.then_some(e.prompt()));
+        set(self.label, label);
+        set(self.search, filter);
+        if focus {
+            let target = if filter.is_some() {
+                self.search
+            } else if label.is_some() {
+                self.label
+            } else if e.picker.is_none() && typing {
+                self.input
+            } else {
+                unsafe { GetParent(self.input) }
+            };
+            unsafe {
+                SendMessageW(
+                    self.search,
+                    EM_SETCUEBANNER,
+                    1,
+                    wide(text::tr(e.lang, "Search")).as_ptr() as isize,
+                );
+                SetFocus(target);
+            }
+        }
+    }
+}
+
+fn write_string<const N: usize>(a: &mut [u16; N], s: &str) {
+    for (dst, u) in a.iter_mut().take(N - 1).zip(s.encode_utf16()) {
+        *dst = u;
+    }
+}
+pub fn tray(h: HWND, icon: HICON, cmd: u32, tip: &str, info: &str) -> bool {
+    let mut data = NOTIFYICONDATAW {
+        cbSize: size_of::<NOTIFYICONDATAW>() as u32,
+        hWnd: h,
+        hIcon: icon,
+        uID: TRAY_ID,
+        uFlags: NIF_ICON | NIF_TIP | NIF_MESSAGE,
+        uCallbackMessage: TRAY,
+        ..Default::default()
+    };
+    let mut hint = [0u16; 128];
+    write_string(&mut hint, tip);
+    data.szTip = hint;
+    if !info.is_empty() {
+        data.uFlags |= NIF_INFO;
+        data.dwInfoFlags = NIIF_INFO | NIIF_NOSOUND;
+        let mut title = [0u16; 64];
+        write_string(&mut title, "Codex Shot");
+        data.szInfoTitle = title;
+        let mut body = [0u16; 256];
+        write_string(&mut body, info);
+        data.szInfo = body;
+    }
+    unsafe { Shell_NotifyIconW(cmd, &data) != 0 }
+}
+pub fn menu(h: HWND, here: Point, choices: &[&str], selected: Option<usize>) -> Option<usize> {
+    unsafe {
+        let popup = CreatePopupMenu();
+        if popup.is_null() {
+            return None;
+        }
+        for (i, label) in choices.iter().enumerate() {
+            let style = if selected == Some(i) {
+                MF_STRING | MF_CHECKED
+            } else {
+                MF_STRING
+            };
+            AppendMenuW(popup, style, i + 1, wide(label).as_ptr());
+        }
+        SetForegroundWindow(h);
+        let id = TrackPopupMenu(
+            popup,
+            TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON,
+            here.x,
+            here.y,
+            0,
+            h,
+            null(),
+        );
+        PostMessageW(h, WM_NULL, 0, 0);
+        DestroyMenu(popup);
+        (id as usize).checked_sub(1)
+    }
+}
+pub fn alert(h: HWND, l: Language, e: Problem) {
+    unsafe {
+        MessageBoxW(
+            h,
+            wide(text::message(l, e)).as_ptr(),
+            wide("Codex Shot").as_ptr(),
+            MB_ICONWARNING | MB_OK,
+        );
+    }
+}
+pub fn invalidate(handle: HWND, rect: Rect) {
+    unsafe {
+        InvalidateRect(handle, &gdi::native(rect), 0);
+    }
+}
+pub fn pin(src: Raster) -> Result<(HWND, Raster)> {
+    let hwnd = create(true, "Codex Shot · Pin")?;
+    let p = platform::cursor();
+    let work = platform::monitor(p);
+    let ratio = (work.w as f64 * 0.8 / src.w as f64)
+        .min(work.h as f64 * 0.8 / src.h as f64)
+        .min(1.);
+    let bounds = rect(
+        p.x,
+        p.y,
+        (ratio * src.w as f64) as i32,
+        (ratio * src.h as f64) as i32,
+    )
+    .fit(work);
+    set_pos(hwnd, bounds, true);
+    Ok((hwnd, src))
+}

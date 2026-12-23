@@ -15,6 +15,16 @@ identity and macOS signing tools. It changes settings, packaging, translations
 and resource management. See the [change log](CHANGELOG.md) and
 [source comparison](https://github.com/kiiiiiritoooo/codex-shot/compare/d2d7e97ce0dca1d21bf21aa5f2d6275edefd12e5...v2.0.3).
 
+**Windows preview by the Codex Shot project, 23 December 2026, version 2.1.0-beta.1.**
+The new [Windows application](https://github.com/kiiiiiritoooo/codex-shot/tree/v2.1.0-beta.1/windows)
+uses Rust and native Windows APIs for selection, annotation, local export and
+desktop delivery. Scrolling capture reuses Snow Shot's Rust stitching library.
+The Windows implementation is licensed under GPL-3.0-or-later. The portable
+package includes its own THIRD_PARTY_NOTICES.md and license texts. The original
+Qt application, its resources and the upstream libraries retain their respective
+notices. The [corresponding source](https://github.com/kiiiiiritoooo/codex-shot/releases/download/v2.1.0-beta.1/Codex-Shot-2.1.0-beta.1-source.zip)
+includes the build and packaging scripts.
+
 The modified application and the fork's original integration code are distributed
 under the [GNU General Public License, version 3 or any later version](LICENSE)
 (SPDX `GPL-3.0-or-later`), **without warranty**. See the

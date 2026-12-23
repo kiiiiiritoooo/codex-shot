@@ -1,5 +1,8 @@
 # Snow Shot Third-Party Notices
 
+This file covers the Qt application. For Codex Shot's separate native Rust
+Windows target, see [Windows third-party notices](../windows/THIRD_PARTY_NOTICES.md).
+
 Snow Shot incorporates third-party software and assets under their respective
 licenses. The release build generates a complete, versioned notice bundle from
 the resolved Rust dependency graph, installed vcpkg packages, the audited

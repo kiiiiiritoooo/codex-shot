@@ -1,0 +1,46 @@
+[package]
+name = "codex-shot-windows"
+version = "2.1.0-beta.1"
+description = "A native Windows screenshot and annotation tool for Codex and Antigravity"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/kiiiiiritoooo/codex-shot"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+
+[dependencies]
+base64 = "0.22.1"
+gif = "0.14"
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+snow-stitch-images = { path = "../snow-crates/crates/snow-stitch-images", default-features = false }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+quircs = "0.10.3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = [
+  "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi",
+  "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_DataExchange",
+  "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Registry",
+  "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Ole",
+  "Win32_UI_Controls", "Win32_UI_Controls_Dialogs", "Win32_UI_HiDpi",
+  "Win32_UI_Input_Ime", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging"
+] }
+windows = { version = "0.62.2", features = [
+  "Foundation", "Foundation_Collections", "Graphics_Imaging", "Media_Ocr",
+  "Storage_Streams", "Win32_Foundation", "Win32_System_Com",
+  "Win32_UI_Accessibility", "Win32_System_Ole", "Win32_System_Variant"
+] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
+panic = "abort"
+
+[workspace]
+resolver = "3"
