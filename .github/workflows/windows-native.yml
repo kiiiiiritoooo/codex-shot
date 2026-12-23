@@ -1,0 +1,39 @@
+name: Windows native checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    env:
+      CARGO_TERM_COLOR: never
+      CARGO_TARGET_DIR: ${{ github.workspace }}\build\windows
+      RUSTUP_TOOLCHAIN: 1.97.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Rust
+        run: rustup toolchain install 1.97.1 --profile minimal --component clippy,rustfmt
+      - name: Check style
+        run: cargo fmt --manifest-path windows/Cargo.toml --check
+      - name: Check native code
+        run: cargo clippy --locked --manifest-path windows/Cargo.toml --all-targets -- -D warnings
+      - name: Test the Windows application against synthetic input
+        run: cargo test --locked --manifest-path windows/Cargo.toml --package codex-shot-windows -- --test-threads=1
+      - name: Build the portable Windows package
+        run: ./scripts/package-codex-shot-windows.ps1 -Destination "$env:GITHUB_WORKSPACE\build\distribution"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: codex-shot-windows-x64
+          path: |
+            build/distribution/*.zip
+            build/distribution/SHA256SUMS
+            build/windows/preview/*.png
+          if-no-files-found: error
+          retention-days: 5
