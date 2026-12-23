@@ -1,0 +1,5 @@
+# rustfmt and the app's embedded translation catalog use LF on every host.
+*.rs text eol=lf
+*.toml text eol=lf
+*.tsv text eol=lf
+Cargo.lock text eol=lf
