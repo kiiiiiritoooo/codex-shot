@@ -48,12 +48,12 @@ Mac 按 **⌥⌘1**，Windows 按 **Ctrl + Alt + 1**。框选屏幕，标出想�
 - **发送**　支持设置默认 AI、切换来源、选择项目或无项目、新建和接续会话。Codex 需要兼容的桌面端与 CLI。Antigravity 使用 Windows UI 自动化和剪贴板，建议只开一个英文主窗口。已用官方 Windows Codex CLI 验证本机入队，真实账号投递仍待实机验证。
 - **版本差异**　Windows 暂未包含下方 macOS 版的视频与音频录制、在线翻译及历史管理界面。
 
-![Windows 版选区与箭头标注，下方可选择来源、AI、项目与会话](docs/codex-shot/windows-capture.png)
+![Windows 版选区与箭头标注，下方可选择来源、AI、项目与会话](docs/codex-shot/windows-capture-zh.png)
 
 <details>
 <summary>查看 Windows 版的默认工具、快捷键和语言设置</summary>
 
-![Windows 端的 Codex 和 Antigravity 检测、快捷键、来源及本地存储设置](docs/codex-shot/windows-settings.png)
+![Windows 端的 Codex 和 Antigravity 检测、快捷键、来源及本地存储设置](docs/codex-shot/windows-settings-zh.png)
 
 </details>
 
