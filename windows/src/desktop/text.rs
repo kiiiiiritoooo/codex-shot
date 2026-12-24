@@ -6,11 +6,11 @@ use windows_sys::Win32::Globalization::GetUserDefaultUILanguage;
 const MESSAGES: &str = include_str!("../../i18n/messages.tsv");
 type Catalog = HashMap<&'static str, [&'static str; 3]>;
 pub const LANGUAGES: [Language; 5] = [
-    Language::System,
-    Language::English,
     Language::Simplified,
+    Language::English,
     Language::Traditional,
     Language::Russian,
+    Language::System,
 ];
 pub fn lang_name(lang: Language, l: Language) -> &'static str {
     match lang {
@@ -88,6 +88,17 @@ pub fn message(l: Language, e: Problem) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn language_menu_starts_with_chinese_and_english() {
+        assert_eq!(&LANGUAGES[..2], &[Language::Simplified, Language::English]);
+        assert_eq!(lang_name(LANGUAGES[1], Language::Simplified), "English");
+        assert_eq!(lang_name(LANGUAGES[0], Language::English), "简体中文");
+        assert_eq!(tr(Language::Simplified, "Language"), "界面语言 / Language");
+        assert_eq!(tr(Language::Simplified, "Show AI panel"), "展开 AI 输入框");
+        assert_eq!(tr(Language::Simplified, "Hide AI panel"), "收起 AI 输入框");
+        assert_eq!(tr(Language::English, "Language"), "Language");
+    }
+
     #[test]
     fn four_complete_catalogs() {
         let mut keys = std::collections::HashSet::new();

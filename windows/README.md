@@ -1,14 +1,14 @@
-# Codex Shot for Windows · 2.1.0-beta.1
+# Codex Shot for Windows · 2.1.0-beta.2
 
 按 **Ctrl + Alt + 1** 框选屏幕，标出问题，在选区下方输入要求。选择 Codex 或 Antigravity，可选项目和会话，按 **Enter** 发送。只想保存图片时，点复制、保存或贴图即可。
 
-[Windows x64 预览版与校验文件](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1) · [English](#english) · [项目首页](https://github.com/kiiiiiritoooo/codex-shot) · [问题反馈](https://github.com/kiiiiiritoooo/codex-shot/issues/new/choose)
+[Windows x64 预览版与校验文件](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.2) · [English](#english) · [项目首页](https://github.com/kiiiiiritoooo/codex-shot) · [问题反馈](https://github.com/kiiiiiritoooo/codex-shot/issues/new/choose)
 
 ## 快速上手
 
-1. 面向 Windows 10 22H2 和 Windows 11 的 x64 电脑。下载 `Codex-Shot-2.1.0-beta.1-windows-x64.zip`。这是未签名的预览版，请核对下载来源和同一发布页的 `SHA256SUMS`。可在 PowerShell 中执行 `Get-FileHash .\Codex-Shot-2.1.0-beta.1-windows-x64.zip -Algorithm SHA256`。
-2. 解压后运行 `Codex Shot.exe`。无需管理员权限、Qt、额外运行的截图软件或 Codex Shot 账号。首次打开可改快捷键、延迟、界面语言和默认工具。若快捷键冲突，请改用另一组。
-3. 按快捷键或单击托盘图标。拖动框选，或单击选中一个窗口。使用移动工具拖动选区或四角，点工具栏展开更多操作。右键或 **Esc** 逐级返回。**Shift + Enter** 换行。发送前请检查选区、应用来源和目标会话。
+1. 面向 Windows 10 22H2 和 Windows 11 的 x64 电脑。下载 `Codex-Shot-2.1.0-beta.2-windows-x64.zip`。这是未签名的预览版，请核对下载来源和同一发布页的 `SHA256SUMS`。可在 PowerShell 中执行 `Get-FileHash .\Codex-Shot-2.1.0-beta.2-windows-x64.zip -Algorithm SHA256`。
+2. 解压后运行 `Codex Shot.exe`。无需管理员权限、Qt、额外运行的截图软件或 Codex Shot 账号。首次打开默认简体中文。点击设置页的「界面语言 / Language」，选择 **English** 即时切换。升级保留已选语言。若快捷键冲突，请改用另一组。
+3. 按快捷键或单击托盘图标。拖动框选，或单击选中一个窗口。使用移动工具拖动选区或四角，点工具栏展开更多操作。右键或 **Esc** 逐级返回。**Shift + Enter** 换行。输入框有空间时会展开到四行，内容更长时在框内滚动。点 **−** 收起输入框，点 **+** 展开。发送前请检查选区、应用来源和目标会话。
 4. 关闭设置窗口会保留托盘图标。右键图标可回到设置或退出。也可以运行 `"Codex Shot.exe" --capture` 直接进入截图。升级时请先退出，再解压新包。
 
 ## 截图工具
@@ -53,7 +53,9 @@ cargo test --locked --manifest-path windows/Cargo.toml --package codex-shot-wind
 
 ## English
 
-Extract the unsigned x64 preview, verify the ZIP against `SHA256SUMS` and run `Codex Shot.exe`. Press **Ctrl + Alt + 1** to select a region or click a window. Annotate it, type a request and choose a destination, an optional project and a new or existing chat. **Enter** sends, **Shift + Enter** adds a line, and **Esc** goes back. The tray menu provides settings, capture and quit. Press the capture shortcut again to stop a scrolling capture or silent GIF.
+Extract the unsigned x64 preview, verify the ZIP against `SHA256SUMS` and run `Codex Shot.exe`. The first launch uses Simplified Chinese. Pick **English** under **界面语言 / Language** in settings. Your choice takes effect immediately and survives restarts.
+
+Press **Ctrl + Alt + 1** to select a region or click a window. Annotate it, type a request and choose a destination, an optional project and a new or existing chat. **Enter** sends, **Shift + Enter** adds a line, and **Esc** goes back. The input expands up to four lines when space allows. Use **−** to collapse it or **+** to reopen it. The tray menu provides settings, capture and quit. Press the capture shortcut again to stop a scrolling capture or silent GIF.
 
 Local capture, PNG export, pins, system OCR and QR decoding work independently of AI accounts. Delivery requires a compatible signed-in desktop client. Codex uses a local CLI and desktop queue. Antigravity uses Windows UI Automation and a temporary clipboard transfer. Keep one visible Antigravity window with an empty composer and the English interface. Verify the destination before retrying an uncertain send. Tests use synthetic data and mock receivers. An isolated queue test with the official Windows Codex CLI 0.180.0 covered new and existing threads, with and without a project. Live desktop delivery with signed-in accounts still needs validation.
 
@@ -63,4 +65,4 @@ The app sends the annotated selection, your text and, if enabled, the source app
 
 Codex Shot 基于 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 二次开发，感谢 mg-chao 和上游贡献者。Windows 版以 Rust 编写，长截图复用上游拼接库。项目独立维护，与 Snow Shot、OpenAI 和 Google 无官方隶属关系。
 
-GPL-3.0-or-later, without warranty. See the included `LICENSE`, `NOTICE.md` and `THIRD_PARTY_NOTICES.md`. [Corresponding source code](https://github.com/kiiiiiritoooo/codex-shot/releases/download/v2.1.0-beta.1/Codex-Shot-2.1.0-beta.1-source.zip).
+GPL-3.0-or-later, without warranty. See the included `LICENSE`, `NOTICE.md` and `THIRD_PARTY_NOTICES.md`. [Corresponding source code](https://github.com/kiiiiiritoooo/codex-shot/releases/download/v2.1.0-beta.2/Codex-Shot-2.1.0-beta.2-source.zip).

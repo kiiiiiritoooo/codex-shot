@@ -8,7 +8,7 @@
 ![The Codex Shot input bar under the selection sends a marked-up screenshot and a question to a new Codex chat with no project selected](docs/codex-shot/capture-general.png)
 
 <div align="center">
-  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1"><strong>Windows x64 download</strong></a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">macOS source</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
+  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.2"><strong>Windows x64 download</strong></a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">macOS source</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a></p>
 </div>
 
 **Codex Shot is an independent fork of [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot).** Thank you to [mg-chao](https://github.com/mg-chao) and the Snow Shot contributors. This project is unaffiliated with the Snow Shot team, OpenAI and Google.
@@ -39,10 +39,11 @@ The screenshots show the native app in Simplified Chinese. Offscreen tests use g
 
 ## Windows x64 preview
 
-[Download 2.1.0-beta.1](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1) · [Usage and limitations](windows/README.md#english) · [Rust sources](windows/src/)
+[Download 2.1.0-beta.2](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.2) · [Usage and limitations](windows/README.md#english) · [Rust sources](windows/src/)
 
 The unsigned portable ZIP targets Windows 10 22H2 and Windows 11 x64. Verify the file ending in **windows-x64.zip** against SHA256SUMS, extract it and run **Codex Shot.exe**.
 
+- **Language** defaults to Simplified Chinese. Open settings, find **界面语言 / Language** and choose **English**. The interface switches immediately and remembers your choice.
 - **Capture** regions, windows or displays. Annotate, pin, save PNGs, stitch scrolling areas, recognize text and QR codes or record silent GIFs. This native Rust app reuses Snow Shot’s stitching library.
 - **Route** each capture to a new or existing chat, with or without a project. Codex requires a compatible desktop app and CLI. Antigravity uses Windows UI Automation and the clipboard. Use one visible English-language window. Local queues were tested with the official Windows Codex CLI. Live account delivery still needs verification.
 - **Platform differences** include the macOS video and audio recorder, online translation and history manager, which are outside this Windows preview.

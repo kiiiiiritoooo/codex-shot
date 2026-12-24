@@ -136,9 +136,9 @@ pub fn with_source(text: &str, source: Option<&Source>, label: &str) -> String {
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Language {
-    #[default]
     System,
     English,
+    #[default]
     Simplified,
     Traditional,
     Russian,
@@ -164,7 +164,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             tool: Tool::Codex,
-            language: Language::System,
+            language: Language::default(),
             include_source: true,
             shortcut: 0,
             delay: 0,
@@ -252,6 +252,27 @@ pub fn valid_id(id: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn chinese_on_first_launch_and_explicit_language_survives_restart() {
+        let dir = std::env::temp_dir().join(uuid::Uuid::new_v4().to_string());
+        let file = dir.join("settings.json");
+        let mut cfg = Settings::load(&file);
+        assert_eq!(cfg.language, Language::Simplified);
+        assert_eq!(Language::default(), cfg.language);
+        assert_eq!(
+            serde_json::from_str::<Settings>(r#"{"archive":true}"#)
+                .unwrap()
+                .language,
+            Language::Simplified
+        );
+        for language in [Language::English, Language::System, Language::Simplified] {
+            cfg.language = language;
+            cfg.save(&file).unwrap();
+            assert_eq!(Settings::load(&file).language, language);
+        }
+        fs::remove_dir_all(dir).unwrap();
+    }
+
     #[test]
     fn remember_only_routing_per_tool() {
         let mut cfg = Settings::default();

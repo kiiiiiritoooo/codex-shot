@@ -8,7 +8,7 @@
 ![在标注工具栏下写下「帮我看看标注的地方，怎么改更清楚？」，选择 Codex、无项目和新建会话](docs/codex-shot/capture-general.png)
 
 <div align="center">
-  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1"><strong>Windows x64 便携版下载</strong></a> · <a href="CODEX-SHOT.md">macOS 使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">macOS 源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
+  <p><a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.2"><strong>Windows x64 便携版下载</strong></a> · <a href="CODEX-SHOT.md">macOS 使用指南</a> · <a href="https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.0.3">macOS 源码</a> · <a href="CHANGELOG.md">更新记录</a></p>
 </div>
 
 **Codex Shot 基于 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1.9.3_snow-shot) 二次开发。** 感谢原作者 [mg-chao](https://github.com/mg-chao) 和所有上游贡献者。此项目独立维护，与 Snow Shot、OpenAI 和 Google 均无官方隶属关系。
@@ -39,10 +39,11 @@ Mac 按 **⌥⌘1**，Windows 按 **Ctrl + Alt + 1**。框选屏幕，标出想�
 
 ## Windows x64 预览版
 
-[下载 2.1.0-beta.1](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1) · [使用、构建与限制](windows/README.md) · [Rust 源码](windows/src/)
+[下载 2.1.0-beta.2](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.2) · [使用、构建与限制](windows/README.md) · [Rust 源码](windows/src/)
 
 面向 Windows 10 22H2 和 Windows 11 x64。下载文件名以 **windows-x64.zip** 结尾的便携包，核对同页 SHA256SUMS 后解压，打开 **Codex Shot.exe**。本版尚未签名。
 
+- **语言**　首次启动默认简体中文。进入「设置 → 界面语言 / Language」选择 **English**，立即生效。升级保留原有选择。
 - **截图**　Rust 原生界面，支持区域、窗口、多屏、延时、标注、贴图、滚动长截图、本机 OCR、二维码和无声 GIF。长截图复用 Snow Shot 的拼接库。
 - **发送**　支持设置默认 AI、切换来源、选择项目或无项目、新建和接续会话。Codex 需要兼容的桌面端与 CLI。Antigravity 使用 Windows UI 自动化和剪贴板，建议只开一个英文主窗口。已用官方 Windows Codex CLI 验证本机入队，真实账号投递仍待实机验证。
 - **版本差异**　Windows 暂未包含下方 macOS 版的视频与音频录制、在线翻译及历史管理界面。

@@ -4,6 +4,14 @@ Codex Shot 基于 [Snow Shot 1.9.3](https://github.com/mg-chao/snow-shot/tree/v1
 
 Codex Shot is an independent fork of Snow Shot 1.9.3. Version 2.0.3 is the first public source release. Earlier entries describe local milestones.
 
+## [2.1.0-beta.2](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.2) · 2026-12-24
+
+- Windows 首次启动默认简体中文。「界面语言 / Language」中第二项为 English，切换后立即生效，已有语言选择会保留。
+- 修复从设置页截图时偶尔截到设置窗口残影、缩放后窗口尺寸不一致，以及收起输入框后取消和展开按钮的点击区域重叠。
+- 项目和会话列表按可用高度显示，搜索时输入框保持原位。多行需求在空间允许时展开至四行，长文本可滚动。修复选区尺寸被遮挡、鼠标提示残留和来源隐藏时的文案错误。
+
+This Windows update defaults to Simplified Chinese and keeps your selected language. It fixes settings window artifacts during capture, inconsistent sizing at high DPI and overlapping toolbar controls. Search stays in place as lists shrink. The prompt grows to four lines when space allows.
+
 ## [2.1.0-beta.1](https://github.com/kiiiiiritoooo/codex-shot/releases/tag/v2.1.0-beta.1) · 2026-12-23
 
 - 新增独立的 [Windows x64 预览版](windows/README.md)，使用 Rust 和 Win32，支持托盘、快捷截图、标注、贴图、滚动拼接、OCR、二维码和无声 GIF。

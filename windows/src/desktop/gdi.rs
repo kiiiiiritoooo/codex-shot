@@ -13,6 +13,18 @@ pub const LIGHT: u32 = 0xf3f6f9;
 pub const DARK: u32 = 0x0e233a;
 pub const COLORS: [u32; 6] = [0xe23c3a, 0x246bef, 0x048478, 0xf4a608, 0x162c43, 0xffffff];
 
+fn mix(a: u32, b: u32, opacity: f32) -> u32 {
+    if opacity >= 1.0 {
+        return b;
+    }
+    if opacity <= 0.0 {
+        return a;
+    }
+    let k = (opacity * 256.0).round() as u32;
+    let rb = ((a & 0xff00ff) * (256 - k) + (b & 0xff00ff) * k) >> 8;
+    let g = ((a & 0xff00) * (256 - k) + (b & 0xff00) * k) >> 8;
+    (rb & 0xff00ff) | (g & 0xff00)
+}
 pub fn rgb(c: u32) -> u32 {
     ((c & 255) << 16) | (c & 0xff00) | ((c >> 16) & 255)
 }
@@ -39,7 +51,12 @@ fn info(w: i32, h: i32) -> BITMAPINFO {
     }
 }
 
-pub fn font(height: i32, weight: i32) -> HFONT {
+pub fn font(height: i32, weight: i32, chinese: bool) -> HFONT {
+    let family = if chinese {
+        "Microsoft YaHei UI"
+    } else {
+        "Segoe UI"
+    };
     unsafe {
         CreateFontW(
             -height,
@@ -55,10 +72,15 @@ pub fn font(height: i32, weight: i32) -> HFONT {
             0,
             CLEARTYPE_QUALITY as u32,
             0,
-            wide("Segoe UI").as_ptr(),
+            wide(family).as_ptr(),
         )
     }
 }
+fn text_font(text: &str, size: i32, weight: i32) -> HFONT {
+    let chinese = text.chars().any(|c| matches!(c, '\u{3400}'..='\u{9fff}'));
+    font(size, weight, chinese)
+}
+
 pub struct Surface {
     pub dc: HDC,
     bitmap: HBITMAP,
@@ -204,31 +226,83 @@ impl Surface {
         }
     }
     pub fn rounded(&self, r: Rect, radius: i32, color: u32, border: u32) {
-        unsafe {
-            let brush = CreateSolidBrush(rgb(color));
-            let pen = CreatePen(PS_SOLID, 1, rgb(border));
-            let old_b = SelectObject(self.dc, brush);
-            let old_p = SelectObject(self.dc, pen);
-            RoundRect(
-                self.dc,
-                r.x,
-                r.y,
-                r.right(),
-                r.bottom(),
-                radius * 2,
-                radius * 2,
-            );
-            SelectObject(self.dc, old_p);
-            SelectObject(self.dc, old_b);
-            DeleteObject(brush);
-            DeleteObject(pen);
+        self.rounded_layer(r, radius, color, border, 0);
+    }
+    pub fn panel(&self, r: Rect, radius: i32, blur: i32) {
+        self.rounded_layer(r, radius, PAPER, LINE, blur);
+    }
+    // The DIB is already allocated. Fill the interior in spans and calculate
+    // fractional pixel coverage only at the corners and the outer edge.
+    fn rounded_layer(&self, r: Rect, radius: i32, color: u32, border: u32, blur: i32) {
+        if r.area() == 0 {
+            return;
+        }
+        let mut clip = RECT::default();
+        // Our memory DC only has rectangular clips, including during partial repaints.
+        if unsafe { GetClipBox(self.dc, &mut clip) } != SIMPLEREGION {
+            return;
+        }
+        let paint = rect(r.x - blur, r.y - blur, r.w + 2 * blur, r.h + 2 * blur)
+            .clip(rect(
+                clip.left,
+                clip.top,
+                clip.right - clip.left,
+                clip.bottom - clip.top,
+            ))
+            .clip(self.bounds());
+        if paint.area() == 0 {
+            return;
+        }
+        let radius = radius.clamp(1, (r.w.min(r.h) + 1) / 2);
+        // SAFETY: CreateDIBSection provides aligned, tightly packed 32-bit BGRX
+        // rows. GDI writes are flushed, and no DC calls occur while this slice
+        // is live. Surface is thread-local and all spans are clipped to its size.
+        let pixels = unsafe {
+            GdiFlush();
+            std::slice::from_raw_parts_mut(self.pixels.cast::<u32>(), self.length() / 4)
+        };
+        for y in paint.y..paint.bottom() {
+            let start = (y * self.w + paint.x) as usize;
+            let row = &mut pixels[start..start + paint.w as usize];
+            let vertical = (y - r.y).min(r.bottom() - 1 - y);
+            let left = (r.x + radius - paint.x).clamp(0, paint.w) as usize;
+            let right = (r.right() - radius - paint.x).clamp(left as i32, paint.w) as usize;
+            if vertical >= 0 {
+                row[left..right].fill(if vertical == 0 { border } else { color });
+            }
+            let dy = (radius - vertical) as f32 - 0.5;
+            let shade = |(i, px): (usize, &mut u32)| {
+                let x = i as i32 + paint.x;
+                let dx = (radius - (x - r.x).min(r.right() - 1 - x)) as f32 - 0.5;
+                let inside = radius as f32
+                    - if dx > 0.0 && dy > 0.0 {
+                        (dx * dx + dy * dy).sqrt()
+                    } else {
+                        dx.max(dy)
+                    };
+                if inside >= 0.5 {
+                    *px = mix(border, color, inside - 0.5);
+                } else {
+                    if blur > 0 {
+                        let falloff = (1.0 + inside / blur as f32).clamp(0.0, 1.0);
+                        *px = mix(*px, DARK, falloff * falloff * 0.23);
+                    }
+                    *px = mix(*px, border, inside + 0.5);
+                }
+            };
+            if vertical < 0 {
+                row.iter_mut().enumerate().for_each(shade);
+            } else {
+                row.iter_mut().enumerate().take(left).for_each(shade);
+                row.iter_mut().enumerate().skip(right).for_each(shade);
+            }
         }
     }
     pub fn text(&self, r: Rect, text: &str, size: i32, weight: i32, color: u32, align: u32) {
         if r.w <= 0 || r.h <= 0 {
             return;
         }
-        let f = font(size, weight);
+        let f = text_font(text, size, weight);
         let mut area = native(r);
         unsafe {
             let old = SelectObject(self.dc, f);
@@ -426,6 +500,75 @@ pub fn annotated(src: &Raster, region: Rect, marks: &[Mark]) -> Result<Raster> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn chinese_and_english_fixed_labels_fit_without_ellipsis() {
+        let s = Surface::new(64, 64).unwrap();
+        for dpi in [84, 96, 108, 120, 144, 156, 168, 192, 240] {
+            let d = |n| editor::scale(dpi, n);
+            for lang in [Language::Simplified, Language::English] {
+                for (key, size, weight, space) in [
+                    ("Language", 14, 550, 183),
+                    ("Include source app", 14, 500, 155),
+                    ("Keep local copies", 14, 500, 155),
+                    ("Start in tray", 14, 500, 155),
+                    ("Capture a region", 14, 600, 183),
+                    ("Antigravity", 17, 650, 120),
+                    ("Not detected", 14, 550, 109),
+                    ("No project", 14, 550, 175),
+                    ("New chat", 14, 550, 239),
+                    ("Source hidden", 14, 550, 193),
+                    (
+                        "Enter to send   ·   Shift+Enter for a new line",
+                        12,
+                        400,
+                        302,
+                    ),
+                ] {
+                    let value = text::tr(lang, key);
+                    let f = text_font(value, d(size), weight);
+                    let mut area = RECT::default();
+                    unsafe {
+                        let old = SelectObject(s.dc, f);
+                        DrawTextW(
+                            s.dc,
+                            wide(value).as_ptr(),
+                            -1,
+                            &mut area,
+                            DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX,
+                        );
+                        SelectObject(s.dc, old);
+                        DeleteObject(f);
+                    }
+                    assert!(
+                        (1..=d(space)).contains(&area.right),
+                        "{value:?} needs {} pixels but has {} at {dpi} dpi",
+                        area.right,
+                        d(space)
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn rounded_edges_are_smoothed_inside_the_dirty_rect_only() {
+        let s = Surface::new(80, 45).unwrap();
+        s.fill(s.bounds(), PAPER);
+        unsafe {
+            IntersectClipRect(s.dc, 0, 0, 28, 45);
+        }
+        s.rounded(rect(0, 0, 70, 40), 12, 0, 0);
+        let bytes = s.raster().unwrap().rgb();
+        let value = |x: usize, y: usize| bytes[3 * (y * 80 + x)];
+        assert_eq!(value(0, 0), 255);
+        assert_eq!(value(20, 10), 0);
+        assert_eq!(value(29, 10), 255);
+        assert!(
+            bytes.iter().any(|&v| v > 0 && v < 255),
+            "no antialiasing on rounded corners"
+        );
+    }
+
     #[test]
     fn native_annotated_pixels_match_the_exported_crop() {
         let mut raw = Raster::new(420, 264).unwrap();

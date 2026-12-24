@@ -293,7 +293,7 @@ impl App {
             self.delayed = false;
             return;
         }
-        hide(self.main);
+        hide_before_capture(self.main);
         let delay = (self.settings.delay as u32 * 1000).max(140);
         self.delayed = unsafe { SetTimer(self.main, SHOT, delay, None) } != 0;
         if !self.delayed {
@@ -350,7 +350,8 @@ impl App {
             e.work = work
                 .translate(-e.screen.x, -e.screen.y)
                 .clip(e.original.bounds());
-            e.scale = layout_scale(work, p, 742, 384);
+            // Room for the composer and a searchable menu on either side.
+            e.scale = layout_scale(e.work, monitor_dpi(p), 742, 496);
         }
     }
     pub fn arrange(&mut self, focus: bool) {

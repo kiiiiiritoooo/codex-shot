@@ -13,7 +13,7 @@ Default	默认	預設	Основной
 Preferences	使用偏好	使用偏好	Настройки
 Shortcut	截图快捷键	截圖快速鍵	Клавиши
 Delay	截图延时	截圖延遲	Задержка
-Language	界面语言	介面語言	Язык
+Language	界面语言 / Language	介面語言 / Language	Язык / Language
 System	跟随系统	跟隨系統	Система
 None	无	無	Нет
 Start in tray	启动时最小化到托盘	啟動時縮小至系統匣	Запускать в трее
@@ -29,12 +29,15 @@ Project	项目	專案	Проект
 Chat	会话	對話	Чат
 From	来自	來自	Из
 Hide source	隐藏来源	隱藏來源	Скрыть источник
+Source hidden	已隐藏来源	已隱藏來源	Источник скрыт
+Source unknown	未识别来源	未辨識來源	Источник неизвестен
 Automatic	自动识别	自動辨識	Авто
 Source app	截图来源	截圖來源	Источник снимка
 Unknown	未识别	未辨識	Не определено
 Send	发送	傳送	Отправить
-Send with Enter	回车发送	Enter 傳送	Enter для отправки
-New line	换行	換行	Новая строка
+Show AI panel	展开 AI 输入框	展開 AI 輸入框	Показать панель ИИ
+Hide AI panel	收起 AI 输入框	收合 AI 輸入框	Скрыть панель ИИ
+Enter to send   ·   Shift+Enter for a new line	回车发送   ·   Shift + Enter 换行	Enter 傳送   ·   Shift + Enter 換行	Enter отправить   ·   Shift+Enter перенос
 Search	搜索	搜尋	Поиск
 No matches	无匹配项	無符合項目	Ничего не найдено
 More	更多	更多	Ещё
@@ -94,6 +97,7 @@ Capture limit reached.	已达到截图上限。	已達截圖上限。	Дости
 Shortcut in use. Pick another combination.	快捷键被占用，请换一个组合。	快速鍵已被使用，請更換組合。	Сочетание занято. Выберите другое.
 Send as a new chat without a project	无项目新建会话	無專案新增對話	Создать чат без проекта
 Select a chat or start a new one	选择会话或开始新对话	選擇對話或開始新對話	Выберите чат или начните новый
+What should the AI do with this screenshot?	想让 AI 如何处理这张截图？	想讓 AI 如何處理這張截圖？	Что ИИ должен сделать с этим снимком?
 Type a request below the selection	在选区下输入需求	在選區下輸入需求	Введите запрос под снимком
 Click the tray icon to capture again.	点击托盘图标可再次截图。	按一下系統匣圖示可再次截圖。	Нажмите значок в трее для снимка.
 CLI only	仅检测到 CLI	僅偵測到 CLI	Только CLI

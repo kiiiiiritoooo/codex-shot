@@ -1,6 +1,6 @@
 [package]
 name = "codex-shot-windows"
-version = "2.1.0-beta.1"
+version = "2.1.0-beta.2"
 description = "A native Windows screenshot and annotation tool for Codex and Antigravity"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/kiiiiiritoooo/codex-shot"

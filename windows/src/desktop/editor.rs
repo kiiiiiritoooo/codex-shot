@@ -87,6 +87,10 @@ impl Picker {
     pub fn has_search(&self) -> bool {
         matches!(self.kind, Menu::Chat | Menu::Project | Menu::Source)
     }
+    fn height(&self, dpi: i32, rows: usize) -> i32 {
+        let padding = if self.has_search() { 60 } else { 17 };
+        scale(dpi, rows as i32 * 43 + padding)
+    }
     pub fn filter(&mut self, q: String) {
         self.visible = self
             .items
@@ -153,6 +157,7 @@ pub struct Editor {
     pub label_at: Option<Point>,
     pub busy: bool,
     pub has_text: bool,
+    pub prompt_lines: i32,
     pub epoch: u64,
     pub lang: Language,
     pub hover: Option<Rect>,
@@ -210,6 +215,7 @@ impl Editor {
             label_at: None,
             busy: false,
             has_text: false,
+            prompt_lines: 2,
             epoch: 0,
             lang: text::effective(cfg.language),
             hover: None,
@@ -242,21 +248,60 @@ impl Editor {
             .find(|(r, _)| r.contains(p))
             .map(|(r, _)| r.clip(self.original.bounds()))
     }
+    pub fn extra_height(&self) -> i32 {
+        if self.collapsed || self.prompt_lines <= 2 {
+            return 0;
+        }
+        // Keep the toolbar on the same side of the capture while typing.
+        // A tight space falls back to native scrolling instead of moving it.
+        let d = |n| scale(self.scale, n);
+        let below = self.work.bottom() - self.selection.bottom() - d(7);
+        let above = self.selection.y - self.work.y - d(7);
+        let room = if below >= d(190) {
+            below
+        } else if above >= d(190) {
+            above
+        } else {
+            self.work.h
+        };
+        let lines = self.prompt_lines.min(4) - 2;
+        (1..=lines)
+            .rev()
+            .map(|n| n * 23)
+            .find(|&extra| d(190 + extra) + d(7) <= room)
+            .unwrap_or(0)
+    }
     pub fn card(&self) -> Rect {
-        self.selection.dock(
-            self.work,
-            scale(self.scale, 742),
-            scale(self.scale, if self.collapsed { 54 } else { 190 }),
-            scale(self.scale, 7),
-        )
+        let w = scale(self.scale, 742);
+        let h = scale(
+            self.scale,
+            if self.collapsed {
+                54
+            } else {
+                190 + self.extra_height()
+            },
+        );
+        let gap = scale(self.scale, 7);
+        let margin = gap
+            .min((self.work.w - w) / 2)
+            .min((self.work.h - h) / 2)
+            .max(0);
+        let safe = rect(
+            self.work.x + margin,
+            self.work.y + margin,
+            self.work.w - 2 * margin,
+            self.work.h - 2 * margin,
+        );
+        self.selection.dock(self.work, w, h, gap).fit(safe)
     }
     pub fn row(&self, x: i32, y: i32, w: i32, h: i32) -> Rect {
         let c = self.card();
         let s = |n| scale(self.scale, n);
-        rect(c.x + s(x), c.y + s(y), s(w), s(h))
+        // Round shared edges once so adjacent buttons never share a pixel.
+        rect(c.x + s(x), c.y + s(y), s(x + w) - s(x), s(y + h) - s(y))
     }
     pub fn prompt(&self) -> Rect {
-        self.row(18, 92, 706, 46)
+        self.row(18, 92, 706, 46 + self.extra_height())
     }
     pub fn label_box(&self) -> Option<Rect> {
         let p = self.label_at?;
@@ -273,15 +318,15 @@ impl Editor {
     pub fn picker_box(&self) -> Option<Rect> {
         let menu = self.picker.as_ref()?;
         let s = |n| scale(self.scale, n);
-        let n = menu.visible.len().min(menu.rows).max(1) as i32;
-        let h = s(n * 43 + if menu.has_search() { 60 } else { 17 });
+        let h = menu.height(self.scale, menu.visible.len().clamp(1, menu.rows));
         let c = self.card();
         let x = match menu.kind {
             Menu::Source | Menu::Tool | Menu::Color => c.x,
-            Menu::More => c.right() - s(410),
+            Menu::More | Menu::Chat => c.right() - s(410),
             _ => c.x + s(134),
         };
-        let top = if c.bottom() + s(5) + h <= self.work.bottom() {
+        // Keep the anchor and search field still while filtering the list.
+        let top = if c.bottom() + s(11) + menu.height(self.scale, menu.rows) <= self.work.bottom() {
             c.bottom() + s(5)
         } else {
             c.y - h - s(5)
@@ -294,7 +339,12 @@ impl Editor {
         }
         let b = self.picker_box()?;
         let s = |n| scale(self.scale, n);
-        Some(rect(b.x + s(15), b.y + s(13), b.w - s(30), s(27)))
+        let y = if b.y < self.card().y {
+            b.bottom() - s(40)
+        } else {
+            b.y + s(13)
+        };
+        Some(rect(b.x + s(15), y, b.w - s(30), s(27)))
     }
     pub fn is_changing(&self) -> bool {
         matches!(
@@ -532,8 +582,13 @@ impl Editor {
             rows: 6,
             query: String::new(),
         };
-        picker.rows =
-            ((self.work.h - scale(self.scale, 70)) / scale(self.scale, 43)).clamp(1, 6) as usize;
+        let c = self.card();
+        let available =
+            (c.y - self.work.y).max(self.work.bottom() - c.bottom()) - scale(self.scale, 11);
+        picker.rows = (1..=picker.items.len().clamp(1, 6))
+            .rev()
+            .find(|&n| picker.height(self.scale, n) <= available)
+            .unwrap_or(1);
         picker.filter(String::new());
         self.picker = Some(picker);
     }

@@ -6,7 +6,10 @@ use native::*;
 use std::cell::RefCell;
 use std::time::{Duration, Instant};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows_sys::Win32::UI::Shell::NIM_ADD;
+use windows_sys::Win32::UI::{
+    Controls::{EM_GETLINECOUNT, WM_MOUSELEAVE},
+    Shell::NIM_ADD,
+};
 
 thread_local! {static STATE:RefCell<Option<App>>=const{RefCell::new(None)};}
 
@@ -315,14 +318,29 @@ impl App {
                 return;
             }
         }
-        let hover = self.hits.at(p);
+        self.update_hover(h, self.hits.at(p));
+    }
+    fn update_hover(&mut self, h: HWND, hover: Option<A>) {
         if self.hover != hover {
+            if self.hover.is_none() && hover.is_some() {
+                let mut request = TRACKMOUSEEVENT {
+                    cbSize: std::mem::size_of::<TRACKMOUSEEVENT>() as u32,
+                    dwFlags: TME_LEAVE,
+                    hwndTrack: h,
+                    ..Default::default()
+                };
+                unsafe {
+                    TrackMouseEvent(&mut request);
+                }
+            }
             self.hover = hover;
             if let Some(e) = &self.ed {
                 let card = e.card();
+                let x = editor::scale(e.scale, 86);
+                let y = editor::scale(e.scale, 42);
                 invalidate(
                     h,
-                    rect(card.x - 150, card.y - 90, card.w + 300, card.h + 136),
+                    rect(card.x - x, card.y - y, card.w + 2 * x, card.h + 2 * y),
                 );
                 if let Some(b) = e.picker_box() {
                     invalidate(h, b)
@@ -421,8 +439,17 @@ impl App {
                     if lp as HWND == self.controls.input {
                         let was = e.has_text;
                         e.has_text = unsafe { GetWindowTextLengthW(self.controls.input) } > 0;
+                        let lines = unsafe {
+                            SendMessageW(self.controls.input, EM_GETLINECOUNT, 0, 0) as i32
+                        }
+                        .clamp(2, 4);
                         if e.has_text != was {
+                            refresh(self.controls.input);
                             invalidate(h, e.card());
+                        }
+                        if e.prompt_lines != lines {
+                            e.prompt_lines = lines;
+                            self.arrange(false);
                         }
                     } else if lp as HWND == self.controls.search
                         && let Some(picker) = &mut e.picker
@@ -432,11 +459,24 @@ impl App {
                     }
                 }
             }
-            WM_SETCURSOR
-                if h == self.overlay && lp as u16 == HTCLIENT as u16 && wp as HWND == h =>
-            {
-                let icon = if self.hover.is_some() {
+            WM_SETCURSOR if lp as u16 == HTCLIENT as u16 && wp as HWND == h => {
+                // This is sent before WM_MOUSEMOVE. Use the current hit, not
+                // the previous hover, even if the pointer moves in one jump.
+                let mut cursor = POINT::default();
+                if unsafe { GetCursorPos(&mut cursor) == 0 || ScreenToClient(h, &mut cursor) == 0 }
+                {
+                    return None;
+                }
+                let p = pt(cursor.x, cursor.y);
+                let icon = if self.hits.at(p).is_some() {
                     IDC_HAND
+                } else if h == self.main
+                    || self.ed.as_ref().is_some_and(|e| {
+                        e.active() && e.card().contains(p)
+                            || e.picker_box().is_some_and(|b| b.contains(p))
+                    })
+                {
+                    IDC_ARROW
                 } else {
                     IDC_CROSS
                 };
@@ -445,6 +485,7 @@ impl App {
                 }
                 return Some(1);
             }
+            WM_MOUSELEAVE => self.update_hover(h, None),
             WM_MOUSEMOVE => self.mouse_move(h, point(lp)),
             WM_LBUTTONDOWN | WM_LBUTTONDBLCLK => self.mouse_down(h, point(lp)),
             WM_LBUTTONUP => self.mouse_up(h, point(lp)),
@@ -592,7 +633,47 @@ mod tests {
         app.mouse_move(overlay, pt(350, 230));
         app.mouse_up(overlay, pt(350, 230));
         let input = app.controls.input;
+        // Entering the child EDIT must clear any toolbar tooltip.
+        app.hover = Some(A::Collapse);
+        app.handle(overlay, WM_MOUSELEAVE, 0, 0);
+        assert_eq!(app.hover, None);
         assert!(app.compose().is_err());
+        let print_input = || {
+            let bounds = client(input);
+            let surface = gdi::Surface::new(bounds.w, bounds.h).unwrap();
+            surface.fill(bounds, gdi::PAPER);
+            unsafe {
+                SendMessageW(
+                    input,
+                    WM_PRINTCLIENT,
+                    surface.dc as usize,
+                    PRF_CLIENT as isize,
+                );
+            }
+            surface.raster().unwrap().rgb()
+        };
+        let blank = print_input();
+        assert!(
+            blank.iter().filter(|&&v| v < 200).count() > 60,
+            "missing input hint"
+        );
+        assert!(edit_text(input).is_empty());
+        let original = app.ed.as_ref().unwrap().card().h;
+        let update = |app: &mut App, lines: &str| {
+            unsafe {
+                SetWindowTextW(input, wide(lines).as_ptr());
+            }
+            app.handle(overlay, REFRESH, 0, input as LPARAM);
+            let editor = app.ed.as_ref().unwrap();
+            assert_eq!(editor.prompt().clip(editor.card()), editor.prompt());
+            editor.card().h
+        };
+        let three = update(&mut app, "one\r\ntwo\r\nthree");
+        assert!(three > original, "the third line should expand the input");
+        let four = update(&mut app, "a\r\nb\r\nc\r\nd");
+        assert!(four > three);
+        assert_eq!(update(&mut app, &"text\r\n".repeat(30)), four);
+        assert_eq!(update(&mut app, ""), original);
         let prompt = "Review this.\r\n检查间距";
         unsafe {
             assert_ne!(SetWindowTextW(input, wide(prompt).as_ptr()), 0);

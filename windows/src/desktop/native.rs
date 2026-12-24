@@ -2,8 +2,11 @@
 use super::*;
 use crate::desktop::editor::scale;
 use std::mem::size_of;
+use windows_sys::Win32::Graphics::Dwm::{
+    DWMWA_TRANSITIONS_FORCEDISABLED, DwmFlush, DwmSetWindowAttribute,
+};
 use windows_sys::Win32::UI::{
-    Controls::{EM_SETCUEBANNER, EM_SETLIMITTEXT},
+    Controls::{EM_GETRECT, EM_SETCUEBANNER, EM_SETLIMITTEXT},
     HiDpi::*,
     Input::Ime::*,
     Shell::*,
@@ -38,48 +41,46 @@ pub fn composing(hwnd: HWND) -> bool {
         active
     }
 }
-pub fn layout_scale(work: Rect, p: Point, width: i32, height: i32) -> i32 {
-    let mut x = 96;
-    let mut y = 96;
+pub fn monitor_dpi(p: Point) -> i32 {
+    let (mut x, mut y) = (96, 96);
     unsafe {
         let m = MonitorFromPoint(POINT { x: p.x, y: p.y }, MONITOR_DEFAULTTONEAREST);
         let _ = GetDpiForMonitor(m, MDT_EFFECTIVE_DPI, &mut x, &mut y);
     }
-    (x as i32)
-        .min((work.w - 12) * 96 / width)
+    (x as i32).max(96)
+}
+pub fn layout_scale(work: Rect, dpi: i32, width: i32, height: i32) -> i32 {
+    dpi.min((work.w - 12) * 96 / width)
         .min((work.h - 12) * 96 / height)
         .clamp(48, 384)
 }
+fn home_frame(work: Rect, dpi: i32, frame_w: i32, frame_h: i32) -> (i32, Rect) {
+    let space = rect(0, 0, work.w - frame_w, work.h - frame_h);
+    let z = layout_scale(space, dpi, paint::WIDTH, paint::HEIGHT);
+    let w = scale(z, paint::WIDTH) + frame_w;
+    let h = scale(z, paint::HEIGHT) + frame_h;
+    (
+        z,
+        rect(work.x + (work.w - w) / 2, work.y + (work.h - h) / 2, w, h),
+    )
+}
 pub fn center(h: HWND, p: Point) -> i32 {
     let work = platform::monitor(p);
-    let dpi = layout_scale(work, p, paint::WIDTH + 25, paint::HEIGHT + 58);
-    let mut area = gdi::native(rect(
-        0,
-        0,
-        scale(dpi, paint::WIDTH),
-        scale(dpi, paint::HEIGHT),
-    ));
+    // A hidden window may still report the DPI of its previous monitor.
+    // Its non-client area uses the destination DPI even if we scale the content down.
+    let dpi = monitor_dpi(p);
+    let mut frame = RECT::default();
     unsafe {
-        AdjustWindowRectExForDpi(
-            &mut area,
-            HOME_STYLE,
-            0,
-            WS_EX_APPWINDOW,
-            GetDpiForWindow(h).max(96),
+        AdjustWindowRectExForDpi(&mut frame, HOME_STYLE, 0, WS_EX_APPWINDOW, dpi as u32);
+        let (z, r) = home_frame(
+            work,
+            dpi,
+            frame.right - frame.left,
+            frame.bottom - frame.top,
         );
-        let w = area.right - area.left;
-        let height = area.bottom - area.top;
-        SetWindowPos(
-            h,
-            HWND_TOP,
-            work.x + (work.w - w) / 2,
-            work.y + (work.h - height) / 2,
-            w,
-            height,
-            SWP_NOACTIVATE,
-        );
+        SetWindowPos(h, HWND_TOP, r.x, r.y, r.w, r.h, SWP_NOACTIVATE);
+        z
     }
-    dpi
 }
 pub fn set_pos(h: HWND, r: Rect, show: bool) {
     let flags = if show { SWP_SHOWWINDOW } else { SWP_NOACTIVATE };
@@ -108,6 +109,26 @@ pub fn show(h: HWND) {
 pub fn hide(h: HWND) {
     unsafe {
         ShowWindow(h, SW_HIDE);
+    }
+}
+pub fn hide_before_capture(h: HWND) {
+    // SW_HIDE can return while the compositor is still fading out our settings.
+    // Suppress that transition for this one hide, never for the desktop.
+    let transitions = |disabled: i32| unsafe {
+        DwmSetWindowAttribute(
+            h,
+            DWMWA_TRANSITIONS_FORCEDISABLED as u32,
+            (&disabled as *const i32).cast(),
+            size_of::<i32>() as u32,
+        )
+    };
+    if unsafe { IsWindowVisible(h) } != 0 {
+        let changed = transitions(1) >= 0;
+        hide(h);
+        unsafe { DwmFlush() };
+        if changed {
+            transitions(0);
+        }
     }
 }
 pub fn send_message(h: HWND, id: u32) {
@@ -162,6 +183,7 @@ pub struct Controls {
     pub label: HWND,
     font: HFONT,
     dpi: i32,
+    language: Option<Language>,
 }
 impl Drop for Controls {
     fn drop(&mut self) {
@@ -190,6 +212,35 @@ pub fn clear(h: HWND) {
         SetWindowTextW(h, wide("").as_ptr());
     }
 }
+// Multiline EDIT controls do not support EM_SETCUEBANNER. Draw the hint
+// without changing the value, selection, undo history or IME composition.
+fn prompt_hint(h: HWND, dc: HDC, lang: Language) {
+    if dc.is_null() {
+        return;
+    }
+    let cue = wide(text::tr(
+        lang,
+        "What should the AI do with this screenshot?",
+    ));
+    unsafe {
+        let mut area = RECT::default();
+        SendMessageW(h, EM_GETRECT, 0, (&mut area as *mut RECT) as LPARAM);
+        area.left += 3;
+        let state = SaveDC(dc);
+        SelectObject(dc, SendMessageW(h, WM_GETFONT, 0, 0) as HFONT);
+        SetBkMode(dc, TRANSPARENT as i32);
+        SetTextColor(dc, gdi::rgb(gdi::MUTED));
+        DrawTextW(
+            dc,
+            cue.as_ptr(),
+            -1,
+            &mut area,
+            DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS,
+        );
+        RestoreDC(dc, state);
+    }
+}
+
 // IME composition notifications are often sent directly to the EDIT control,
 // bypassing the GetMessage loop. Keep the native IME in charge of those keys.
 unsafe extern "system" fn edit_proc(
@@ -198,10 +249,31 @@ unsafe extern "system" fn edit_proc(
     wp: WPARAM,
     lp: LPARAM,
     id: usize,
-    _: usize,
+    hint: usize,
 ) -> LRESULT {
     unsafe {
         match msg {
+            WM_SETTEXT if hint > 0 => {
+                // A multiline EDIT doesn't send EN_CHANGE for WM_SETTEXT.
+                let result = DefSubclassProc(h, msg, wp, lp);
+                PostMessageW(GetParent(h), REFRESH, 0, h as LPARAM);
+                return result;
+            }
+            WM_PAINT | WM_PRINTCLIENT
+                if hint > 0 && GetWindowTextLengthW(h) == 0 && !composing(h) =>
+            {
+                let result = DefSubclassProc(h, msg, wp, lp);
+                let dc = if msg == WM_PRINTCLIENT {
+                    wp as HDC
+                } else {
+                    GetDC(h)
+                };
+                prompt_hint(h, dc, text::LANGUAGES[hint - 1]);
+                if msg == WM_PAINT && !dc.is_null() {
+                    ReleaseDC(h, dc);
+                }
+                return result;
+            }
             WM_IME_STARTCOMPOSITION | WM_IME_ENDCOMPOSITION => {
                 SendMessageW(
                     GetParent(h),
@@ -249,6 +321,7 @@ impl Controls {
             label: edit(true, 12),
             font: null_mut(),
             dpi: 0,
+            language: None,
         };
         for h in [c.input, c.search, c.label] {
             if h.is_null() || unsafe { SetWindowSubclass(h, Some(edit_proc), 1, 0) } == 0 {
@@ -272,11 +345,19 @@ impl Controls {
         }
     }
     pub fn arrange(&mut self, e: &editor::Editor, focus: bool) {
-        if self.dpi != e.scale {
+        if self.dpi != e.scale || self.language != Some(e.lang) {
             let old = self.font;
-            self.font = gdi::font(scale(e.scale, 16), 400);
+            self.font = gdi::font(
+                scale(e.scale, 16),
+                400,
+                matches!(e.lang, Language::Simplified | Language::Traditional),
+            );
             self.dpi = e.scale;
+            self.language = Some(e.lang);
             unsafe {
+                if let Some(i) = text::LANGUAGES.iter().position(|&l| l == e.lang) {
+                    SetWindowSubclass(self.input, Some(edit_proc), 1, i + 1);
+                }
                 for h in [self.input, self.search, self.label] {
                     SendMessageW(h, WM_SETFONT, self.font as usize, 1);
                 }
@@ -426,4 +507,28 @@ pub fn pin(src: Raster) -> Result<(HWND, Raster)> {
     .fit(work);
     set_pos(hwnd, bounds, true);
     Ok((hwnd, src))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn settings_frame_fits_the_destination_work_area_including_the_caption() {
+        for (w, h, dpi, frame_w, frame_h) in [
+            (800, 552, 96, 2, 31),
+            (1280, 740, 120, 2, 38),
+            (1366, 696, 144, 4, 47),
+            (1920, 984, 192, 4, 62),
+            (1100, 1900, 144, 4, 47),
+            (3840, 2040, 240, 4, 80),
+        ] {
+            let work = rect(-w, 56, w, h);
+            let (z, r) = home_frame(work, dpi, frame_w, frame_h);
+            assert_eq!(r.clip(work), r);
+            assert_eq!(r.h - frame_h, scale(z, paint::HEIGHT));
+            assert_eq!(r.w - frame_w, scale(z, paint::WIDTH));
+            assert!(z <= dpi && r.bottom() <= work.bottom() - 5);
+        }
+    }
 }

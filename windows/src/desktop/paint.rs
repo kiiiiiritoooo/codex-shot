@@ -155,7 +155,7 @@ pub fn home(
         DT_LEFT,
     );
     s.text(
-        r(45, 163, 495, 25),
+        r(45, 163, 482, 25),
         t("Choose the default tool. You can switch on each capture."),
         d(14),
         400,
@@ -192,7 +192,7 @@ pub fn home(
             s.rounded(r(x + 18, 221, 9, 9), d(5), MINT, MINT)
         }
         s.text(
-            r(x + 39, 211, 146, 28),
+            r(x + 39, 211, 120, 28),
             tool.name(),
             d(17),
             650,
@@ -207,7 +207,7 @@ pub fn home(
             t("Not detected")
         };
         s.text(
-            r(x + 15, 243, 154, 27),
+            r(x + 15, 243, 142, 27),
             status,
             d(13),
             450,
@@ -372,6 +372,46 @@ fn glyph(s: &Surface, r: Rect, a: A, c: u32, z: i32) {
     }
 }
 
+fn size_tag(e: &Editor, r: Rect) -> Rect {
+    let d = |n| scale(e.scale, n);
+    let (w, h, gap) = (d(134), d(28), d(8));
+    let tag = |x, y| rect(x, y, w, h).fit(e.work);
+    let panel = if e.active() {
+        e.card()
+    } else {
+        Rect::default()
+    };
+    // Prefer the outside of the selection. Full-screen captures may need
+    // an inset badge, but never let the toolbar obscure its dimensions.
+    [
+        tag(r.x, r.y - h - gap),
+        tag(r.x - w - gap, r.y),
+        tag(r.right() + gap, r.y),
+        tag(r.x, r.bottom() + gap),
+        tag(r.x + gap, r.y + gap),
+        tag(panel.x, panel.y - h - gap),
+        tag(panel.x, panel.bottom() + gap),
+    ]
+    .into_iter()
+    .filter(|b| b.clip(panel).area() == 0)
+    .min_by_key(|b| b.clip(r).area())
+    .unwrap_or_else(|| tag(r.x, r.y))
+}
+
+fn source_label(e: &Editor) -> String {
+    let t = |key| tr(e.lang, key);
+    if let Some(source) = e.chosen() {
+        format!("{}  {}", t("From"), source.name)
+    } else {
+        t(if e.source == 1 {
+            "Source hidden"
+        } else {
+            "Source unknown"
+        })
+        .to_owned()
+    }
+}
+
 pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
     let mut ui = Paint {
         s,
@@ -410,7 +450,7 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
             }
         }
         let size = format!("{}  ×  {}", r.w, r.h);
-        let tag = rect(r.x, r.y - d(34), d(134), d(28)).fit(s.bounds());
+        let tag = size_tag(e, r);
         s.rounded(tag, d(6), DARK, DARK);
         s.text(tag, &size, d(13), 600, PAPER, DT_CENTER);
     }
@@ -438,16 +478,7 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
     }
     let c = e.card();
     let row = |x, y, w, h| e.row(x, y, w, h);
-    for n in (1..=4).rev() {
-        let color = [0, 0x9fa9b1, 0x8f999f, 0x7e868a, 0x72777c][n as usize];
-        s.rounded(
-            rect(c.x - n, c.y - n + 2, c.w + 2 * n, c.h + 2 * n),
-            d(15) + n,
-            color,
-            color,
-        );
-    }
-    s.rounded(c, d(15), PAPER, LINE);
+    s.panel(c, d(15), d(8));
     let mut hint = None;
     let mut x = 10;
     for (i, (a, label)) in [
@@ -512,37 +543,24 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
         x += if e.collapsed { 36 } else { 38 };
     }
     if !e.collapsed {
+        let extra = e.extra_height();
         s.fill(row(14, 53, 714, 1), LINE);
         s.icon(row(13, 59, 29, 29), icon);
         s.text(row(47, 58, 103, 30), "Codex Shot", d(15), 650, INK, DT_LEFT);
-        let source = e.chosen().map_or_else(
-            || {
-                t(if e.source == 1 {
-                    "Hide source"
-                } else {
-                    "Unknown"
-                })
-            },
-            |v| v.name.as_str(),
-        );
         ui.choice(
             row(156, 58, 230, 30),
             A::Menu(Menu::Source),
-            &format!("{}  {}", t("From"), source),
+            &source_label(e),
             false,
         );
         let help = if e.busy {
-            t("Sending…").to_owned()
+            t("Sending…")
         } else if e.loading.is_some() {
-            t("Loading…").to_owned()
+            t("Loading…")
         } else {
-            format!(
-                "{}   ·   Shift + Enter {}",
-                t("Send with Enter"),
-                t("New line")
-            )
+            t("Enter to send   ·   Shift+Enter for a new line")
         };
-        s.text(row(393, 58, 302, 30), &help, d(12), 400, MUTED, DT_RIGHT);
+        s.text(row(393, 58, 302, 30), help, d(12), 400, MUTED, DT_RIGHT);
         let p = &e.target.project;
         let label = if p.is_general() {
             t("No project")
@@ -551,7 +569,7 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
         };
         let chat = e.target.chat.as_ref().map_or(t("New chat"), |v| &v.name);
         ui.choice(
-            row(15, 145, 146, 34),
+            row(15, 145 + extra, 146, 34),
             A::Menu(Menu::Tool),
             if e.can_use(e.target.tool) {
                 e.target.tool.name()
@@ -560,9 +578,19 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
             },
             true,
         );
-        ui.choice(row(169, 145, 212, 34), A::Menu(Menu::Project), label, false);
-        ui.choice(row(389, 145, 276, 34), A::Menu(Menu::Chat), chat, false);
-        let send = row(689, 142, 39, 39);
+        ui.choice(
+            row(169, 145 + extra, 212, 34),
+            A::Menu(Menu::Project),
+            label,
+            false,
+        );
+        ui.choice(
+            row(389, 145 + extra, 276, 34),
+            A::Menu(Menu::Chat),
+            chat,
+            false,
+        );
+        let send = row(689, 142 + extra, 39, 39);
         let bg = if e.can_send() {
             if hover == Some(A::Send) {
                 0x005f57
@@ -577,16 +605,33 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
         ui.hits.add(send, A::Send);
     }
     let collapse = if e.collapsed {
-        row(688, 11, 33, 32)
+        row(700, 10, 33, 34)
     } else {
         row(698, 58, 32, 30)
     };
+    if e.collapsed || hover == Some(A::Collapse) {
+        s.rounded(collapse, d(9), TINT, TINT);
+    }
+    if hover == Some(A::Collapse) {
+        hint = Some((
+            collapse,
+            if e.collapsed {
+                "Show AI panel"
+            } else {
+                "Hide AI panel"
+            },
+        ));
+    }
     s.text(
         collapse,
         if e.collapsed { "+" } else { "−" },
         d(19),
         600,
-        MUTED,
+        if e.collapsed || hover == Some(A::Collapse) {
+            MINT
+        } else {
+            MUTED
+        },
         DT_CENTER,
     );
     ui.hits.add(collapse, A::Collapse);
@@ -605,22 +650,43 @@ pub fn overlay(s: &Surface, icon: HICON, e: &Editor, hover: Option<A>) -> Hits {
         s.rounded(info, d(9), DARK, DARK);
         s.text(info, &e.info, d(14), 550, PAPER, DT_CENTER);
     } else if let Some((b, key)) = hint.filter(|_| e.picker.is_none()) {
-        let tooltip = rect(b.x + b.w / 2 - d(82), b.y - d(44), d(164), d(28)).fit(e.work);
+        let y = if c.y - d(36) >= e.work.y {
+            c.y - d(36)
+        } else {
+            c.bottom() + d(7)
+        };
+        let tooltip = rect(b.x + b.w / 2 - d(82), y, d(164), d(28)).fit(e.work);
         s.rounded(tooltip, d(6), DARK, DARK);
         s.text(tooltip, t(key), d(13), 500, PAPER, DT_CENTER);
     }
     if let (Some(menu), Some(bounds)) = (&e.picker, e.picker_box()) {
         ui.hits.0.clear();
-        s.rounded(bounds, d(13), PAPER, 0x94b0bb);
+        s.panel(bounds, d(13), d(7));
         let header = if menu.has_search() {
-            s.fill(
-                rect(bounds.x + d(12), bounds.y + d(45), bounds.w - d(24), 1),
-                LINE,
-            );
-            51
+            let above = bounds.y < c.y;
+            let divider = if above {
+                bounds.bottom() - d(45)
+            } else {
+                bounds.y + d(45)
+            };
+            s.fill(rect(bounds.x + d(12), divider, bounds.w - d(24), 1), LINE);
+            if above { 8 } else { 51 }
         } else {
             8
         };
+        if menu.visible.len() > menu.rows {
+            let track = d(43 * menu.rows as i32);
+            let thumb = (track as usize * menu.rows / menu.visible.len()).max(d(15) as usize);
+            let travel = track as usize - thumb;
+            let offset = travel * menu.offset / (menu.visible.len() - menu.rows);
+            let grip = rect(
+                bounds.right() - d(7),
+                bounds.y + d(header) + offset as i32,
+                d(3),
+                thumb as i32,
+            );
+            s.rounded(grip, d(2), 0x95a9b8, 0x95a9b8);
+        }
         if menu.visible.is_empty() {
             s.text(
                 rect(bounds.x, bounds.y + d(header), bounds.w, d(40)),
@@ -854,10 +920,247 @@ mod tests {
         let hits = overlay(&s, icon, &e, None);
         assert!(hits.0.len() == 2);
         export(&s, "projects.png");
+
+        let zh = Settings::default();
+        assert_eq!(zh.language, Language::Simplified);
+        home(&settings, icon, &zh, &fake(), 96, None, "");
+        export(&settings, "settings-zh.png");
+        e.picker = None;
+        e.lang = zh.language;
+        overlay(&s, icon, &e, None);
+        s.text(
+            e.prompt(),
+            "把这两个图形之间的间距调成 24 像素。",
+            16,
+            450,
+            INK,
+            DT_LEFT,
+        );
+        export(&s, "capture-zh.png");
         unsafe {
             DestroyIcon(icon);
         }
     }
+    #[test]
+    fn dimensions_stay_visible_when_the_composer_is_above_the_selection() {
+        let mut e = example(1200, 720);
+        e.work = rect(0, 0, 1920, 996);
+        e.scale = 168;
+        e.prompt_lines = 3;
+        for r in [
+            rect(1675, 865, 241, 129),
+            rect(0, 0, 237, 91),
+            rect(4, 863, 1890, 129),
+            e.work,
+        ] {
+            e.selection = r;
+            let tag = size_tag(&e, r);
+            assert_eq!(tag.clip(e.work), tag);
+            assert_eq!(tag.clip(e.card()).area(), 0, "hidden dimensions for {r:?}");
+            if r.w < 320 {
+                assert_eq!(tag.clip(r).area(), 0);
+            }
+        }
+    }
+
+    #[test]
+    fn source_label_distinguishes_hidden_unknown_and_identified_apps() {
+        let mut e = example(1200, 720);
+        assert_eq!(source_label(&e), "From  Design");
+        e.choose(A::Source(1)).unwrap();
+        assert_eq!(source_label(&e), "Source hidden");
+        e.lang = Language::Simplified;
+        assert_eq!(source_label(&e), "已隐藏来源");
+        e.auto = None;
+        e.choose(A::Source(0)).unwrap();
+        assert_eq!(source_label(&e), "未识别来源");
+    }
+
+    #[test]
+    fn search_field_does_not_jump_while_filtering_upwards() {
+        let mut e = example(1280, 800);
+        e.selection = rect(30, 20, 1100, 550);
+        e.menu(Menu::Source);
+        let field = e.search_box().unwrap();
+        let full = e.picker_box().unwrap();
+        assert!(field.y < e.card().y);
+        for q in ["Sketch", "Design", ""] {
+            e.picker.as_mut().unwrap().filter(q.to_owned());
+            assert_eq!(e.search_box().unwrap(), field);
+            let list = e.picker_box().unwrap();
+            assert_eq!(list.bottom(), full.bottom());
+            assert_eq!(
+                list.h < full.h,
+                !q.is_empty(),
+                "do not cover the screenshot with empty rows"
+            );
+        }
+    }
+
+    #[test]
+    fn edge_selection_leaves_space_for_all_sides_of_the_toolbar() {
+        let mut e = example(1280, 800);
+        for dpi in [96, 120, 144] {
+            e.scale = dpi;
+            for x in [0, 44, 1220] {
+                for y in [16, 260, 740] {
+                    e.selection = rect(x, y, 60, 36);
+                    let c = e.card();
+                    assert!(c.x > e.work.x && c.right() < e.work.right(), "{c:?}");
+                    assert!(c.y > e.work.y && c.bottom() < e.work.bottom());
+                    e.menu(Menu::More);
+                    let pop = e.picker_box().unwrap();
+                    assert!(pop.y > e.work.y && pop.bottom() < e.work.bottom());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn scrolling_is_discoverable_even_with_a_long_list_of_identical_titles() {
+        let mut e = example(1280, 800);
+        e.projects = vec![Project::general(); 40];
+        e.menu(Menu::Project);
+        let menu = e.picker_box().unwrap();
+        let s = Surface::new(1280, 800).unwrap();
+        let pixels = |editor: &Editor| {
+            overlay(&s, null_mut(), editor, None);
+            s.raster().unwrap().rgb()
+        };
+        let first = pixels(&e);
+        e.picker.as_mut().unwrap().move_by(39);
+        let last = pixels(&e);
+        assert!(
+            (menu.y + 50..menu.bottom() - 7).any(|y| {
+                let i = ((y * s.w + menu.right() - 8) * 3) as usize;
+                first[i..i + 18] != last[i..i + 18]
+            }),
+            "no moving scroll indicator"
+        );
+    }
+
+    #[test]
+    fn chinese_and_english_composer_fit_short_portrait_and_scaled_desktops() {
+        let mut e = example(1200, 720);
+        e.projects = vec![Project::general(); 20];
+        for (w, h, dpi) in [
+            (800, 552, 96),
+            (1024, 708, 120),
+            (1280, 740, 120),
+            (1366, 696, 144),
+            (1920, 1008, 144),
+            (1920, 996, 168),
+            (1920, 984, 192),
+            (2560, 1356, 168),
+            (3840, 2040, 240),
+            (1080, 1848, 144),
+            (3440, 1356, 144),
+        ] {
+            e.work = rect(-w, 10, w, h);
+            e.scale = native::layout_scale(e.work, dpi, 742, 496);
+            for lang in [Language::Simplified, Language::English] {
+                e.lang = lang;
+                for y in [10, h / 5, h / 2, h - 85] {
+                    e.selection = rect(-w, y, w - 18, 52);
+                    e.prompt_lines = 2;
+                    let before = e.card();
+                    for lines in [2, 3, 4, 30] {
+                        e.prompt_lines = lines;
+                        let c = e.card();
+                        assert_eq!(c.clip(e.work), c);
+                        assert_eq!(
+                            c.y < y,
+                            before.y < y,
+                            "changed side on {w} x {h} at {dpi} dpi"
+                        );
+                        assert_eq!(e.prompt().clip(c), e.prompt());
+                        assert!(e.prompt().bottom() < e.row(689, 142 + e.extra_height(), 39, 39).y);
+                        for kind in [
+                            Menu::Project,
+                            Menu::Chat,
+                            Menu::Tool,
+                            Menu::Source,
+                            Menu::More,
+                        ] {
+                            e.menu(kind);
+                            let pop = e.picker_box().unwrap();
+                            assert_eq!(pop.clip(e.work), pop);
+                            assert_eq!(pop.clip(c).area(), 0, "{pop:?} {c:?}");
+                            if let Some(search) = e.search_box() {
+                                assert_eq!(search.clip(pop), search);
+                                e.picker.as_mut().unwrap().filter("missing".to_owned());
+                                assert_eq!(e.search_box(), Some(search));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn toolbar_actions_do_not_share_pixels_at_any_scale() {
+        let mut e = example(1440, 900);
+        let surface = Surface::new(1440, 900).unwrap();
+        e.work = rect(0, 0, 3840, 2160);
+        for dpi in [96, 120, 144, 168, 192, 216, 240, 288, 83, 103, 111, 127] {
+            e.scale = dpi;
+            for collapsed in [true, false] {
+                e.collapsed = collapsed;
+                let hits = overlay(&surface, null_mut(), &e, None);
+                for (i, &(area, action)) in hits.0.iter().enumerate() {
+                    assert_eq!(area.clip(e.card()), area);
+                    for &(other, target) in &hits.0[..i] {
+                        assert_eq!(
+                            area.clip(other).area(),
+                            0,
+                            "{action:?} {area:?} overlaps {target:?} {other:?} at {dpi} DPI"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn long_picker_keeps_the_composer_visible_on_short_screens() {
+        let mut e = example(1366, 768);
+        for n in 0..30 {
+            e.projects.push(Project {
+                id: format!("workspace-{n}"),
+                name: "Project with a long name and mixed text 中文".repeat(4),
+                roots: vec![format!(r"C:\Workspace\{n}")],
+            });
+        }
+        for (w, h, dpi) in [
+            (1366, 690, 144),
+            (1280, 672, 120),
+            (1920, 980, 192),
+            (1024, 690, 125),
+        ] {
+            e.work = rect(0, 0, w, h);
+            e.scale = dpi;
+            for y in [12, h / 5, h / 2, h - 56] {
+                e.selection = rect(100, y, w - 160, 44);
+                for kind in [Menu::Project, Menu::More, Menu::Color] {
+                    e.menu(kind);
+                    let panel = e.picker_box().unwrap();
+                    assert_eq!(panel.clip(e.work), panel);
+                    assert_eq!(
+                        panel.clip(e.card()).area(),
+                        0,
+                        "{kind:?} {panel:?} vs {:?}",
+                        e.card()
+                    );
+                    let picker = e.picker.as_mut().unwrap();
+                    picker.move_by(99);
+                    assert!(picker.choice().is_some());
+                    assert!(picker.offset + picker.rows > picker.cursor);
+                }
+            }
+        }
+    }
+
     #[test]
     fn picker_and_toolbar_fit_on_small_and_high_dpi_monitors() {
         let mut e = example(1440, 900);

@@ -32,6 +32,6 @@ pub(super) fn string(buf: &[u16]) -> String {
 }
 pub fn run() {
     if let Err(e) = events::start() {
-        native::alert(null_mut(), Language::System, e)
+        native::alert(null_mut(), Language::default(), e)
     }
 }
